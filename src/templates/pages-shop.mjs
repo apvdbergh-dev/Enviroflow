@@ -1,5 +1,5 @@
 // Home, productoverzichten, productpagina's, winkelwagen, checkout, formulieren en keuzehulp.
-import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl } from './ui.mjs';
+import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl, inclVat } from './ui.mjs';
 import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
 
@@ -59,7 +59,7 @@ export function home(ctx) {
     <div class="hero__content">
       <p class="kicker kicker--light hero__in d-0">${T('Zakelijke specialist in vloeistofopslag en opvang', 'Business specialist in liquid storage and containment')}</p>
       <h1 id="h-hero" class="hero__title">${T('<span class="line"><span class="d-1">Flexibele lekbakken</span></span> <span class="line"><span class="d-2">en tanks voor veilige</span></span> <span class="line"><span class="d-3">vloeistofopslag</span></span>', '<span class="line"><span class="d-1">Flexible spill trays</span></span> <span class="line"><span class="d-2">and tanks for safe</span></span> <span class="line"><span class="d-3">liquid storage</span></span>')}</h1>
-      <p class="hero__lead hero__in d-4">${T(`Van <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">flexibele lekbakken voor IBC's</a> tot brandwater-, brandstof- en mesttanks. EnviroFlow helpt bedrijven vloeistoffen veilig en praktisch op te slaan, op te vangen en te verplaatsen.`, `From <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">flexible spill trays for IBCs</a> to fire water, fuel and manure tanks. EnviroFlow helps businesses store, contain and move liquids safely and practically.`)}</p>
+      <p class="hero__lead hero__in d-4">${T(`Van een <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">lekbak voor IBC's</a> tot <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">tijdelijke wateropslag</a> en brandwater-, brandstof- en mesttanks. EnviroFlow helpt bedrijven vloeistoffen veilig en praktisch op te slaan, op te vangen en te verplaatsen.`, `From a <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">spill tray for IBCs</a> to <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">temporary water storage</a> and fire water, fuel and manure tanks. EnviroFlow helps businesses store, contain and move liquids safely and practically.`)}</p>
       <div class="btn-row hero__in d-5"><a class="btn btn--accent btn--lg" href="/producten/">${T('Bekijk producten', 'View products')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="/offerte-aanvragen/?type=advies">${T('Vraag advies aan', 'Request advice')}</a></div>
       <p class="hero__phone hero__in d-6">${icon('phone')}<span>${T('Liever direct overleggen? Bel', 'Prefer to talk right away? Call')} <a href="tel:${site.phonePrimary.tel}">${site.phonePrimary.display}</a></span></p>
     </div>
@@ -190,7 +190,7 @@ ${ctaBand({ title: T('Weet u niet welke oplossing u nodig heeft?', "Not sure whi
   const org = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', name: 'EnviroFlow', url: site.baseUrl,
     logo: site.baseUrl + '/assets/img/enviroflow-logo.png', email: site.email,
-    telephone: [site.phonePrimary.tel, site.phoneSecondary.tel],
+    telephone: site.phonePrimary.tel,
     address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressCountry: site.address.country },
     areaServed: { '@type': 'Country', name: site.address.countryName },
     identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk },
@@ -407,10 +407,10 @@ export function categoryPage(c, ctx) {
     if (!p || !hasRealPrice(p)) throw new Error(`Onbekende prijsverwijzing ${m}`);
     return `<span data-price-excl="${p.price}">${fmtEUR(p.price)}</span>`;
   }).replace(/\{btw\}/g, `<span data-vat-label>${ctx.t.pricesExcl}</span>`);
-  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}</div></section>` : '';
+  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}${guide.top.cta ? `<div class="btn-row"><a class="btn btn--primary" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a><a class="btn btn--ghost" href="#h-maten">${T('Alle maten en prijzen', 'All sizes and prices')}</a></div>` : ''}</div></section>` : '';
   const head = `<section class="page-head"><div class="container page-head__grid"><div>
     <p class="eyebrow">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
-    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>${i === 0 ? `<div class="btn-row">${buttons}</div>` : ''}`).join('')}
+    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(fillPrices(p, ctx))}</p>${i === 0 ? `<div class="btn-row">${buttons}</div>` : ''}`).join('')}
   </div>${media({ src: c.imageSrc, alt: c.image }, '4-3', true)}</div></section>
   ${top}
   ${c.applications?.length ? `<section class="section section--tight section--grey" aria-labelledby="h-toep"><div class="container"><h2 id="h-toep" class="subhead">${T('Toepassingen', 'Applications')}</h2><ul class="check-list check-list--cols">${c.applications.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul></div></section>` : ''}`;
@@ -427,7 +427,7 @@ export function categoryPage(c, ctx) {
   const kb = reads.length ? `<section class="section section--tight" aria-labelledby="h-kb"><div class="container"><h2 id="h-kb" class="subhead">${T('Uit de kennisbank', 'From the knowledge base')}</h2><ul class="link-list">${c.productPage?.compare ? `<li><a href="/waarom-flexibel/">${T('Waarom flexibel? Flexibele, stalen en kunststof lekbakken vergeleken', 'Why flexible? Flexible, steel and plastic spill trays compared')}</a></li>` : ''}${reads.map((a) => `<li><a href="/kennisbank/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul></div></section>` : '';
   const body = `${head}${main}${sizesHtml}${fillPrices(guideBlock(c.guide), ctx)}${fillPrices(explain, ctx)}${faq.html}${kb}<div class="container section--tight">${adviceBlock(site)}</div>`;
   const itemList = list.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site.baseUrl + localPath(urls.product(p)), name: p.name })) } : null;
-  return { path: urls.category(c), title: c.seoTitle || `${c.name} | EnviroFlow`, description: fill(c.seoDescription || c.short), ogImage: c.imageSrc || undefined, body, crumbs, jsonld: [faq.ld, itemList].filter(Boolean), scripts: c.isCustom ? ['/assets/js/forms.js'] : ['/assets/js/listing.js'] };
+  return { path: urls.category(c), title: c.seoTitle || `${c.name} | EnviroFlow`, description: fill(c.seoDescription || c.short), ogImage: c.imageSrc || undefined, ogAlt: c.imageSrc ? c.image : undefined, body, crumbs, jsonld: [faq.ld, itemList].filter(Boolean), scripts: c.isCustom ? ['/assets/js/forms.js'] : ['/assets/js/listing.js'] };
 }
 
 /* ================================================================ PRODUCT */
@@ -470,6 +470,13 @@ function compareBlock(c) {
   </section>`;
 }
 
+// Link vanaf de productpagina naar de hoofdpagina van het onderwerp (één hoofdpagina per zoekvraag).
+const WATER_CATS = ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks', 'drinkwatertanks'];
+function hubLink(c) {
+  if (c.id === 'flexibele-opvangbakken') return `<p>${T('Alle maten, prijzen en de uitleg over de 110%-regel vindt u op de pagina', 'All sizes, prices and the explanation of the 110% rule are on the page')} <a href="/flexibele-lekbak/">${T("lekbak voor IBC's en vaten", 'spill tray for IBCs and drums')}</a>.</p>`;
+  if (WATER_CATS.includes(c.id)) return `<p>${T('Welke tank past bij uw situatie? Vergelijk alle tanks voor', 'Which tank suits your situation? Compare all tanks for')} <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">${T('tijdelijke wateropslag', 'temporary water storage')}</a>.</p>`;
+  return '';
+}
 // Een product kan eigen vragen hebben (bijv. de Starter in PVC); anders gelden de vragen van de categorie.
 const productFaq = (c, p) => p.faq?.length ? p.faq : c.productPage?.faq || [];
 const productFaqBlock = (c, p) => productFaq(c, p).length ? `<section id="vragen" class="pd-block"><h2>${T('Vragen over dit product', 'Questions about this product')}</h2>${productFaq(c, p).map((f) => `<details class="faq__item"><summary>${esc(f.q)}${icon('chevron', 'faq__chev')}</summary><div class="faq__a"><p>${esc(f.a)}</p></div></details>`).join('')}</section>` : '';
@@ -498,7 +505,7 @@ export function productPage(p, ctx) {
       ${p.line ? `<p class="buybox__brand">${T('Productlijn', 'Product line')} ${esc(p.line)}</p>` : ''}
       <h1>${esc(p.name)}</h1>
       <p class="buybox__short">${esc(p.short)}</p>
-      ${priceBlock(p, t, 'price--lg')}
+      ${priceBlock(p, t, 'price--lg', site.vatRate)}
       <ul class="buybox__meta">
         <li>${icon('truck')}${p.leadTime ? esc(p.leadTime) : t.leadTimeOnRequest}</li>
         ${p.stock ? `<li>${icon('check')}${esc(p.stock)}</li>` : ''}
@@ -511,7 +518,7 @@ export function productPage(p, ctx) {
       </form>` : ''}
       <a class="btn ${orderable ? 'btn--ghost' : 'btn--primary btn--lg'} btn--block" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>
       ${orderable ? `<p class="buybox__tip">${icon('info')}${t.cartTip}</p>` : `<p class="buybox__tip">${icon('info')}${T('Dit product leveren wij op aanvraag. U ontvangt een voorstel op basis van uw situatie.', 'We supply this product on request. You will receive a proposal based on your situation.')}</p>`}
-      <div class="buybox__help">${icon('phone')}<div><strong>${T('Vragen over dit product?', 'Questions about this product?')}</strong><br><a href="tel:${site.phonePrimary.tel}">${site.phonePrimary.display}</a> ${T('of', 'or')} <a href="tel:${site.phoneSecondary.tel}">${site.phoneSecondary.display}</a></div></div>
+      <div class="buybox__help">${icon('phone')}<div><strong>${T('Vragen over dit product?', 'Questions about this product?')}</strong><br><a href="tel:${site.phonePrimary.tel}">${site.phonePrimary.display}</a></div></div>
     </div>
   </div>
 </section>
@@ -522,7 +529,7 @@ export function productPage(p, ctx) {
 
 <section class="section section--tight"><div class="container product-detail">
   <div class="product-detail__main">
-    <section id="toepassing" class="pd-block"><h2>${T('Waarvoor is dit product?', 'What is this product for?')}</h2>${p.purpose.map((x) => `<p>${esc(x)}</p>`).join('')}</section>
+    <section id="toepassing" class="pd-block"><h2>${T('Waarvoor is dit product?', 'What is this product for?')}</h2>${p.purpose.map((x) => `<p>${esc(x)}</p>`).join('')}${hubLink(c)}</section>
     <section id="voordelen" class="pd-block"><h2>${T('Belangrijkste voordelen', 'Key benefits')}</h2><ul class="check-list">${p.benefits.slice(0, 4).map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></section>
     <section id="specificaties" class="pd-block"><h2>${T('Specificaties', 'Specifications')}</h2>
       <table class="spec-table"><caption class="sr-only">${T('Specificaties', 'Specifications')} ${esc(p.name)}</caption><tbody>
@@ -562,9 +569,10 @@ ${related.length ? `<section class="section section--grey" aria-labelledby="h-re
   if (realImages.length) ld.image = realImages;
   if (hasRealPrice(p) && !p.quoteOnly) {
     ld.offers = {
-      '@type': 'Offer', url: site.baseUrl + urls.product(p), priceCurrency: 'EUR', price: p.price.toFixed(2),
+      // Prijs incl. btw (zoals Google in Nederland verwacht en gelijk aan de Merchant Center-feed); die staat ook zichtbaar op de pagina.
+      '@type': 'Offer', url: site.baseUrl + urls.product(p), priceCurrency: 'EUR', price: inclVat(p.price, site.vatRate).toFixed(2),
       availability: 'https://schema.org/BackOrder',
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.toFixed(2), priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: inclVat(p.price, site.vatRate).toFixed(2), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
       seller: { '@type': 'Organization', name: 'EnviroFlow' },
       // Volgens /retourneren/: retour melden binnen 5 werkdagen, terugsturen per post op kosten van de klant.
       hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'NL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 5, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnShippingFees', merchantReturnLink: site.baseUrl + localPath('/retourneren/') }
@@ -724,7 +732,7 @@ function formAside(site) {
   return `<aside class="form-aside">
   <div class="card"><h2>${T('Wat gebeurt er na uw aanvraag?', 'What happens after your request?')}</h2>${stepsMini()}</div>
   <div class="card"><h2>${T('Liever direct contact?', 'Prefer direct contact?')}</h2>
-    <p><a href="tel:${site.phonePrimary.tel}">${icon('phone')} ${site.phonePrimary.display}</a><br><a href="tel:${site.phoneSecondary.tel}">${icon('phone')} ${site.phoneSecondary.display}</a><br><a href="mailto:${site.email}">${icon('mail')} ${site.email}</a></p>
+    <p><a href="tel:${site.phonePrimary.tel}">${icon('phone')} ${site.phonePrimary.display}</a><br><a href="mailto:${site.email}">${icon('mail')} ${site.email}</a></p>
   </div>
 </aside>`;
 }

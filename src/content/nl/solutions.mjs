@@ -18,7 +18,7 @@ export default [
       'Is de opslag tijdelijk of permanent, en moet hij verplaatsbaar zijn?',
       'Hoeveel ruimte is er beschikbaar?'
     ],
-    more: "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u bij de [flexibele lekbak voor IBC's en vaten](/flexibele-lekbak/).",
+    more: "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u op de pagina [lekbak voor IBC's](/flexibele-lekbak/).",
     categories: ['flexibele-opvangbakken', 'maatwerk'],
     sources: [{ label: 'Publicatiereeks Gevaarlijke Stoffen (PGS 15)', url: 'https://publicatiereeksgevaarlijkestoffen.nl/' }]
   },
@@ -26,7 +26,7 @@ export default [
     slug: 'tijdelijke-wateropslag',
     // Samengevoegd met het kennisbankartikel (december 2026): /oplossingen/tijdelijke-wateropslag/ verwijst daarheen door.
     href: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/',
-    tile: 'Ik heb tijdelijk wateropslag nodig',
+    tile: 'Ik heb tijdelijke wateropslag nodig',
     title: 'Tijdelijke wateropslag',
     seoTitle: 'Tijdelijke wateropslag met een flexibele tank | EnviroFlow',
     seoDescription: 'Tijdelijk water opslaan op de bouwplaats, bij een evenement of tijdens een storing? Bekijk de mogelijkheden met flexibele en open tanks.',
@@ -57,6 +57,7 @@ export default [
       'Is de voorziening tijdelijk (bijvoorbeeld tijdens de bouw) of permanent?',
       'Is er voldoende vlakke ruimte voor de tank?'
     ],
+    more: 'Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).',
     categories: ['brandwatertanks', 'open-zelfdragende-tanks'],
     sources: []
   },
@@ -131,6 +132,7 @@ export default [
       'Moet u geluidsoverlast voor omwonenden beperken?',
       'Hoe vaak verplaatst u de oplossing naar een volgend project?'
     ],
+    more: "Water nodig op de bouwplaats? Lees alles over [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Staan er IBC's met olie of chemicaliën? Bekijk de [lekbak voor IBC's](/flexibele-lekbak/).",
     categories: ['flexibele-opvangbakken', 'brandstoftanks', 'industriele-water-en-buffertanks', 'geluidsabsorberende-matten'],
     sources: []
   }

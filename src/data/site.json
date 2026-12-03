@@ -5,8 +5,8 @@
   "baseUrl": "https://www.enviroflow.nl",
   "defaultLocale": "nl",
   "locales": ["nl"],
-  "phonePrimary": { "display": "06 19 13 32 52", "tel": "+31619133252" },
-  "phoneSecondary": { "display": "06 33 97 00 44", "tel": "+31633970044" },
+  "_phoneComment": "Eén telefoonnummer voor de hele site, gelijk aan het Google Bedrijfsprofiel en Marktplaats (december 2026).",
+  "phonePrimary": { "display": "06 33 97 00 44", "tel": "+31633970044" },
   "email": "Info@enviroflow.nl",
   "cfAnalyticsToken": "cedfa0a0bc0c4ef9b88d8bebb1968e37",
   "address": {

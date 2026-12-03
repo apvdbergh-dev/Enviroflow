@@ -39,10 +39,6 @@
   "nl": "Flexibele tank van 10 tot 250 m³ voor afvalwater, fecaliën en vuil water.",
   "en": "Flexible tank from 10 to 250 m³ for waste water, sewage and dirty water."
  },
- "025cd29ee37d": {
-  "nl": "Dat hangt af van de vloeistof en het materiaal van de opvangbak. Geef de vloeistof (en bij voorkeur het veiligheidsinformatieblad) aan ons door. Wij controleren de geschiktheid voor uw vloeistof.",
-  "en": "That depends on the liquid and the material of the spill tray. Let us know the liquid (preferably with the safety data sheet). We check the suitability for your liquid."
- },
  "02715bd26352": {
   "nl": "5.000 l",
   "en": "5,000 l"
@@ -210,10 +206,6 @@
  "0b960c2e504e": {
   "nl": "Tijdelijk water opslaan op de bouwplaats, bij een evenement of tijdens een storing? Bekijk de mogelijkheden met flexibele en open tanks.",
   "en": "Need to store water temporarily on a construction site, at an event or during an outage? View the options with flexible and open tanks."
- },
- "0ba88ce94f85": {
-  "nl": "Mobiele watertank van 500 tot 10.000 liter op een aanhanger of pick-up: zo regelt u een mobiele watervoorziening op locatie. Ook in een drinkwateruitvoering.",
-  "en": "Mobile water tank of 500 to 10,000 litres on a trailer or pick-up: this is how you arrange a mobile water supply on location. Also available in a drinking water version."
  },
  "0bf48313cf05": {
   "nl": "5\"-schuifafsluiter met hendel (1 st. bij 50 m³, 2 st. vanaf 100 m³); ontluchting",
@@ -483,6 +475,10 @@
   "nl": "De tank heeft geen menger.",
   "en": "The tank does not have a mixer."
  },
+ "18394ca739e9": {
+  "nl": "Flexibele lekbak voor IBC en vaten | EnviroFlow",
+  "en": "Flexible spill tray for IBCs and drums | EnviroFlow"
+ },
  "187b19de84fa": {
   "nl": "Opslag van tien IBC's",
   "en": "Storage of ten IBCs"
@@ -515,17 +511,9 @@
   "nl": "Ontwikkeld voor inzet bij chemische, biologische, radiologische en nucleaire (CBRN) dreigingen. De mat vangt decontaminatievloeistof en verontreinigd water op bij het reinigen van militaire, hulpverlenings- en civiele voertuigen, in het veld of op een vaste post.",
   "en": "Developed for use in chemical, biological, radiological and nuclear (CBRN) threats. The mat collects decontamination fluid and contaminated water when cleaning military, emergency service and civilian vehicles, in the field or at a fixed post."
  },
- "19cbf2fff456": {
-  "nl": "Lekbak voor 1, 2, 4 of 10 IBC's: maten, opvangvolume en prijzen in PVC of EVA. Direct online bestellen of offerte aanvragen.",
-  "en": "Spill tray for 1, 2, 4 or 10 IBCs: sizes, containment volume and prices in PVC or EVA. Order online directly or request a quote."
- },
  "19e0c4677f42": {
   "nl": "Max. afmetingen gevuld (diameter × hoogte)",
   "en": "Max. dimensions when filled (diameter × height)"
- },
- "1a41b75c718e": {
-  "nl": "Is een flexibele lekbak inrijdbaar met een heftruck of voertuig?",
-  "en": "Can a forklift or vehicle drive into a flexible spill tray?"
  },
  "1a4354c4e91a": {
   "nl": "Mobiele decontaminatieposten",
@@ -567,10 +555,6 @@
   "nl": "Zonder gereedschap op te bouwen",
   "en": "Set up without tools"
  },
- "1be5fe1c4fce": {
-  "nl": "Een flexibele lekbak is gemaakt van technisch textiel met opstaande randen. Hij is licht, op te vouwen en snel te verplaatsen. Een stalen lekbak is zwaarder en bedoeld voor een vaste plek. Welke het beste past, hangt af van de vloeistof, de locatie en hoe lang de opslag nodig is.",
-  "en": "A flexible spill tray is made of technical textile with raised edges. It is light, foldable and quick to move. A steel spill tray is heavier and intended for a fixed location. Which one fits best depends on the liquid, the location and how long the storage is needed."
- },
  "1c317ba25e7a": {
   "nl": "Brandstofopslag op locatie",
   "en": "On-site fuel storage"
@@ -578,6 +562,10 @@
  "1c3df7f658b4": {
   "nl": "2 aansluitingen DN100 met Storz 110 voor gelijktijdig vullen en afnemen",
   "en": "2 DN100 connections with Storz 110 for simultaneous filling and drawing"
+ },
+ "1c515a207865": {
+  "nl": "Mobiele watertank (Flextanker) van 500 tot 10.000 liter voor op een aanhanger, pick-up of oplegger. Ook in een drinkwateruitvoering. Prijs op aanvraag.",
+  "en": "Mobile water tank (Flextanker) of 500 to 10,000 litres for a trailer, pick-up or semi-trailer. Also available in a drinking water version. Price on request."
  },
  "1cbfc45ae7b2": {
   "nl": "Mobiele waterkeringen",
@@ -607,10 +595,6 @@
   "nl": "Kan ik de mat gebruiken als het vriest?",
   "en": "Can I use the mat when it is freezing?"
  },
- "1e8cb1d49201": {
-  "nl": "Ik heb tijdelijk wateropslag nodig",
-  "en": "I need temporary water storage"
- },
  "1eba2d834694": {
   "nl": "Flexibele tank van 10 tot 265 m³ voor UAN en andere vloeibare minerale meststoffen.",
   "en": "Flexible tank from 10 to 265 m³ for UAN and other liquid mineral fertilisers."
@@ -618,10 +602,6 @@
  "1ecaed198f03": {
   "nl": "Hoe lang blijft de opslag staan?",
   "en": "How long will the storage remain in place?"
- },
- "1ed123b7a6f7": {
-  "nl": "Kan ik een opvangbak op maat laten maken?",
-  "en": "Can I have a spill tray custom-made?"
  },
  "1f048355cfc7": {
   "nl": "Waterbeheer",
@@ -702,6 +682,10 @@
  "2358a9c1343c": {
   "nl": "Digestaat",
   "en": "Digestate"
+ },
+ "238d960fa5b7": {
+  "nl": "Ik heb tijdelijke wateropslag nodig",
+  "en": "I need temporary water storage"
  },
  "243b3ee6adde": {
   "nl": "Waar let u op bij het plaatsen?",
@@ -951,10 +935,6 @@
   "nl": "Fuelbase",
   "en": "Fuelbase"
  },
- "31e413255fd9": {
-  "nl": "Een lekkende IBC, een omgevallen vat of een machine die olie verliest: zonder opvang komt de vloeistof direct op de vloer, in de bodem of in het riool. Een flexibele opvangbak (spill containment berm) vangt lekkages op voordat ze schade aanrichten.",
-  "en": "A leaking IBC, a toppled drum or a machine losing oil: without containment, the liquid ends up directly on the floor, in the soil or in the sewer. A flexible spill tray (spill containment berm) catches leaks before they cause damage."
- },
  "3277aa1ba709": {
   "nl": "Flexibele lekbak Starter in oranje PVC met één IBC",
   "en": "Starter berm in orange PVC with one IBC"
@@ -1058,6 +1038,10 @@
  "381f88d34f52": {
   "nl": "Flexibele lekbak Starter (PVC) voor aggregaat (3 × 1,5 m)",
   "en": "Flexible spill containment berm Starter (PVC) for generator (3 × 1.5 m)"
+ },
+ "389648303f64": {
+  "nl": "Een lekbak voor IBC's vangt lekkende olie of chemicaliën op, zodat niets in de vloer, de bodem of het riool komt. Wij leveren flexibele lekbakken voor 1, 2, 4 en 10 IBC's van 1.000 liter, in PVC (Starter) of EVA (Plus), vanaf {prijs:opvangbak-starter-1-ibc} excl. btw. Elke maat vangt meer op dan de 1.100 liter die PGS 15 vraagt voor één volle IBC.",
+  "en": "A spill tray for IBCs catches leaking oil or chemicals, so nothing gets into the floor, the soil or the sewer. We supply flexible spill trays for 1, 2, 4 and 10 IBCs of 1,000 litres, in PVC (Starter) or EVA (Plus), from {prijs:opvangbak-starter-1-ibc} excl. VAT. Every size holds more than the 1,100 litres that PGS 15 requires for one full IBC."
  },
  "38b9e011cec3": {
   "nl": "Een EVA-lekbak blijft volgens de fabrikant bruikbaar van −40 °C tot +70 °C en kan dus buiten staan. Houd er rekening mee dat regenwater de beschikbare opvangcapaciteit verkleint: kies buiten liever een ruimere maat of zet de opslag onder een overkapping.",
@@ -1219,10 +1203,6 @@
   "nl": "Afmetingen (l × b)",
   "en": "Dimensions (l × w)"
  },
- "40c144acec77": {
-  "nl": "Hoe groot moet mijn opvangbak zijn?",
-  "en": "How large does my spill tray need to be?"
- },
  "41148741b8e4": {
   "nl": "Brandwatertanks en bluswatertanks",
   "en": "Fire water tanks"
@@ -1362,10 +1342,6 @@
  "47d0afe6e4bd": {
   "nl": "10.000 l",
   "en": "10,000 l"
- },
- "47e97599b3f0": {
-  "nl": "Kan ik een flexibele lekbak online bestellen?",
-  "en": "Can I order a flexible spill tray online?"
  },
  "4831c4f53e40": {
   "nl": "EVA-weefsel",
@@ -1515,6 +1491,10 @@
   "nl": "Is er ook een uitvoering voor drinkwater?",
   "en": "Is there also a version for drinking water?"
  },
+ "51f6e70bbcff": {
+  "nl": "Ja, als de bak groot genoeg is: minimaal 110% van de grootste IBC, of 10% van de totale inhoud als dat meer is. Voor 2 tot 11 volle IBC's van 1.000 liter is dat 1.100 liter. Zet alleen stoffen bij elkaar die niet met elkaar reageren.",
+  "en": "Yes, if the tray is large enough: at least 110% of the largest IBC, or 10% of the total volume if that is more. For 2 to 11 full 1,000-litre IBCs that is 1,100 litres. Only place substances together that do not react with each other."
+ },
  "520afcd88340": {
   "nl": "2,50 × 2,16 × 0,35 m",
   "en": "2.50 × 2.16 × 0.35 m"
@@ -1623,6 +1603,10 @@
   "nl": "Hoe snel staat een open zelfdragende tank?",
   "en": "How quickly is an open self-supporting tank in place?"
  },
+ "56ce9845277f": {
+  "nl": "Water nodig op een plek zonder aansluiting? De Flextanker is een flexibele tank zonder frame die u op een aanhanger, pick-up of oplegger legt. Zo vervoert u 500 tot 10.000 liter water naar de plek waar het nodig is.",
+  "en": "Need water at a place without a connection? The Flextanker is a flexible tank without a frame that you place on a trailer, pick-up or semi-trailer. That way you transport 500 to 10,000 litres of water to where it is needed."
+ },
  "56d6f019f0c3": {
   "nl": "Tijdelijke wateropslag op de bouwplaats",
   "en": "Temporary water storage on the construction site"
@@ -1642,10 +1626,6 @@
  "57ba89e9a802": {
   "nl": "Een geluidsscherm werkt het best zo dicht mogelijk bij de geluidsbron. Houd rekening met de windbelasting op uw locatie, en houd afstand tot hete motoren en aggregaten: de mat is bruikbaar tot maximaal +70 °C.",
   "en": "A noise barrier works best as close as possible to the noise source. Take the wind load at your location into account, and keep a distance from hot engines and generators: the mat can be used up to a maximum of +70 °C."
- },
- "57c45a799b74": {
-  "nl": "Wat is het verschil tussen een flexibele en een stalen lekbak?",
-  "en": "What is the difference between a flexible and a steel spill tray?"
  },
  "585b73cc10c3": {
   "nl": "Flexibele brandstoftanks (Fuelbase) voor diesel en verwarmingsolie.",
@@ -1718,6 +1698,10 @@
  "5b8bd8841181": {
   "nl": "6,00 × 5,80 m",
   "en": "6.00 × 5.80 m"
+ },
+ "5b9cb0c4b128": {
+  "nl": "Mobiele watertank voor aanhanger of pick-up",
+  "en": "Mobile water tank for trailer or pick-up"
  },
  "5be11d2ebbd2": {
   "nl": "Van welk materiaal is een wasmat en hoe zwaar is hij?",
@@ -1822,14 +1806,6 @@
  "606cc1a59d2d": {
   "nl": "8.000 l",
   "en": "8,000 l"
- },
- "6105b2ae20ce": {
-  "nl": "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u bij de [flexibele lekbak voor IBC's en vaten](/flexibele-lekbak/).",
-  "en": "Which size you need for 1, 2, 4 or 10 IBCs, with a worked example, is shown with the [flexible spill tray for IBCs and drums](/flexibele-lekbak/)."
- },
- "615a658a525f": {
-  "nl": "Wat is een flexibele lekbak?",
-  "en": "What is a flexible spill tray?"
  },
  "619320e34fcf": {
   "nl": "Machines en installaties",
@@ -2051,6 +2027,10 @@
   "nl": "Personen",
   "en": "People"
  },
+ "6c96f9a53b8c": {
+  "nl": "Mag ik meerdere IBC's in één lekbak zetten?",
+  "en": "Can I put several IBCs in one spill tray?"
+ },
  "6ccedeb368a4": {
   "nl": "2 jaar, uit te breiden tot 10 jaar bij jaarlijkse geautoriseerde inspectie (fabrieksgarantie)",
   "en": "2 years, extendable to 10 years with an annual authorised inspection (manufacturer's warranty)"
@@ -2102,6 +2082,10 @@
  "6f28a21f8bf9": {
   "nl": "UAN en vloeibare meststoffen",
   "en": "UAN and liquid fertilisers"
+ },
+ "6f3d1f218fbc": {
+  "nl": "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u op de pagina [lekbak voor IBC's](/flexibele-lekbak/).",
+  "en": "Which size you need for 1, 2, 4 or 10 IBCs, with a worked example, is shown on the page [spill tray for IBCs](/flexibele-lekbak/)."
  },
  "6f4a71b3e32e": {
   "nl": "Ik zoek brandstofopslag op locatie",
@@ -2431,10 +2415,6 @@
   "nl": "439 kg",
   "en": "439 kg"
  },
- "7e6517e6fe30": {
-  "nl": "Mobiele watertank voor watervoorziening op locatie",
-  "en": "Mobile water tank for water supply on location"
- },
  "7eb9ea276b14": {
   "nl": "226 liter",
   "en": "226 litres"
@@ -2559,10 +2539,6 @@
   "nl": "Mestzak & flexibele mestopslag (50–300 m³) | EnviroFlow",
   "en": "Manure bag & flexible manure storage (50–300 m³) | EnviroFlow"
  },
- "85787ccc0392": {
-  "nl": "Ja. Naast standaardmaten zijn opvangbakken op maat mogelijk, bijvoorbeeld voor een bepaalde ruimte, een voertuig of een machine. Vraag maatwerk aan met de afmetingen en een foto van de locatie.",
-  "en": "Yes. In addition to standard sizes, custom spill trays are possible, for example for a specific space, a vehicle or a machine. Request a custom solution with the dimensions and a photo of the location."
- },
  "86645525d8b1": {
   "nl": "Leverbaar als Exflooder en als Exflooder+ (met koppelmof). Optioneel: beschermmat onder de kering en opberghoes.",
   "en": "Available as Exflooder and as Exflooder+ (with coupling sleeve). Optional: protective mat under the barrier and storage bag."
@@ -2575,10 +2551,6 @@
   "nl": "9,50 × 3,69 × 0,35 m (l × b × h)",
   "en": "9.50 × 3.69 × 0.35 m (l × w × h)"
  },
- "8716e0eefe05": {
-  "nl": "Is een flexibele opvangbak geschikt voor mijn vloeistof?",
-  "en": "Is a flexible spill tray suitable for my liquid?"
- },
  "87266b8d2ce3": {
   "nl": "Bij het wassen van voertuigen en materieel komt waswater met reinigingsmiddelen, olie en vuil vrij. Op een terrein zonder wasplaats loopt dat water de bodem of het riool in.",
   "en": "Washing vehicles and equipment releases wash water containing cleaning agents, oil and dirt. On a site without a wash bay, that water runs into the soil or the sewer."
@@ -2590,10 +2562,6 @@
  "874bc3a82b34": {
   "nl": "Decontaminatiematten voor voertuigen | EnviroFlow",
   "en": "Decontamination mats for vehicles | EnviroFlow"
- },
- "8773298f4ad9": {
-  "nl": "Bij EnviroFlow kost een flexibele lekbak vanaf {prijs:opvangbak-starter-1-vat} excl. btw (Starter in PVC voor 1 vat). Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} in PVC en {prijs:opvangbak-1-ibc} in EVA. Voor grotere aantallen of maatwerk maken wij graag een offerte.",
-  "en": "At EnviroFlow a flexible spill berm costs from {prijs:opvangbak-starter-1-vat} excl. VAT (Starter in PVC for 1 drum). A berm for one IBC costs {prijs:opvangbak-starter-1-ibc} in PVC and {prijs:opvangbak-1-ibc} in EVA. For larger quantities or custom sizes we are happy to send you a quote."
  },
  "87c0902ddfda": {
   "nl": "12,66 × 5,20 m",
@@ -2706,10 +2674,6 @@
  "8d64be35ce35": {
   "nl": "16,87 × 11,86 m",
   "en": "16.87 × 11.86 m"
- },
- "8d6a461717a1": {
-  "nl": "Wat kost een flexibele lekbak?",
-  "en": "How much does a flexible spill berm cost?"
  },
  "8d7e9d2e41c2": {
   "nl": "11,74 × 6,60 m",
@@ -2882,10 +2846,6 @@
  "97f56c7a8217": {
   "nl": "Waterbase W afvalwatertanks",
   "en": "Waterbase W waste water tanks"
- },
- "97fd896fce70": {
-  "nl": "Mobiele watertank voor watervoorziening op locatie | EnviroFlow",
-  "en": "Mobile water tank for water supply on location | EnviroFlow"
  },
  "9809f6e28038": {
   "nl": "Flexibele mesttanks en mestzakken voor extra opslagcapaciteit voor drijfmest en slurry. Prijs op aanvraag.",
@@ -3123,6 +3083,10 @@
   "nl": "Brandstoftanks (Fuelbase)",
   "en": "Fuel tanks (Fuelbase)"
  },
+ "a47b1c824374": {
+  "nl": "Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).",
+  "en": "Only need fire water temporarily, for example during construction? Compare the tanks for [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/)."
+ },
  "a492fd25d43a": {
   "nl": "Afwijkende afmetingen",
   "en": "Non-standard dimensions"
@@ -3311,10 +3275,6 @@
   "nl": "Ja. Volgens de fabrikant is het gelakte, UV-bestendige PVC-weefsel van 1.300 g/m² bestand tegen vorst tot −30 °C.",
   "en": "Yes. According to the manufacturer, the lacquered, UV-resistant PVC fabric of 1,300 g/m² is resistant to frost down to −30 °C."
  },
- "af25331f3731": {
-  "nl": "Ja. Alle standaardmaten bestelt u direct in de webshop: voor vaten, IBC's, een aggregaat, een tankwagen of een vrachtwagen. Heeft u een andere maat of maatwerk nodig? Vraag dan een offerte aan.",
-  "en": "Yes. You can order all standard sizes directly in the webshop: for drums, IBCs, a generator, a tanker truck or a lorry. Need a different size or a custom solution? Then request a quote."
- },
  "af2f55a72438": {
   "nl": "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder één vat. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
   "en": "This flexible spill tray (drip tray) catches leaks and spills under one drum. This prevents oil, acid or other liquids from ending up on the floor, in the soil or in the sewer."
@@ -3427,10 +3387,6 @@
   "nl": "Landbouw",
   "en": "Agriculture"
  },
- "b53aec88bb22": {
-  "nl": "Bij de Plus-uitvoering in EVA kan dat volgens de fabrikant. Haal de steunen weg en leg de opstaande wand plat; dan kan een heftruck of zelfs een vrachtwagen over de bodem rijden. Voor tankwagens en vrachtwagens zijn er lange modellen. Schade bij het in- en uitrijden valt niet onder de garantie.",
-  "en": "With the Plus version in EVA this is possible, according to the manufacturer. Remove the supports and lay the upright wall flat; a forklift or even a lorry can then drive over the base. There are long models for tanker trucks and lorries. Damage caused when driving in and out is not covered by the warranty."
- },
  "b56b37ff0641": {
   "nl": "Noodvoorziening bij storingen",
   "en": "Emergency supply during outages"
@@ -3438,6 +3394,10 @@
  "b58e98d7af2a": {
   "nl": "UAN",
   "en": "UAN"
+ },
+ "b5bd32ec1d7a": {
+  "nl": "Lekbak voor IBC: flexibele lekbakken voor 1, 2, 4 of 10 IBC's en voor vaten, in PVC of EVA, met ruim 110% opvang volgens PGS 15. Prijzen excl. btw.",
+  "en": "Spill tray for IBCs: flexible spill trays for 1, 2, 4 or 10 IBCs and for drums, in PVC or EVA, with more than 110% containment under PGS 15. Prices excl. VAT."
  },
  "b5ce34d7d65d": {
   "nl": "Op bouwprojecten, bij noodstroom of tijdelijke verwarming moet brandstof dicht bij het gebruik worden opgeslagen. Lekkage van brandstof leidt snel tot bodemverontreiniging.",
@@ -3495,10 +3455,6 @@
   "nl": "1,99 × 1,44 m",
   "en": "1.99 × 1.44 m"
  },
- "b8e8454805fa": {
-  "nl": "Flexibele lekbak voor IBC en vaten | 1, 2, 4 of 10 IBC's | EnviroFlow",
-  "en": "Flexible spill tray for IBCs and drums | 1, 2, 4 or 10 IBCs | EnviroFlow"
- },
  "b8f4373a34b3": {
   "nl": "Akkerbouw",
   "en": "Arable farming"
@@ -3518,10 +3474,6 @@
  "b9fd020b08f5": {
   "nl": "Van 2,90 × 2,45 × 1,10 m (5.000 l) tot 5,00 × 4,20 × 1,45 m (25.000 l), zie uitvoeringen",
   "en": "From 2.90 × 2.45 × 1.10 m (5,000 l) to 5.00 × 4.20 × 1.45 m (25,000 l), see versions"
- },
- "ba20b4c500da": {
-  "nl": "Vaten op pallets in een flexibele lekbak in een bedrijfshal",
-  "en": "Drums on pallets in a flexible spill tray in a commercial hall"
  },
  "ba2edf30fbf9": {
   "nl": "Opslag van andere vloeibare meststoffen",
@@ -3723,9 +3675,17 @@
   "nl": "Flexibele UAN-tank",
   "en": "Flexible UAN tank"
  },
+ "c5ebdb9d5035": {
+  "nl": "Mobiele watertank voor aanhanger of pick-up | EnviroFlow",
+  "en": "Mobile water tank for trailer or pick-up | EnviroFlow"
+ },
  "c5ff035cc06c": {
   "nl": "Opvang & spill containment",
   "en": "Spill containment"
+ },
+ "c655380b02a0": {
+  "nl": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
+  "en": "Four IBCs with liquid in a flexible spill tray in a work area, with a pallet truck next to them"
  },
  "c6650343468f": {
   "nl": "Is er opvang voor lekkages en morsingen bij het tanken?",
@@ -3750,10 +3710,6 @@
  "c6dea865879f": {
   "nl": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
   "en": "Intended for short-term contact with chemicals. According to the manufacturer suitable for, among others, engine oil, antifreeze, battery acid, hydrochloric acid 10%, water-glycol solution and calcium chloride solution. Not suitable for petrol, diesel, glycol 100%, isopropanol 100%, oleic acid and hydrochloric acid 32%. In doubt? Choose the Plus version in EVA or contact us."
- },
- "c6fb599d6305": {
-  "nl": "Een flexibele lekbak is een opvangbak van sterk, gecoat weefsel met opstaande randen. Hij vangt lekkages en morsingen op onder IBC's, vaten, machines en voertuigen, zodat de vloeistof niet op de vloer, in de bodem of in het riool komt. Hij is licht, staat er in enkele minuten en is leeg op te vouwen. Daarom wordt hij ook opvouwbare of mobiele lekbak genoemd.",
-  "en": "A flexible spill tray is a containment tray made of strong, coated fabric with raised edges. It catches leaks and spills under IBCs, drums, machines and vehicles, so the liquid does not end up on the floor, in the soil or in the sewer. It is light, is set up in a few minutes and folds up when empty. That is why it is also called a foldable or portable spill tray."
  },
  "c6fdd4674bab": {
   "nl": "8,77 × 7,10 m",
@@ -4115,6 +4071,10 @@
   "nl": "Niet elke situatie past in een standaardmaat. Een opvangbak rond een specifieke machine, een tank voor een ruimte met beperkte hoogte of een afwijkende aansluiting: vertel ons wat u nodig heeft.",
   "en": "Not every situation fits a standard size. A spill tray around a specific machine, a tank for a space with limited height or a non-standard connection: tell us what you need."
  },
+ "d91fbfc6d6b4": {
+  "nl": "Er zijn ook lekbakken voor vaten, aggregaten en voertuigen. Een flexibele lekbak (spill containment berm) is licht, staat er in enkele minuten en vouwt u leeg weer op. Daarom heet hij ook opvouwbare of mobiele lekbak.",
+  "en": "There are also spill trays for drums, generators and vehicles. A flexible spill tray (spill containment berm) is light, is in place within minutes and folds up again when empty. That is why it is also called a foldable or portable spill tray."
+ },
  "d92617bb2435": {
   "nl": "3,97 × 2,00 × 0,20 m",
   "en": "3.97 × 2.00 × 0.20 m"
@@ -4250,6 +4210,10 @@
  "dedb82b3db3d": {
   "nl": "Moet de tank verplaatsbaar zijn?",
   "en": "Does the tank need to be movable?"
+ },
+ "df4d6b843a01": {
+  "nl": "Hoeveel liter moet een IBC lekbak kunnen opvangen?",
+  "en": "How many litres must an IBC spill tray hold?"
  },
  "dfc1cde957d8": {
   "nl": "Brandwatertanks (Waterbase F)",
@@ -4395,6 +4359,10 @@
   "nl": "PVC lekbak voor tankwagen (Starter), 11.655 liter | EnviroFlow",
   "en": "PVC spill tray for tanker truck (Starter), 11,655 litres | EnviroFlow"
  },
+ "e68811450397": {
+  "nl": "Wat kost een lekbak voor een IBC?",
+  "en": "What does a spill tray for an IBC cost?"
+ },
  "e694ea8f42f5": {
   "nl": "Polyesterweefsel, aan beide zijden PVC-gecoat en gelakt, UV-bestendig, cadmiumvrij; 1.300 g/m²; treksterkte 4.400 N/5 cm",
   "en": "Polyester fabric, PVC-coated and lacquered on both sides, UV-resistant, cadmium-free; 1,300 g/m²; tensile strength 4,400 N/5 cm"
@@ -4467,10 +4435,6 @@
   "nl": "Volgens de fabrikant niet. De tank is gemaakt van polyesterweefsel met aan beide zijden een coating van thermoplastisch polyurethaan (TPU) met lage migratie. Het weefsel is conform BS 6920 en heeft een Brits WRAS-certificaat. Het is BPA- en ftalaatvrij.",
   "en": "According to the manufacturer it does not. The tank is made of polyester fabric coated on both sides with low-migration thermoplastic polyurethane (TPU). The fabric complies with BS 6920 and has a British WRAS certificate. It is BPA- and phthalate-free."
  },
- "ea1f895589b2": {
-  "nl": "Water nodig op een plek zonder aansluiting? Met een mobiele watertank regelt u een mobiele watervoorziening op locatie. De Flextanker is een flexibele tank zonder frame die u op een aanhanger, pick-up of oplegger legt. Zo vervoert u 500 tot 10.000 liter water naar de plek waar het nodig is.",
-  "en": "Need water at a place without a connection? A mobile water tank gives you a mobile water supply on location. The Flextanker is a flexible tank without a frame that you place on a trailer, pick-up or semi-trailer. That way you transport 500 to 10,000 litres of water to where it is needed."
- },
  "ea2c6431f5c4": {
   "nl": "Opblaasbare wasmat 6 × 3 m voor het opvangen van waswater, met oprijstroken.",
   "en": "Inflatable wash mat 6 × 3 m for collecting wash water, with drive-on strips."
@@ -4494,6 +4458,10 @@
  "eae29162596d": {
   "nl": "0,80 m",
   "en": "0.80 m"
+ },
+ "eb0b8bdb0a07": {
+  "nl": "Voor één volle IBC van 1.000 liter minimaal 1.100 liter: 110% van de grootste verpakking, volgens PGS 15. De lekbak voor 1 IBC vangt 1.149 liter op.",
+  "en": "For one full 1,000-litre IBC at least 1,100 litres: 110% of the largest container, under PGS 15. The spill tray for 1 IBC holds 1,149 litres."
  },
  "eb3b1e5cf7ee": {
   "nl": "10 tot 265 m³",
@@ -4574,6 +4542,10 @@
  "eddc369b8ae7": {
   "nl": "9,62 × 3,66 m",
   "en": "9.62 × 3.66 m"
+ },
+ "ee0ee444d9d1": {
+  "nl": "Water nodig op de bouwplaats? Lees alles over [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Staan er IBC's met olie of chemicaliën? Bekijk de [lekbak voor IBC's](/flexibele-lekbak/).",
+  "en": "Need water on the construction site? Read all about [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Are there IBCs with oil or chemicals? See the [spill tray for IBCs](/flexibele-lekbak/)."
  },
  "ee31ad1d5496": {
   "nl": "Exnoiser-matten bevestigt u aan bouwhekken, steigers of andere constructies. Zo bouwt u een geluidsscherm rond een bouwplaats, boorlocatie of installatie. De matten zijn horizontaal en verticaal aan elkaar te koppelen.",
@@ -4715,10 +4687,6 @@
   "nl": "Flexibele lekbakken / opvangbakken",
   "en": "Flexible spill berms / containment"
  },
- "f77fdd8872d7": {
-  "nl": "De benodigde opvangcapaciteit hangt af van het aantal en de inhoud van de verpakkingen en van de regels die voor uw situatie gelden, bijvoorbeeld PGS 15. Controleer de eisen in de officiële publicatie of bij uw bevoegd gezag. Wij rekenen graag met u mee.",
-  "en": "The required containment capacity depends on the number and volume of the containers and on the rules that apply to your situation, for example the Dutch PGS 15 guideline. Check the requirements in the official publication or with your competent authority. We are happy to do the calculations with you."
- },
  "f7c2514098e2": {
   "nl": "Publicatiereeks Gevaarlijke Stoffen (PGS 15)",
   "en": "Dutch Hazardous Substances Publication Series (PGS 15, in Dutch)"
@@ -4847,10 +4815,6 @@
   "nl": "Flexibele IBC opvangbak voor tien IBC's. Opvangcapaciteit 5.836 liter.",
   "en": "Flexible IBC spill tray for ten IBCs. Containment capacity 5,836 litres."
  },
- "fdf5ac4db805": {
-  "nl": "Een flexibele lekbak is licht, snel te plaatsen en makkelijk te verplaatsen. Leeg vouwt u hem weer op; daarom wordt hij ook wel opvouwbare of mobiele lekbak genoemd. Hij is geschikt voor de tijdelijke opslag van vaten en IBC's, wisselende werkplekken en situaties waar een stalen lekbak niet past of te zwaar is.",
-  "en": "A flexible spill tray is light, quick to set up and easy to move. When empty, you simply fold it up again; that is why it is also called a foldable or portable spill tray. It is suitable for the temporary storage of drums and IBCs, changing work sites and situations where a steel spill tray does not fit or is too heavy."
- },
  "fed3e3f1e40b": {
   "nl": "De Waterbase W is een dichte, verplaatsbare tank voor afvalwater, fecaliën en vuil water. Geschikt voor tijdelijke containerbases, modulaire woningen, evenementen en campings, en voor het opvangen van decontaminatiewater.",
   "en": "The Waterbase W is a closed, movable tank for waste water, sewage and dirty water. Suitable for temporary container bases, modular homes, events and campsites, and for collecting decontamination water."
@@ -4874,5 +4838,9 @@
  "ff9a360be8e7": {
   "nl": "Grotere opslaglocaties",
   "en": "Larger storage locations"
+ },
+ "ffe4d6154cc7": {
+  "nl": "Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} excl. btw in PVC en {prijs:opvangbak-1-ibc} excl. btw in EVA. Voor vaten begint het bij {prijs:opvangbak-starter-1-vat} excl. btw. Voor grotere aantallen of maatwerk maken wij graag een offerte.",
+  "en": "A spill tray for one IBC costs {prijs:opvangbak-starter-1-ibc} excl. VAT in PVC and {prijs:opvangbak-1-ibc} excl. VAT in EVA. For drums, prices start at {prijs:opvangbak-starter-1-vat} excl. VAT. For larger quantities or custom sizes, we are happy to send you a quote."
  }
 }

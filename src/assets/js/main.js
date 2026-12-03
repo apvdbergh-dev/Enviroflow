@@ -93,6 +93,11 @@
       if (!isNaN(v)) el.textContent = EF.fmt(mode === 'incl' ? v * (1 + rate) : v);
     });
     document.querySelectorAll('[data-vat-label]').forEach(function (el) { el.textContent = mode === 'incl' ? EF.L('incl. btw', 'incl. VAT') : EF.L('excl. btw', 'excl. VAT'); });
+    // Regel onder de prijs: altijd het andere bedrag (standaard incl. btw).
+    document.querySelectorAll('[data-price-alt]').forEach(function (el) {
+      var v = parseFloat(el.getAttribute('data-price-alt'));
+      if (!isNaN(v)) el.textContent = mode === 'incl' ? EF.fmt(v) + ' ' + EF.L('excl. btw', 'excl. VAT') : EF.fmt(Math.round(v * (1 + rate) * 100) / 100) + ' ' + EF.L('incl. btw', 'incl. VAT');
+    });
     document.querySelectorAll('[data-vat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vat') === mode)); });
   };
   document.querySelectorAll('[data-vat]').forEach(function (b) {

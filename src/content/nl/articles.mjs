@@ -48,7 +48,8 @@ const L = {
   lekbak: '/flexibele-lekbak/',
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
-  brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/'
+  brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/',
+  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/' // hoofdpagina tijdelijke wateropslag en mobiele watervoorziening
 };
 const UPDATED = '2026-10-17';
 
@@ -225,7 +226,7 @@ export default [
       'Leeg weegt hij **57 tot 63 kg**, afhankelijk van de pallet. Gevuld met water ruim **1.050 kg**.',
       "Er zijn ook IBC's van **300, 600 en 800 liter**. Die van 600 liter hebben het grondvlak van een europallet: 120 × 80 cm.",
       'Of u mag **stapelen**, hangt af van de fabrikant en van het gewicht van de inhoud.',
-      `Onder één volle IBC hoort minimaal 1.100 liter opvang als PGS 15 geldt. Bekijk de [flexibele lekbakken voor IBC's](${L.opvang}).`
+      `Onder één volle IBC hoort minimaal 1.100 liter opvang als PGS 15 geldt. Bekijk de [lekbakken voor IBC's](${L.ibc}).`
     ],
     sections: [
       {
@@ -327,7 +328,7 @@ export default [
           ],
           note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel en benzine.'
         },
-        after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [flexibele lekbak voor IBC's en vaten](${L.ibc}).`]
+        after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [lekbak voor IBC's](${L.ibc}).`]
       }
     ],
     faq: [
@@ -587,7 +588,7 @@ export default [
       {
         h: 'Wanneer kiest u een flexibele tank?',
         list: [
-          'U heeft opslag nodig voor een project, een seizoen of een calamiteit.',
+          `U heeft opslag nodig voor een project, een seizoen of een calamiteit. Voor water staan de mogelijkheden bij [tijdelijke wateropslag](${L.wateropslag}).`,
           'Een fundering of hijswerk is niet mogelijk of niet gewenst.',
           'U wilt snel extra capaciteit, zonder bouwwerkzaamheden.',
           'Er is ruimte in de breedte, maar niet in de hoogte.'
@@ -640,32 +641,52 @@ export default [
   {
     slug: 'tijdelijke-wateropslag-op-de-bouwplaats',
     kicker: 'Water',
-    title: 'Tijdelijke wateropslag op de bouwplaats, bij evenementen en storingen',
-    seoTitle: 'Tijdelijke wateropslag: bouwplaats, evenement of storing | EnviroFlow',
-    description: 'Tijdelijk water nodig op een bouwplaats, bij een evenement of tijdens een storing? Vijf manieren om water op te slaan, van open tank tot buffertank.',
+    // Hoofdpagina voor "tijdelijke wateropslag" en "mobiele watervoorziening" (december 2026). De categoriepagina's linken hierheen.
+    title: 'Tijdelijke wateropslag en mobiele watervoorziening',
+    seoTitle: 'Tijdelijke wateropslag & mobiele watervoorziening | EnviroFlow',
+    description: 'Tijdelijk water nodig op de bouwplaats, bij een evenement, in de landbouw of als bluswater? Flexibele en mobiele watertanks van 500 liter tot 300 m³.',
     published: UPDATED,
     updated: '2026-12-03',
-    image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Gevulde flexibele watertank op een parkeerterrein' },
-    intro: 'Op een bouwplaats, bij een evenement of tijdens een storing is vaak tijdelijk water nodig op een plek zonder (voldoende) aansluiting. Bijvoorbeeld om materieel te reinigen, om stof te beperken, als bluswater of als drinkwater. Een vaste tank bouwen is dan te duur of duurt te lang. Een flexibele of open tank lost dat op.',
+    image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Gevulde flexibele watertank van 30.000 liter op een parkeerterrein' },
+    intro: 'Voor tijdelijke wateropslag gebruikt u een flexibele of open watertank: snel geplaatst, en na gebruik leeg en opgevouwen. Moet het water naar de plek van gebruik, dan maakt een mobiele watertank van een aanhanger of pick-up een watervoorziening op wielen. Er zijn tanks van 500 liter tot 300 m³, voor proceswater, regenwater, bluswater en, met een aparte drinkwatertank, drinkwater.',
+    cta: [{ label: 'Offerte aanvragen', href: '/offerte-aanvragen/?categorie=Tijdelijke%20wateropslag' }, { label: 'Welke tank past?', href: '#welke-tank-voor-welk-gebruik' }],
     takeaways: [
-      'Een open tank staat er binnen enkele minuten en is direct te vullen.',
-      'Een flexibele buffertank slaat tot 250 m³ op, met een maximale hoogte van 1,4 m.',
-      'Voor drinkwater is een aparte tank met een drinkwatercertificaat nodig.',
-      'Na het project maakt u de tank leeg, laat u hem drogen en vouwt u hem op.'
+      'Een mobiele watertank (500 tot 10.000 liter) legt u op een aanhanger, pick-up of oplegger.',
+      'Een open tank staat er binnen enkele minuten; een flexibele buffertank slaat tot 250 m³ op.',
+      'Voor drinkwater is een aparte drinkwatertank nodig.',
+      'Na gebruik maakt u de tank leeg, laat u hem drogen en vouwt u hem op.'
     ],
     sections: [
       {
-        h: 'Vijf oplossingen vergeleken',
+        h: 'Welke tank voor welk gebruik?',
         table: {
-          head: ['Oplossing', 'Inhoud', 'Goed voor', 'Let op'],
+          head: ['Tank', 'Inhoud', 'Afmetingen', 'Gebruik'],
           rows: [
-            [`[Open tank (Hydronion)](${L.open})`, '5.000 tot 25.000 liter', 'Snel veel water, vullen en afnemen door meerdere eenheden tegelijk', 'Open bovenkant'],
-            [`[Flexibele buffertank (Waterbase R)](${L.buffer})`, '10 tot 250 m³', 'Grote hoeveelheden proces- of regenwater', 'Vlakke ondergrond nodig'],
-            [`[Industriewatertank 30.000 l](${L.buffer})`, '30 m³', 'Industriewater en vuil water, één vaste maat (8,78 × 4,95 m)', 'Geen drinkwater'],
-            [`[Mobiele tank (Flextanker)](${L.mobiel})`, '500 tot 10.000 liter', 'Water verplaatsen op een aanhanger of pick-up', 'Kies de maat bij uw aanhanger'],
-            [`[Drinkwatertank (Waterbase D Plus)](${L.drinkwater})`, '500 liter tot 200 m³', 'Drinkwater op locatie', 'Buitenlandse certificaten, geen Nederlandse goedkeuring']
-          ]
-        }
+            ['[Mobiele watertank (Flextanker)](/producten/mobiel-en-calamiteiten/mobiele-watertanks/exflo-flextanker/)', '500 tot 10.000 liter', 'Maat afgestemd op uw aanhanger, pick-up of oplegger', 'Water vervoeren naar de plek van gebruik'],
+            ['[Open tank (Hydronion)](/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/exflo-hydronion/)', '5.000 tot 25.000 liter', '2,90 × 2,45 × 1,10 m tot 5,00 × 4,20 × 1,45 m', 'Snel veel water, bluswater, calamiteiten'],
+            ['[Buffertank (Waterbase R)](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-retentietank/)', '10 tot 250 m³', '6,50 × 2,90 m tot 18,50 × 11,80 m', 'Proces- en regenwater, langere tijd'],
+            ['[Industriewatertank 30.000 liter](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-30000/)', '30 m³', '8,78 × 4,95 m', 'Industriewater en vuil water, geen drinkwater'],
+            ['[Drinkwatertank (Waterbase D Plus)](/producten/flexibele-tanks/drinkwatertanks/exflo-waterbase-d-plus/)', '500 tot 200.000 liter', '1,99 × 1,44 m tot 13,90 × 13,00 m', 'Drinkwater op locatie'],
+            ['[Brandwatertank (Waterbase F)](/producten/flexibele-tanks/brandwatertanks/exflo-waterbase-f/)', '50 tot 300 m³', '8,78 × 7,45 m tot 20,50 × 11,86 m', 'Bluswater, ook in de winter']
+          ],
+          note: 'Afmetingen volgens de fabrikant: lengte × breedte, bij de open tank ook de hoogte. Deze tanks leveren wij op aanvraag; de prijs hangt af van de maat.'
+        },
+        after: ['Weet u welke tank en welke inhoud u zoekt? [Vraag een offerte aan](/offerte-aanvragen/?categorie=Tijdelijke%20wateropslag). Twijfelt u, bel ons, dan kijken wij met u mee.']
+      },
+      {
+        h: 'Waar gebruikt u tijdelijke wateropslag voor?',
+        list: [
+          '**Bouwplaats:** water om materieel te reinigen, om stof te beperken of voor de keet, op een plek zonder aansluiting.',
+          '**Evenementen:** water voor een paar dagen, bijvoorbeeld om schoon te maken of om stof op het terrein te beperken. Water om te drinken alleen uit een drinkwatertank.',
+          '**Landbouw:** regenwater opvangen en hergebruiken in een buffertank, of een bluswatervoorziening op het erf.',
+          '**Bluswater:** tijdelijk met een open tank, of voor langere tijd met een [brandwatertank](' + L.brandwater + ') die ook in de winter bruikbaar blijft.',
+          '**Storing of droogte:** valt de watervoorziening uit, dan vangt een tank tijdelijk water op en bewaart hij het.'
+        ]
+      },
+      {
+        h: 'Mobiele watervoorziening: de tank op een aanhanger',
+        p: ['De Flextanker is een flexibele tank zonder frame. U legt hem op een aanhanger, pick-up of oplegger, vult hem bij een kraan of aansluiting en rijdt het water naar de plek waar het nodig is. Er zijn maten van 500 tot 10.000 liter, en een tank van 300 liter voor quads en ATV-aanhangers. Voor drinkwater is er een drinkwateruitvoering.'],
+        image: { src: IMG + 'flextanker.jpg', alt: 'Flexibele mobiele watertank (Flextanker) op een aanhanger', caption: 'Een mobiele watertank maakt van een aanhanger een watervoorziening op wielen.' }
       },
       {
         h: 'Waar let u op?',
@@ -683,14 +704,8 @@ export default [
       },
       {
         h: 'Veel water, lange tijd: de buffertank',
-        p: ['Een flexibele buffertank is gesloten en geschikt voor grote volumes. De tank ligt laag: zelfs de grootste uitvoering van 250 m³ is maximaal 1,4 m hoog. Leeg weegt hij tussen de 63 en 599 kg, afhankelijk van de maat.']
-      },
-      {
-        h: 'Bij een evenement of storing',
-        p: [
-          'Bij een evenement is water vaak maar een paar dagen nodig, bijvoorbeeld om schoon te maken of om stof op het terrein te beperken. Een open tank of een [mobiele tank op een aanhanger](' + L.mobiel + ') is dan handig: snel klaar voor gebruik en na afloop weer opgevouwen.',
-          'Valt de watervoorziening uit door een storing, onderhoud of droogte, dan kan een tank tijdelijk water opvangen en bewaren. Gaat het om water om te drinken, gebruik dan altijd een [drinkwatertank](' + L.drinkwater + ').'
-        ]
+        p: ['Een flexibele buffertank is gesloten en geschikt voor grote volumes. De tank ligt laag: zelfs de grootste uitvoering van 250 m³ is maximaal 1,4 m hoog. Leeg weegt hij tussen de 63 en 599 kg, afhankelijk van de maat.'],
+        image: { src: IMG + 'waterbase-r.jpg', alt: 'Gevulde flexibele buffertank (Waterbase R) naast een bakstenen gebouw', caption: 'Een buffertank ligt laag en slaat tot 250 m³ op.' }
       },
       {
         h: 'Zo pakt u het aan',
@@ -699,23 +714,26 @@ export default [
           { t: 'Kies de plek', d: 'Vlak, bereikbaar voor de vrachtwagen of pomp, en niet in de looproute van zwaar materieel.' },
           { t: 'Maak de ondergrond klaar', d: 'Verwijder stenen en scherpe delen. Een zandbed of een beschermmat onder de tank helpt.' },
           { t: 'Sluit aan en vul', d: 'De tanks hebben Storz-koppelingen, zodat brandweer- en bouwslangen direct passen.' },
-          { t: 'Opruimen na het project', d: 'Leeg maken, laten drogen en opvouwen. Zo is de tank klaar voor het volgende project.' }
+          { t: 'Opruimen na gebruik', d: 'Leeg maken, laten drogen en opvouwen. Zo is de tank klaar voor de volgende keer.' }
         ]
       },
       {
-        h: 'Drinkwater: let op de houdbaarheid',
+        h: 'Drinkwater: alleen in een drinkwatertank',
         p: ['Voor drinkwater gebruikt u een aparte tank van een materiaal dat geschikt is voor contact met drinkwater. De Waterbase D Plus heeft volgens de fabrikant een Pools PZH-certificaat en is gemaakt van weefsel conform BS 6920 met een Brits WRAS-certificaat. Dat zijn geen Nederlandse goedkeuringen; controleer welke eisen voor uw situatie gelden.'],
-        callout: { t: 'Goed om te weten', d: 'Volgens de fabrikant moet drinkwater uit een flexibele tank bij 20 °C binnen 24 tot 48 uur worden gebruikt. Daarna kunnen bacteriën snel groeien.' }
+        callout: { t: 'Goed om te weten', d: 'Volgens de fabrikant moet drinkwater uit een flexibele tank bij 20 °C binnen 24 tot 48 uur worden gebruikt. Daarna kunnen bacteriën snel groeien.' },
+        image: { src: IMG + 'waterbase-d-plus-2.jpg', alt: 'Gevulde flexibele drinkwatertank (Waterbase D Plus) op een grasveld', caption: 'Drinkwater bewaart u alleen in een tank die daarvoor bedoeld is.' }
       }
     ],
     faq: [
       { q: 'Hoe snel staat een tijdelijke watertank?', a: 'Een open tank is volgens de fabrikant in twee minuten opgezet. Een gesloten afvalwatertank staat in ongeveer 30 minuten. Daarna volgt het vullen.' },
-      { q: 'Kan ik de tank na het project hergebruiken?', a: 'Ja. Maak hem leeg, laat hem drogen en vouw hem op. Leeg neemt hij maar een paar procent van zijn volume in.' },
+      { q: 'Hoeveel water past er in een mobiele watertank?', a: 'De Flextanker is er van 500 tot 10.000 liter. Welke maat past, hangt af van uw aanhanger, pick-up of oplegger. Voor quads en ATV-aanhangers is er een tank van 300 liter.' },
       { q: 'Welke tank kies ik voor een evenement van een paar dagen?', a: 'Voor korte inzet is een open tank of een mobiele tank op een aanhanger vaak het handigst: snel opgezet en na afloop weer opgevouwen. Gaat het om drinkwater, kies dan een drinkwatertank.' },
-      { q: 'Mag ik drinkwater in elke watertank bewaren?', a: 'Nee. Gebruik een tank die bedoeld is voor drinkwater, zoals de Waterbase D Plus, en gebruik het water op tijd.' }
+      { q: 'Mag ik drinkwater in elke watertank bewaren?', a: 'Nee. Gebruik een tank die bedoeld is voor drinkwater, zoals de Waterbase D Plus, en gebruik het water op tijd.' },
+      { q: 'Kan ik de tank na gebruik hergebruiken?', a: 'Ja. Maak hem leeg, laat hem drogen en vouw hem op. Leeg neemt hij maar een paar procent van zijn volume in.' },
+      { q: 'Wat kost tijdelijke wateropslag?', a: 'Dat hangt af van het type tank en de inhoud. Deze tanks leveren wij op aanvraag. Vraag een offerte aan met de hoeveelheid water, het soort water en de plek, dan krijgt u een voorstel.' }
     ],
-    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks', 'drinkwatertanks'],
-    products: ['exflo-hydronion', 'waterbase-r-retentietank', 'exflo-flextanker'],
+    categories: ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks', 'drinkwatertanks', 'brandwatertanks'],
+    products: ['exflo-flextanker', 'exflo-hydronion', 'waterbase-r-retentietank'],
     sources: []
   },
 
@@ -775,7 +793,7 @@ export default [
       },
       {
         h: 'Tijdelijk bluswater nodig?',
-        p: [`Voor een bouwproject, een evenement of tijdens de renovatie van een vaste bluswatertank is een [open zelfdragende tank](${L.open}) een praktische oplossing. Hij heeft geen frame, is volgens de fabrikant in twee minuten opgezet en is er van 5.000 tot 25.000 liter. De hoogte is geschikt om helikopter-blusemmers te vullen.`],
+        p: [`Voor een bouwproject, een evenement of tijdens de renovatie van een vaste bluswatertank is een [open zelfdragende tank](${L.open}) een praktische oplossing. Hij heeft geen frame, is volgens de fabrikant in twee minuten opgezet en is er van 5.000 tot 25.000 liter. De hoogte is geschikt om helikopter-blusemmers te vullen.`, `Alle tanks voor tijdelijk water, ook voor een bouwplaats of evenement, vergelijkt u bij [tijdelijke wateropslag](${L.wateropslag}).`],
         image: { src: IMG + 'hydronion-2.jpg', alt: 'Open bluswatertank naast een brandweerwagen', caption: 'Een open tank zonder frame: snel neergezet en direct te vullen.' }
       }
     ],

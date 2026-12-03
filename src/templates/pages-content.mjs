@@ -138,6 +138,7 @@ export function articlePage(a, ctx) {
       <p class="kb-kicker">${esc(a.kicker)}</p>
       <h1>${esc(a.title)}</h1>
       <p class="kb-lead">${esc(a.intro)}</p>
+      ${a.cta?.length ? `<div class="btn-row kb-hero__cta">${a.cta.map((b, i) => `<a class="btn ${i ? 'btn--ghost' : 'btn--primary'}" href="${esc(b.href)}">${esc(b.label)}</a>`).join('')}</div>` : ''}
       <p class="kb-meta"><span>${icon('file')}${readLabel(a)}</span><span>${T('Bijgewerkt op', 'Updated on')} ${fmtDate(a.updated)}</span><span>${T('Door', 'By')} EnviroFlow</span></p>
     </div>
     <div class="container kb-hero__media">${media(a.image, '21-9', true)}</div>
@@ -180,7 +181,7 @@ export function aboutPage(ctx) {
     <tr><th scope="row">${T('Adres', 'Address')}</th><td>${esc(ctx.site.address.street)}, ${esc(ctx.site.address.postalCode)} ${esc(ctx.site.address.city)}</td></tr>
     <tr><th scope="row">${T('KvK-nummer', 'Chamber of Commerce (KvK)')}</th><td>${esc(ctx.site.kvk)}</td></tr>
     <tr><th scope="row">${T('Btw-nummer', 'VAT number')}</th><td>${esc(ctx.site.vatNumber)}</td></tr>
-    <tr><th scope="row">${T('Telefoon', 'Phone')}</th><td><a href="tel:${ctx.site.phonePrimary.tel}">${ctx.site.phonePrimary.display}</a> · <a href="tel:${ctx.site.phoneSecondary.tel}">${ctx.site.phoneSecondary.display}</a></td></tr>
+    <tr><th scope="row">${T('Telefoon', 'Phone')}</th><td><a href="tel:${ctx.site.phonePrimary.tel}">${ctx.site.phonePrimary.display}</a></td></tr>
     <tr><th scope="row">${T('E-mail', 'Email')}</th><td><a href="mailto:${ctx.site.email}">${ctx.site.email}</a></td></tr>
     <tr><th scope="row">${T('Werkgebied', 'Service area')}</th><td>${T('Nederland', 'The Netherlands')}</td></tr>
   </tbody></table></div>
@@ -256,7 +257,6 @@ export function contactPage(ctx) {
   <div>
     <div class="contact-cards">
       <a class="contact-card" href="tel:${site.phonePrimary.tel}">${icon('phone')}<span><small>${T('Telefoon', 'Phone')}</small>${site.phonePrimary.display}</span></a>
-      <a class="contact-card" href="tel:${site.phoneSecondary.tel}">${icon('phone')}<span><small>${T('Telefoon', 'Phone')}</small>${site.phoneSecondary.display}</span></a>
       <a class="contact-card" href="mailto:${site.email}">${icon('mail')}<span><small>${T('E-mail', 'Email')}</small>${site.email}</span></a>
       <div class="contact-card">${icon('pin')}<span><small>${T('Adres', 'Address')}</small>${esc(a.street)}, ${esc(a.postalCode)} ${esc(a.city)}${T('', ', the Netherlands')}</span></div>
     </div>
@@ -284,8 +284,8 @@ export function contactPage(ctx) {
     <button class="btn btn--primary" type="submit" data-submit>${T('Bericht versturen', 'Send message')}</button>
   </form>
 </div></section>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact EnviroFlow', url: site.baseUrl + '/contact/' };
-  return { path: '/contact/', title: 'Contact | EnviroFlow', description: T(`Neem contact op met EnviroFlow: ${site.phonePrimary.display}, ${site.phoneSecondary.display} of ${site.email}. ${a.street}, ${a.city}.`, `Contact EnviroFlow: ${site.phonePrimary.display}, ${site.phoneSecondary.display} or ${site.email}. ${a.street}, ${a.city}, the Netherlands.`), body, crumbs: [H, { name: 'Contact', url: '/contact/' }], jsonld: [ld], scripts: ['/assets/js/forms.js'] };
+  const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact EnviroFlow', url: site.baseUrl + '/contact/', mainEntity: { '@id': site.baseUrl + '/#organisatie' } };
+  return { path: '/contact/', title: 'Contact | EnviroFlow', description: T(`Neem contact op met EnviroFlow: bel ${site.phonePrimary.display} of mail ${site.email}. ${a.street}, ${a.postalCode} ${a.city}.`, `Contact EnviroFlow: call ${site.phonePrimary.display} or email ${site.email}. ${a.street}, ${a.city}, the Netherlands.`), body, crumbs: [H, { name: 'Contact', url: '/contact/' }], jsonld: [ld], scripts: ['/assets/js/forms.js'] };
 }
 
 /* ---------------------------------------------------------------- juridisch, zoeken, 404 */

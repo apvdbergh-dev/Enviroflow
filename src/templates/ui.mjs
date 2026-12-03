@@ -66,9 +66,12 @@ export function media(img, ratio = '4-3', eager = false, sizes = '(max-width: 70
   return `<div class="media media--ph r-${ratio}" role="img" aria-label="${esc(label)}"><span>${icon('grid')}${esc(label)}</span></div>`;
 }
 
-export function priceBlock(p, t, size = '') {
+// Zakelijke klanten: standaard de prijs excl. btw, met de prijs incl. btw er altijd zichtbaar onder.
+// De btw-schakelaar (main.js) draait de twee om; de regel eronder toont dan de prijs excl. btw.
+export const inclVat = (price, rate) => Math.round(price * (1 + rate) * 100) / 100;
+export function priceBlock(p, t, size = '', vatRate = 0.21) {
   if (hasRealPrice(p) && !p.quoteOnly) {
-    return `<div class="price ${size}"><span class="price__amount" data-price-excl="${p.price}">${fmtEUR(p.price)}</span> <span class="price__vat" data-vat-label>${t.pricesExcl}</span></div>`;
+    return `<div class="price ${size}"><span class="price__amount" data-price-excl="${p.price}">${fmtEUR(p.price)}</span> <span class="price__vat" data-vat-label>${t.pricesExcl}</span><span class="price__alt" data-price-alt="${p.price}">${fmtEUR(inclVat(p.price, vatRate))} ${t.pricesIncl}</span></div>`;
   }
   if (hasPlaceholderPrice(p) && !p.quoteOnly) {
     return `<div class="price ${size}"><span class="price__amount">€ <mark class="placeholder">${esc(p.price)}</mark></span> <span class="price__vat" data-vat-label>${t.pricesExcl}</span></div>`;
@@ -156,7 +159,6 @@ export function adviceBlock(site, { title = T('Twijfelt u welke oplossing past?'
   <div class="advice__body"><p class="eyebrow">${T('Persoonlijk advies', 'Personal advice')}</p><h2 class="advice__title">${esc(title)}</h2><p>${esc(text)}</p></div>
   <div class="advice__contact">
     <a class="advice__line" href="tel:${site.phonePrimary.tel}">${icon('phone')}<span>${site.phonePrimary.display}</span></a>
-    <a class="advice__line" href="tel:${site.phoneSecondary.tel}">${icon('phone')}<span>${site.phoneSecondary.display}</span></a>
     <a class="advice__line" href="mailto:${site.email}">${icon('mail')}<span>${site.email}</span></a>
     <div class="btn-row"><a class="btn btn--primary" href="/offerte-aanvragen/?type=advies">${T('Advies aanvragen', 'Request advice')}</a><a class="btn btn--ghost" href="/keuzehulp/">${T('Naar de keuzehulp', 'Go to the selection guide')}</a></div>
   </div>
@@ -195,7 +197,7 @@ export function productCard(p, ctx) {
     <h3 class="pcard__title"><a href="${url}">${esc(p.name)}</a></h3>
     <p class="pcard__short">${esc(p.short)}</p>
     <div class="pcard__foot">
-      ${priceBlock(p, t)}
+      ${priceBlock(p, t, '', ctx.site.vatRate)}
       <div class="pcard__actions">
         ${orderable ? `<button class="btn btn--primary btn--sm" type="button" data-add-to-cart="${esc(p.id)}">${icon('cart')}${T('In winkelwagen', 'Add to cart')}</button>` : `<a class="btn btn--primary btn--sm" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>`}
         ${orderable ? `<a class="pcard__quote" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>` : `<a class="pcard__quote" href="${url}">${T('Bekijk details', 'View details')}</a>`}
@@ -341,7 +343,6 @@ function footer(ctx) {
       <h2 class="footer-title">Contact</h2>
       <ul class="footer-list">
         <li><a href="tel:${site.phonePrimary.tel}">${icon('phone')}${site.phonePrimary.display}</a></li>
-        <li><a href="tel:${site.phoneSecondary.tel}">${icon('phone')}${site.phoneSecondary.display}</a></li>
         <li><a href="mailto:${site.email}">${icon('mail')}${site.email}</a></li>
         <li><span>${icon('pin')}${esc(a.street)}<br>${esc(a.postalCode)} ${esc(a.city)}</span></li>
       </ul>

@@ -476,6 +476,7 @@ mark.placeholder { background: var(--amber-bg); color: var(--amber); padding: 0 
 @media (min-width: 960px) { .page-head { padding: 40px 0 72px; } .page-head__grid { grid-template-columns: 1.1fr 1fr; gap: 72px; } }
 .page-head .btn-row, .page-head > .container > .btn { margin-top: 24px; }
 .page-head .btn-row + p { margin-top: 24px; }
+.kb-hero__cta { margin: 4px 0 18px; }
 .page-head__grid > div > .btn { margin-top: 12px; }
 .check-list { list-style: none; padding: 0; margin: 0 0 1em; }
 .check-list li { display: flex; gap: 12px; padding: 8px 0; align-items: flex-start; border-bottom: 1px solid var(--line); }
@@ -530,6 +531,9 @@ mark.placeholder { background: var(--amber-bg); color: var(--amber); padding: 0 
 .price { font: 700 1.1875rem var(--font-head); color: var(--deep); letter-spacing: -.01em; }
 .price__amount { display: inline-block; }
 .price__vat { font: 500 .75rem var(--font-body); color: var(--ink-3); letter-spacing: 0; }
+.price__alt { display: block; margin-top: 2px; font: 500 .8125rem/1.3 var(--font-body); color: var(--ink-2); letter-spacing: 0; }
+.price--lg .price__alt { font-size: 1rem; margin-top: 4px; }
+.spec-card .price__alt { color: var(--on-dark-2); }
 .price--request { font: 600 .9375rem var(--font-body); color: var(--ink-2); }
 .price--lg { font-size: 2rem; margin: 10px 0 14px; }
 .price--lg.price--request { font: 700 1.375rem var(--font-head); color: var(--deep); }

@@ -40,7 +40,8 @@ const L = {
   ibc: '/flexibele-lekbak/',
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
-  brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/'
+  brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/',
+  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/'
 };
 const UPDATED = '2026-10-17';
 
@@ -217,7 +218,7 @@ export default [
       'Empty, it weighs **57 to 63 kg**, depending on the pallet. Filled with water, just over **1,050 kg**.',
       'There are also IBCs of **300, 600 and 800 litres**. The 600-litre ones have the footprint of a Euro pallet: 120 × 80 cm.',
       'Whether you may **stack** them depends on the manufacturer and on the weight of the contents.',
-      `Under one full IBC, at least 1,100 litres of containment is required if PGS 15 applies. View the [flexible spill trays for IBCs](${L.opvang}).`
+      `Under one full IBC, at least 1,100 litres of containment is required if PGS 15 applies. View the [spill trays for IBCs](${L.ibc}).`
     ],
     sections: [
       {
@@ -319,7 +320,7 @@ export default [
           ],
           note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and also resistant to diesel and petrol.'
         },
-        after: [`The worked example (110% rule) and help with choosing are on the page [flexible spill tray for IBCs and drums](${L.ibc}).`]
+        after: [`The worked example (110% rule) and help with choosing are on the page [spill tray for IBCs](${L.ibc}).`]
       }
     ],
     faq: [
@@ -579,7 +580,7 @@ export default [
       {
         h: 'When should you choose a flexible tank?',
         list: [
-          'You need storage for a project, a season or an emergency.',
+          `You need storage for a project, a season or an emergency. For water, the options are under [temporary water storage](${L.wateropslag}).`,
           'A foundation or lifting work is not possible or not wanted.',
           'You want extra capacity quickly, without construction work.',
           'There is room in width, but not in height.'
@@ -632,32 +633,51 @@ export default [
   {
     slug: 'tijdelijke-wateropslag-op-de-bouwplaats',
     kicker: 'Water',
-    title: 'Temporary water storage on construction sites, at events and during outages',
-    seoTitle: 'Temporary water storage: construction site, event or outage | EnviroFlow',
-    description: 'Need water on a construction site, at an event or during an outage? Five ways to store water temporarily, from open tank to buffer tank.',
+    title: 'Temporary water storage and mobile water supply',
+    seoTitle: 'Temporary water storage & mobile water supply | EnviroFlow',
+    description: 'Need water temporarily on a construction site, at an event, in agriculture or as fire water? Flexible and mobile water tanks from 500 litres to 300 m³.',
     published: UPDATED,
     updated: '2026-12-03',
-    image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Filled flexible water tank in a car park' },
-    intro: 'On a construction site, at an event or during an outage, you often need water temporarily at a place without a (sufficient) connection. For example to clean equipment, to limit dust, as fire water or as drinking water. Building a fixed tank is then too expensive or takes too long. A flexible or open tank solves that.',
+    image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Filled 30,000-litre flexible water tank in a car park' },
+    intro: 'For temporary water storage you use a flexible or open water tank: placed quickly, and emptied and folded up after use. If the water has to go to where it is used, a mobile water tank turns a trailer or pick-up into a water supply on wheels. There are tanks from 500 litres to 300 m³, for process water, rainwater, fire water and, with a separate drinking water tank, drinking water.',
+    cta: [{ label: 'Request a quote', href: '/offerte-aanvragen/?categorie=Temporary%20water%20storage' }, { label: 'Which tank fits?', href: '#which-tank-for-which-use' }],
     takeaways: [
-      'An open tank is up within minutes and can be filled straight away.',
-      'A flexible buffer tank stores up to 250 m³, with a maximum height of 1.4 m.',
-      'Drinking water requires a separate tank with a drinking water certificate.',
-      'After the project, you empty the tank, let it dry and fold it up.'
+      'A mobile water tank (500 to 10,000 litres) is placed on a trailer, pick-up or semi-trailer.',
+      'An open tank is up within minutes; a flexible buffer tank stores up to 250 m³.',
+      'Drinking water requires a separate drinking water tank.',
+      'After use, you empty the tank, let it dry and fold it up.'
     ],
     sections: [
       {
-        h: 'Five solutions compared',
+        h: 'Which tank for which use?',
         table: {
-          head: ['Solution', 'Capacity', 'Good for', 'Note'],
+          head: ['Tank', 'Capacity', 'Dimensions', 'Use'],
           rows: [
-            [`[Open tank (Hydronion)](${L.open})`, '5,000 to 25,000 litres', 'A lot of water fast, filling and drawing by several units at once', 'Open top'],
-            [`[Flexible buffer tank (Waterbase R)](${L.buffer})`, '10 to 250 m³', 'Large volumes of process water or rainwater', 'Needs a level surface'],
-            [`[Industrial water tank 30,000 l](${L.buffer})`, '30 m³', 'Industrial water and dirty water, one fixed size (8.78 × 4.95 m)', 'Not for drinking water'],
-            [`[Mobile tank (Flextanker)](${L.mobiel})`, '500 to 10,000 litres', 'Moving water on a trailer or pick-up', 'Choose the size to fit your trailer'],
-            [`[Drinking water tank (Waterbase D Plus)](${L.drinkwater})`, '500 litres to 200 m³', 'Drinking water on site', 'Foreign certificates, not a Dutch approval']
-          ]
-        }
+            ['[Mobile water tank (Flextanker)](/producten/mobiel-en-calamiteiten/mobiele-watertanks/exflo-flextanker/)', '500 to 10,000 litres', 'Size matched to your trailer, pick-up or semi-trailer', 'Transporting water to where it is used'],
+            ['[Open tank (Hydronion)](/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/exflo-hydronion/)', '5,000 to 25,000 litres', '2.90 × 2.45 × 1.10 m to 5.00 × 4.20 × 1.45 m', 'Lots of water fast, fire water, emergencies'],
+            ['[Buffer tank (Waterbase R)](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-retentietank/)', '10 to 250 m³', '6.50 × 2.90 m to 18.50 × 11.80 m', 'Process water and rainwater, for longer periods'],
+            ['[Industrial water tank 30,000 litres](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-30000/)', '30 m³', '8.78 × 4.95 m', 'Industrial water and dirty water, not drinking water'],
+            ['[Drinking water tank (Waterbase D Plus)](/producten/flexibele-tanks/drinkwatertanks/exflo-waterbase-d-plus/)', '500 to 200,000 litres', '1.99 × 1.44 m to 13.90 × 13.00 m', 'Drinking water on location'],
+            ['[Fire water tank (Waterbase F)](/producten/flexibele-tanks/brandwatertanks/exflo-waterbase-f/)', '50 to 300 m³', '8.78 × 7.45 m to 20.50 × 11.86 m', 'Fire water, also in winter']
+          ],
+          note: 'Dimensions according to the manufacturer: length × width, for the open tank also the height. We supply these tanks on request; the price depends on the size.'
+        },
+        after: ['Do you know which tank and capacity you need? [Request a quote](/offerte-aanvragen/?categorie=Temporary%20water%20storage). Not sure? Call us and we will look at it with you.']
+      },
+      {
+        h: 'What is temporary water storage used for?',
+        list: [
+          '**Construction site:** water to clean equipment, to limit dust or for the site cabin, at a place without a connection.',
+          '**Events:** water for a few days, for example for cleaning or to limit dust on the site. Water for drinking only from a drinking water tank.',
+          '**Agriculture:** collecting and reusing rainwater in a buffer tank, or a fire water supply on the farm.',
+          '**Fire water:** temporarily with an open tank, or for longer with a [fire water tank](' + L.brandwater + ') that stays usable in winter.',
+          '**Outage or drought:** if the water supply fails, a tank collects and holds water temporarily.'
+        ]
+      },
+      {
+        h: 'Mobile water supply: the tank on a trailer',
+        p: ['The Flextanker is a flexible tank without a frame. You place it on a trailer, pick-up or semi-trailer, fill it at a tap or connection and drive the water to where it is needed. There are sizes from 500 to 10,000 litres, and a 300-litre tank for quads and ATV trailers. For drinking water there is a drinking water version.'],
+        image: { src: IMG + 'flextanker.jpg', alt: 'Flexible mobile water tank (Flextanker) on a trailer', caption: 'A mobile water tank turns a trailer into a water supply on wheels.' }
       },
       {
         h: 'What to look out for',
@@ -670,44 +690,41 @@ export default [
       },
       {
         h: 'Water needed fast: the open tank',
-        p: ['An open, self-supporting tank has no frame. You lay it out, fill it and it stands. According to the manufacturer, it is set up in two minutes. Via two connections with Storz 110 couplings, several units can fill and draw water at the same time.'],
+        p: ['An open, self-supporting tank has no frame. You lay it out, fill it and it stands. According to the manufacturer, it is set up in two minutes. Through two connections with a Storz 110 coupling, several units can fill and draw water at the same time.'],
         image: { src: IMG + 'hydronion.jpg', alt: 'Open self-supporting water tank during a fire service exercise', caption: 'An open tank is ready for use in a few minutes.' }
       },
       {
         h: 'A lot of water for a long time: the buffer tank',
-        p: ['A flexible buffer tank is closed and suitable for large volumes. The tank is low: even the largest 250 m³ version is at most 1.4 m high. Empty, it weighs between 63 and 599 kg, depending on the size.']
-      },
-      {
-        h: 'At an event or during an outage',
-        p: [
-          'At an event, water is often only needed for a few days, for example for cleaning or to limit dust on the site. An open tank or a [mobile tank on a trailer](' + L.mobiel + ') is handy then: ready for use quickly and folded up again afterwards.',
-          'If the water supply fails because of an outage, maintenance or drought, a tank can collect and hold water temporarily. If the water is for drinking, always use a [drinking water tank](' + L.drinkwater + ').'
-        ]
+        p: ['A flexible buffer tank is closed and suitable for large volumes. The tank lies low: even the largest 250 m³ version is at most 1.4 m high. Empty, it weighs between 63 and 599 kg, depending on the size.'],
+        image: { src: IMG + 'waterbase-r.jpg', alt: 'Filled flexible buffer tank (Waterbase R) next to a brick building', caption: 'A buffer tank lies low and stores up to 250 m³.' }
       },
       {
         h: 'How to go about it',
         steps: [
           { t: 'Work out how much water you need', d: 'Per day and in total. That determines the capacity and how often you need to refill.' },
           { t: 'Choose the location', d: 'Level, accessible for the lorry or pump, and not in the path of heavy equipment.' },
-          { t: 'Prepare the surface', d: 'Remove stones and sharp objects. A sand bed or a protective mat under the tank helps.' },
-          { t: 'Connect and fill', d: 'The tanks have Storz couplings, so fire service and site hoses fit directly.' },
-          { t: 'Clear up after the project', d: 'Empty it, let it dry and fold it up. The tank is then ready for the next project.' }
+          { t: 'Prepare the ground', d: 'Remove stones and sharp objects. A sand bed or a protective mat under the tank helps.' },
+          { t: 'Connect and fill', d: 'The tanks have Storz couplings, so fire service and construction hoses fit directly.' },
+          { t: 'Clear up after use', d: 'Empty, let dry and fold up. That way the tank is ready for the next time.' }
         ]
       },
       {
-        h: 'Drinking water: mind how long it keeps',
-        p: ['For drinking water, use a separate tank made of a material suitable for contact with drinking water. According to the manufacturer, the Waterbase D Plus has a Polish PZH certificate and is made of fabric compliant with BS 6920 with a British WRAS certificate. These are not Dutch approvals; check which requirements apply to your situation.'],
-        callout: { t: 'Good to know', d: 'According to the manufacturer, drinking water from a flexible tank should be used within 24 to 48 hours at 20 °C. After that, bacteria can grow quickly.' }
+        h: 'Drinking water: only in a drinking water tank',
+        p: ['For drinking water, use a separate tank made of a material suitable for contact with drinking water. According to the manufacturer, the Waterbase D Plus has a Polish PZH certificate and is made of fabric conforming to BS 6920 with a British WRAS certificate. These are not Dutch approvals; check which requirements apply to your situation.'],
+        callout: { t: 'Good to know', d: 'According to the manufacturer, drinking water from a flexible tank must be used within 24 to 48 hours at 20 °C. After that, bacteria can grow quickly.' },
+        image: { src: IMG + 'waterbase-d-plus-2.jpg', alt: 'Filled flexible drinking water tank (Waterbase D Plus) on a lawn', caption: 'Keep drinking water only in a tank intended for it.' }
       }
     ],
     faq: [
       { q: 'How quickly is a temporary water tank up?', a: 'According to the manufacturer, an open tank is set up in two minutes. A closed waste water tank is installed in about 30 minutes. Then it is filled.' },
-      { q: 'Can I reuse the tank after the project?', a: 'Yes. Empty it, let it dry and fold it up. Empty, it takes up only a few per cent of its volume.' },
+      { q: 'How much water fits in a mobile water tank?', a: 'The Flextanker comes in sizes from 500 to 10,000 litres. Which size fits depends on your trailer, pick-up or semi-trailer. For quads and ATV trailers there is a 300-litre tank.' },
       { q: 'Which tank do I choose for an event lasting a few days?', a: 'For short use, an open tank or a mobile tank on a trailer is often the most practical: quickly set up and folded up again afterwards. If it is drinking water, choose a drinking water tank.' },
-      { q: 'Can I keep drinking water in any water tank?', a: 'No. Use a tank intended for drinking water, such as the Waterbase D Plus, and use the water in time.' }
+      { q: 'Can I keep drinking water in any water tank?', a: 'No. Use a tank intended for drinking water, such as the Waterbase D Plus, and use the water in time.' },
+      { q: 'Can I reuse the tank after use?', a: 'Yes. Empty it, let it dry and fold it up. Empty, it takes up only a few per cent of its volume.' },
+      { q: 'What does temporary water storage cost?', a: 'That depends on the type of tank and the capacity. We supply these tanks on request. Request a quote with the amount of water, the type of water and the location, and you will receive a proposal.' }
     ],
-    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks', 'drinkwatertanks'],
-    products: ['exflo-hydronion', 'waterbase-r-retentietank', 'exflo-flextanker'],
+    categories: ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks', 'drinkwatertanks', 'brandwatertanks'],
+    products: ['exflo-flextanker', 'exflo-hydronion', 'waterbase-r-retentietank'],
     sources: []
   },
 
@@ -767,7 +784,7 @@ export default [
       },
       {
         h: 'Need temporary fire water?',
-        p: [`For a construction project, an event or during the renovation of a fixed fire water tank, an [open self-supporting tank](${L.open}) is a practical solution. It has no frame, is set up in two minutes according to the manufacturer and is available from 5,000 to 25,000 litres. Its height is suitable for filling helicopter fire buckets.`],
+        p: [`For a construction project, an event or during the renovation of a fixed fire water tank, an [open self-supporting tank](${L.open}) is a practical solution. It has no frame, is set up in two minutes according to the manufacturer and is available from 5,000 to 25,000 litres. Its height is suitable for filling helicopter fire buckets.`, `All tanks for temporary water, also for a construction site or event, are compared under [temporary water storage](${L.wateropslag}).`],
         image: { src: IMG + 'hydronion-2.jpg', alt: 'Open fire water tank next to a fire engine', caption: 'An open tank without a frame: put down quickly and filled straight away.' }
       }
     ],
