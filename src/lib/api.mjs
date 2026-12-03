@@ -142,7 +142,7 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
         const r = await fetch(cfg.ntfyServer, { method: 'POST', headers, body });
         if (r.ok) return;
         lastError = new Error(`ntfy ${r.status}: ${(await r.text()).slice(0, 200)}`);
-        if (r.status < 500 && r.status !== 429) break; // fout in de aanvraag zelf: opnieuw proberen helpt niet
+        if (r.status < 500) break; // fout in de aanvraag zelf of quotum op (429): opnieuw proberen helpt niet
       } catch (e) { lastError = e; }
     }
     throw lastError;
@@ -158,10 +158,13 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
   }
   // Meldingen mogen een aanvraag of bestelling nooit laten mislukken. De laatste fout wordt bewaard
   // (zonder sleutels of klantgegevens) zodat /api/status laat zien wat er misging.
-  const safely = (label, p) => p.catch((e) => {
+  const safely = (label, p) => Promise.resolve(p).catch((e) => {
     log.error(`melding mislukt (${label}):`, e.message);
     return store.putJSON('diag:last-error', { label, error: String(e.message).slice(0, 300), at: new Date().toISOString() }).catch(() => {});
   });
+  // Meerdere meldingen tegelijk, elk apart afgehandeld: faalt de pushmelding (bijv. ntfy-quotum op), dan gaat de
+  // mail gewoon door, en wacht Cloudflare (waitUntil) tot álle meldingen klaar zijn voordat het stopt.
+  const notifyAll = (tasks) => Promise.all(tasks.map(([label, p]) => safely(label, p)));
 
   // Alleen of iets is ingesteld (ja/nee) en de laatste meldingsfout; geen sleutels of persoonsgegevens.
   async function handleStatus() {
@@ -209,10 +212,10 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
     if (lang === 'en') rows.push(['Taal', LANG_NOTE]);
     const fileNote = record.files.length ? `${record.files.length} bijlage(n)${attachments.length < record.files.length ? ' (te groot om allemaal mee te sturen; opgeslagen bij ' + record.id + ')' : ''}` : '';
     const { text, html } = renderMail(`${spec.title} via de website (${record.id}).`, [['Gegevens', rows], ['Bijlagen', [['', fileNote || 'geen']]]], 'Beantwoorden van deze mail gaat rechtstreeks naar de klant.');
-    bg(safely('formulier', Promise.all([
-      push({ title: spec.title, message: `${record.id}${record.files.length ? ` · ${record.files.length} bijlage(n)` : ''} · details in je mail`, tags: ['envelope'] }),
-      mail({ to: notifyEmail, subject: nr ? `${nr}${d.company ? ` ${d.company}` : ''}` : `${spec.title} ${record.id}${d.company ? ` – ${d.company}` : ''}`, text, html, replyTo: d.email, attachments })
-    ])));
+    bg(notifyAll([
+      ['formulier: push', push({ title: spec.title, message: `${record.id}${record.files.length ? ` · ${record.files.length} bijlage(n)` : ''} · details in je mail`, tags: ['envelope'] })],
+      ['formulier: mail', mail({ to: notifyEmail, subject: nr ? `${nr}${d.company ? ` ${d.company}` : ''}` : `${spec.title} ${record.id}${d.company ? ` – ${d.company}` : ''}`, text, html, replyTo: d.email, attachments })]
+    ]));
     log.log(`nieuwe ${kind}: ${record.id}${lang === 'en' ? ' (Engels)' : ''}`);
     return reply(request, 200, { ok: true, id: record.id, ...(nr ? { nr } : {}) }, lang);
   }
@@ -246,10 +249,10 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
   function notifyOwnerOfOrder(order, headline) {
     const pdfNote = order.lang === 'en' ? 'De orderbevestiging die de klant ontvangt (in het Engels), zit als PDF in de bijlage.' : 'De orderbevestiging die de klant ontvangt, zit als PDF in de bijlage.';
     const { text, html } = renderMail(`${headline} (${order.id}).`, orderMailSections(order), `Beantwoorden van deze mail gaat rechtstreeks naar de klant. ${pdfNote}`);
-    return Promise.all([
-      push({ title: headline, message: `${order.id} · ${eur(order.totals.totalIncl)} · ${order.lines.reduce((s, l) => s + l.qty, 0)} artikel(en) · details in je mail`, tags: ['moneybag'], priority: 5 }),
-      mail({ to: notifyEmail, subject: `${headline} ${order.id} – ${order.customer.company} – ${eur(order.totals.totalIncl)}`, text, html, replyTo: order.customer.email, attachments: pdfAttachment(order) })
-    ]);
+    return [
+      ['bestelling: push', push({ title: headline, message: `${order.id} · ${eur(order.totals.totalIncl)} · ${order.lines.reduce((s, l) => s + l.qty, 0)} artikel(en) · details in je mail`, tags: ['moneybag'], priority: 5 })],
+      ['bestelling: mail EnviroFlow', mail({ to: notifyEmail, subject: `${headline} ${order.id} – ${order.customer.company} – ${eur(order.totals.totalIncl)}`, text, html, replyTo: order.customer.email, attachments: pdfAttachment(order) })]
+    ];
   }
   function confirmToCustomer(order, paid) {
     const lang = order.lang === 'en' ? 'en' : 'nl'; const T = tr(lang);
@@ -335,7 +338,7 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
       order.payment = { provider: 'mollie', id: payment.id, status: payment.status };
       await store.putJSON(`order:${order.id}`, order);
       // Bij overboeking duurt betalen dagen; dan krijgt u nu al bericht.
-      if (order.paymentMethod === 'banktransfer') bg(safely('bestelling', notifyOwnerOfOrder(order, 'Nieuwe bestelling (wacht op overboeking)')));
+      if (order.paymentMethod === 'banktransfer') bg(notifyAll(notifyOwnerOfOrder(order, 'Nieuwe bestelling (wacht op overboeking)')));
       log.log(`nieuwe bestelling: ${order.id} (${payment.id})${lang === 'en' ? ' (Engels)' : ''}`);
       return json(200, { ok: true, orderId: order.id, checkoutUrl: payment._links?.checkout?.href });
     }
@@ -343,7 +346,7 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
     // Zonder betaalprovider: bestelling opslaan; EnviroFlow stuurt zelf een betaalverzoek of factuur.
     order.status = 'awaiting_payment_request';
     await store.putJSON(`order:${order.id}`, order);
-    bg(safely('bestelling', Promise.all([notifyOwnerOfOrder(order, 'Nieuwe bestelling (betaalverzoek sturen)'), confirmToCustomer(order, false)])));
+    bg(notifyAll([...notifyOwnerOfOrder(order, 'Nieuwe bestelling (betaalverzoek sturen)'), ['bestelling: mail klant', confirmToCustomer(order, false)]]));
     log.log(`nieuwe bestelling: ${order.id} (zonder Mollie)`);
     return json(200, { ok: true, orderId: order.id, message: T('Wij hebben uw bestelling ontvangen. U ontvangt van ons een bevestiging met betaalinstructies.', 'We have received your order. You will receive a confirmation with payment instructions from us.') });
   }
@@ -365,7 +368,7 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
     if (payment.status === 'paid' && !order.paidNotifiedAt) {
       order.paidNotifiedAt = new Date().toISOString();
       await store.putJSON(`order:${order.id}`, order);
-      await safely('betaling', Promise.all([notifyOwnerOfOrder(order, 'Nieuwe bestelling betaald'), confirmToCustomer(order, true)]));
+      await notifyAll([...notifyOwnerOfOrder(order, 'Nieuwe bestelling betaald'), ['betaling: mail klant', confirmToCustomer(order, true)]]);
     } else {
       await store.putJSON(`order:${order.id}`, order);
     }
