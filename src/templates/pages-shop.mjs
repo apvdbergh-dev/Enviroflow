@@ -42,45 +42,33 @@ export function home(ctx) {
       a: T('Bel of mail ons met uw situatie, of gebruik de keuzehulp: zes korte vragen over uw vloeistof, de hoeveelheid en de locatie. U ziet direct welke oplossingen kunnen passen, en een specialist kijkt op verzoek mee.', 'Call or email us about your situation, or use the selection guide: six short questions about your liquid, the quantity and the location. You immediately see which solutions may fit, and a specialist can review it on request.') }
   ];
   const faq = faqBlock(homeFaq, T('Veelgestelde vragen over EnviroFlow', 'Frequently asked questions about EnviroFlow'));
-  const slides = [
-    { img: 'hero-opvang', group: T('Opvang & spill containment', 'Spill containment'), short: T('Lekbakken', 'Spill trays'), title: T("Flexibele lekbakken voor IBC's en vaten", 'Flexible spill trays for IBCs and drums'), text: T(`Van 226 tot 22.575 liter opvangcapaciteit, in PVC of in EVA met 7 jaar fabrieksgarantie. Online te bestellen vanaf ${fmtEUR(minPrice('flexibele-opvangbakken'))} excl. btw.`, `From 226 to 22,575 litres of containment capacity, in PVC or in EVA with a 7-year manufacturer's warranty. Order online from ${fmtEUR(minPrice('flexibele-opvangbakken'))} excl. VAT.`), cta: T('Bekijk flexibele lekbakken', 'View flexible spill trays'), href: catUrl('flexibele-opvangbakken') },
-    { img: 'hero-brandwater', group: T('Flexibele tanks', 'Flexible tanks'), short: T('Brandwatertanks', 'Fire water tanks'), title: T('Brandwatertanks van 50 tot 300 m³', 'Fire water tanks from 50 to 300 m³'), text: T('De Waterbase F met verwarmingsmatten en isolatie, voor een bluswatervoorziening die ook in de winter werkt.', 'The Waterbase F with heating mats and insulation, for a fire water supply that also works in winter.'), cta: T('Bekijk de Waterbase F', 'View the Waterbase F'), href: urls.product(products.find((p) => p.id === 'exflo-waterbase-f')) },
-    { img: 'hero-waterkering', group: T('Mobiel & calamiteiten', 'Mobile & emergency'), short: T('Waterkeringen', 'Flood barriers'), title: T('Mobiele waterkeringen tegen wateroverlast', 'Mobile flood barriers against flooding'), text: T('De Exflooder: sneller geplaatst dan een dijk van zandzakken. Hoogte na vullen tot 89 cm, gestapeld meer dan 140 cm.', 'The Exflooder: faster to install than a sandbag dike. Height after filling up to 89 cm, stacked more than 140 cm.'), cta: T('Bekijk waterkeringen', 'View flood barriers'), href: catUrl('mobiele-waterkeringen') },
-    { img: 'hero-mest', group: T('Landbouw', 'Agriculture'), short: T('Mest & UAN', 'Manure & UAN'), title: T('Extra opslag voor mest en meststoffen', 'Extra storage for manure and fertilisers'), text: T('Mestzakken van 50 tot 300 m³ zonder bouwwerkzaamheden, met 10 jaar garantie op lekdichtheid.', 'Manure bags from 50 to 300 m³ without construction work, with a 10-year warranty on leak-tightness.'), cta: T('Bekijk mestzakken', 'View manure bags'), href: catUrl('mest-en-slurrytanks') }
-  ];
+  // Hero: laagste online prijs van de flexibele lekbakken (uit de productdata, volgt de btw-schakelaar).
+  const lekbakFrom = Math.min(...products.filter((p) => p.category === 'flexibele-opvangbakken' && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price));
+  const HERO_IMG = '/assets/img/hero/enviroflow-lekbak-ibc-werkplaats';
+  const heroSet = (ext) => [480, 800, 1200].map((w) => `${HERO_IMG}-${w}.${ext} ${w}w`).join(', ');
+  const HERO_SIZES = '(min-width: 1280px) 584px, (min-width: 960px) 46vw, calc(100vw - 40px)';
   const catCount = (g) => categories.filter((c) => c.group === g.id).length;
 
   const body = `
-<section class="hero hero--slider" aria-labelledby="h-hero" data-hero>
-  <div class="hero__slides" aria-hidden="true">
-    ${slides.map((sl, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-slide="${i}"><picture><source type="image/webp" ${i === 0 ? '' : 'data-'}srcset="/assets/img/hero/${sl.img}-800.webp 800w, /assets/img/hero/${sl.img}.webp 1600w" sizes="100vw"><img ${i === 0 ? '' : 'data-'}src="/assets/img/hero/${sl.img}.jpg" alt="${esc(sl.title)}" width="1600" height="900" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture></div>`).join('')}
-  </div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <div class="hero__content">
-      <p class="kicker kicker--light hero__in d-0">${T('Zakelijke specialist in vloeistofopslag en opvang', 'Business specialist in liquid storage and containment')}</p>
-      <h1 id="h-hero" class="hero__title">${T('<span class="line"><span class="d-1">Flexibele lekbakken</span></span> <span class="line"><span class="d-2">en tanks voor veilige</span></span> <span class="line"><span class="d-3">vloeistofopslag</span></span>', '<span class="line"><span class="d-1">Flexible spill trays</span></span> <span class="line"><span class="d-2">and tanks for safe</span></span> <span class="line"><span class="d-3">liquid storage</span></span>')}</h1>
-      <p class="hero__lead hero__in d-4">${T(`Van een <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">lekbak voor IBC's</a> tot <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">tijdelijke wateropslag</a> en brandwater-, brandstof- en mesttanks. EnviroFlow helpt bedrijven vloeistoffen veilig en praktisch op te slaan, op te vangen en te verplaatsen.`, `From a <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">spill tray for IBCs</a> to <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">temporary water storage</a> and fire water, fuel and manure tanks. EnviroFlow helps businesses store, contain and move liquids safely and practically.`)}</p>
-      <div class="btn-row hero__in d-5"><a class="btn btn--accent btn--lg" href="/producten/">${T('Bekijk producten', 'View products')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="/offerte-aanvragen/?type=advies">${T('Vraag advies aan', 'Request advice')}</a></div>
-      <p class="hero__phone hero__in d-6">${icon('phone')}<span>${T('Liever direct overleggen? Bel', 'Prefer to talk right away? Call')} <a href="tel:${site.phonePrimary.tel}">${site.phonePrimary.display}</a></span></p>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="kicker kicker--light">${T('Zakelijke specialist in vloeistofopslag en opvang', 'Business specialist in liquid storage and containment')}</p>
+      <h1 id="h-hero" class="hero__title">${T('Flexibele lekbakken en tanks voor veilige vloeistofopslag', 'Flexible spill trays and tanks for safe liquid storage')}</h1>
+      <p class="hero__lead">${T(`Van een <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">lekbak voor IBC's</a> tot <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">tijdelijke wateropslag</a> en brandwater-, brandstof- en mesttanks. EnviroFlow helpt bedrijven vloeistoffen veilig en praktisch op te slaan, op te vangen en te verplaatsen.`, `From a <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">spill tray for IBCs</a> to <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">temporary water storage</a> and fire water, fuel and manure tanks. EnviroFlow helps businesses store, contain and move liquids safely and practically.`)}</p>
+      <div class="btn-row"><a class="btn btn--accent btn--lg" href="/producten/">${T('Bekijk producten', 'View products')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="/offerte-aanvragen/?type=advies">${T('Vraag advies aan', 'Request advice')}</a></div>
+      <ul class="hero__checks">${(isEn() ? ['Delivery throughout the Netherlands', '7-year factory warranty on EVA', 'Personal advice'] : ['Levering in heel Nederland', '7 jaar fabrieksgarantie op EVA', 'Persoonlijk advies']).map((x) => `<li>${icon('check')}${x}</li>`).join('')}</ul>
     </div>
-    <div class="hero__captions hero__in d-7" role="region" aria-roledescription="${T('carrousel', 'carousel')}" aria-label="${T('Uitgelichte oplossingen', 'Featured solutions')}">
-      ${slides.map((sl, i) => `<div class="hero__caption${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="${T('dia', 'slide')}" aria-label="${i + 1} ${T('van', 'of')} ${slides.length}: ${esc(sl.group)}" data-caption="${i}"${i === 0 ? '' : ' aria-hidden="true"'}>
-        <span class="hero__caption-kicker"><span class="hero__caption-num">${String(i + 1).padStart(2, '0')}</span>${esc(sl.group)}</span>
-        <p class="hero__caption-title">${esc(sl.title)}</p>
-        <p class="hero__caption-text">${esc(sl.text)}</p>
-        <a class="hero__caption-link" href="${sl.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(sl.cta)} ${icon('arrow')}</a>
-      </div>`).join('')}
-    </div>
-  </div>
-  <div class="container hero__controls hero__in d-8">
-    <ol class="hero__progress">
-      ${slides.map((sl, i) => `<li><button type="button" data-goto="${i}"${i === 0 ? ' aria-current="true"' : ''}><span class="hero__progress-label"><span>${String(i + 1).padStart(2, '0')}</span> ${esc(sl.short)}</span><span class="hero__progress-bar"><i></i></span></button></li>`).join('')}
-    </ol>
-    <div class="hero__nav">
-      <button type="button" class="hero__btn" data-prev aria-label="${T('Vorige dia', 'Previous slide')}">${icon('arrow', 'flip')}</button>
-      <button type="button" class="hero__btn" data-toggle aria-label="${T('Diashow pauzeren', 'Pause slideshow')}" aria-pressed="false"><svg class="ic ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
-      <button type="button" class="hero__btn" data-next aria-label="${T('Volgende dia', 'Next slide')}">${icon('arrow')}</button>
+    <div class="hero__visual">
+      <picture class="hero__photo">
+        <source type="image/avif" srcset="${heroSet('avif')}" sizes="${HERO_SIZES}">
+        <source type="image/webp" srcset="${heroSet('webp')}" sizes="${HERO_SIZES}">
+        <img src="${HERO_IMG}.jpg" alt="${T("Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast", 'Four IBCs with liquid in a flexible spill tray in a work area, with a pallet truck next to them')}" width="1200" height="900" fetchpriority="high" decoding="async">
+      </picture>
+      <a class="hero__price" href="${catUrl('flexibele-opvangbakken')}">
+        <span class="hero__price-top">${T('vanaf', 'from')} <span data-price-excl="${lekbakFrom}">${fmtEUR(lekbakFrom)}</span> <span data-vat-label>${ctx.t.pricesExcl}</span></span>
+        <span class="hero__price-sub">${T('online bestellen', 'order online')}</span>
+      </a>
     </div>
   </div>
 </section>
@@ -212,9 +200,9 @@ ${ctaBand({ title: T('Weet u niet welke oplossing u nodig heeft?', "Not sure whi
     path: '/',
     title: T('Flexibele lekbakken, wasmatten en flexibele tanks | EnviroFlow', 'Flexible spill trays, wash mats and flexible tanks | EnviroFlow'),
     description: T("Flexibele lekbakken voor IBC's en vaten, wasmatten en flexibele tanks voor water, brandstof en mest. Online bestellen of persoonlijk advies van EnviroFlow.", 'Flexible spill trays for IBCs and drums, wash mats and flexible tanks for water, fuel and manure. Order online or get personal advice from EnviroFlow.'),
-    body, jsonld: [org, website, faq.ld], bodyClass: 'page-home', scripts: ['/assets/js/hero.js'],
+    body, jsonld: [org, website, faq.ld], bodyClass: 'page-home',
     // De eerste hero-foto is het grootste element: direct laten starten, vóór lettertypes en scripts.
-    preload: `<link rel="preload" as="image" type="image/webp" href="/assets/img/hero/${slides[0].img}.webp" imagesrcset="/assets/img/hero/${slides[0].img}-800.webp 800w, /assets/img/hero/${slides[0].img}.webp 1600w" imagesizes="100vw" fetchpriority="high">`
+    preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroSet('avif')}" imagesizes="${HERO_SIZES}" fetchpriority="high">`
   };
 }
 
