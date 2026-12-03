@@ -249,7 +249,7 @@ writeFileSync(join(dist, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 writeFileSync(join(dist, 'version.txt'), `${process.env.CF_PAGES_COMMIT_SHA || 'lokaal'} ${new Date().toISOString()}\n`);
 
 // Beveiligings- en cacheheaders voor Cloudflare Pages (zelfde regels als server.mjs).
-// De laatste regel houdt het technische adres *.pages.dev uit de zoekmachines: alleen www.enviroflow.nl hoort gevonden te worden.
+// De laatste regels houden de technische adressen *.pages.dev (ook voorbeeldsites per branch) uit de zoekmachines: alleen www.enviroflow.nl hoort gevonden te worden.
 // Oude adressen die nog ergens gelinkt kunnen zijn (Cloudflare Pages leest _redirects).
 // De lekbakpagina heeft sinds november 2026 een eigen, kort adres (/flexibele-lekbak/); het kennisbankartikel
 // "Flexibele lekbak" is daarin opgenomen. Alle oude adressen verwijzen blijvend (301) door, ook de Engelse.
@@ -291,6 +291,8 @@ writeFileSync(join(dist, '_headers'), `/*
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 `);
 

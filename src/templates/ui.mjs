@@ -98,7 +98,7 @@ export const slugify = (s) => plain(s).toLowerCase().normalize('NFD').replace(/[
 /** Eén sectie van een artikel of gids: kop, alinea's, lijst, stappen, tabel, kader en afbeelding. */
 export function sectionHtml(s) {
   const id = slugify(s.h);
-  const table = s.table ? `<div class="table-scroll"><table class="kb-table"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>${s.table.note ? `<p class="kb-note">${inline(s.table.note)}</p>` : ''}` : '';
+  const table = s.table ? `<div class="table-scroll"><table class="kb-table${s.table.cls ? ` ${s.table.cls}` : ''}"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td data-label="${esc(s.table.head[i] || '')}">${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>${s.table.note ? `<p class="kb-note">${inline(s.table.note)}</p>` : ''}` : '';
   return `<section class="kb-section" id="${id}" aria-labelledby="h-${id}">
   <h2 id="h-${id}">${esc(s.h)}</h2>
   ${(s.p || []).map((x) => `<p>${inline(x)}</p>`).join('')}

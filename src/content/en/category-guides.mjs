@@ -19,6 +19,7 @@ export default {
       h: 'Which size for 1, 2, 4 or 10 IBCs?',
       p: ['An IBC usually holds 1,000 litres. Under PGS 15, containment must be at least 110% of the largest container: for full 1,000-litre IBCs that is 1,100 litres. All sizes below hold more. According to the manufacturer, at least 110% of the largest IBC remains, even with the IBCs in the tray.'],
       table: {
+        cls: 'kb-table--sizes',
         head: ['Number of IBCs', 'Dimensions (l × w × h)', 'Containment capacity', 'Starter (PVC)', 'Plus (EVA)'],
         rows: [
           ['1 IBC', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
@@ -26,7 +27,7 @@ export default {
           ['4 IBCs (in a row)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
           ['10 IBCs', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prices per unit, excluding VAT and transport. Click a price to order.'
+        note: 'Prices per unit, {btw}, excluding transport. Click a price to order.'
       },
       after: [
         '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, also suitable for diesel and petrol, and has a 7-year factory warranty.',

@@ -317,6 +317,7 @@ export default [
         h: "Lekbak voor uw IBC's",
         p: ["Een IBC van 1.000 liter heeft een grondvlak van 1,20 × 1,00 m. Geldt PGS 15, dan is de opvang minimaal 110% van de grootste verpakking: 1.100 liter voor één volle IBC. Dit zijn de standaardmaten van onze flexibele lekbakken voor IBC's. Klik op een prijs om te bestellen:"],
         table: {
+          cls: 'kb-table--sizes',
           head: ["Aantal IBC's", 'Afmetingen lekbak (l × b × h)', 'Opvangcapaciteit', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
             ['[Lekbak voor 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],

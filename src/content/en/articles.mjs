@@ -309,6 +309,7 @@ export default [
         h: 'Spill tray for your IBCs',
         p: ['A 1,000-litre IBC has a footprint of 1.20 × 1.00 m. If PGS 15 applies, the containment is at least 110% of the largest container: 1,100 litres for one full IBC. These are the standard sizes of our flexible spill trays for IBCs. Click a price to order:'],
         table: {
+          cls: 'kb-table--sizes',
           head: ['Number of IBCs', 'Spill tray dimensions (l × w × h)', 'Containment capacity', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
             ['[Spill tray for 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],

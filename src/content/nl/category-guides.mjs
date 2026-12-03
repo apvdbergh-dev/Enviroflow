@@ -22,6 +22,7 @@ export default {
       h: "Welke maat voor 1, 2, 4 of 10 IBC's?",
       p: ["Een IBC bevat meestal 1.000 liter. Volgens PGS 15 moet de opvang minimaal 110% van de grootste verpakking zijn: voor volle IBC's van 1.000 liter is dat 1.100 liter. Alle maten hieronder vangen meer op. Volgens de fabrikant blijft er ook met de IBC's in de bak minimaal 110% van de grootste IBC over."],
       table: {
+        cls: 'kb-table--sizes',
         head: ["Aantal IBC's", 'Afmetingen (l × b × h)', 'Opvangcapaciteit', 'Starter (PVC)', 'Plus (EVA)'],
         rows: [
           ['1 IBC', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
@@ -29,7 +30,7 @@ export default {
           ["4 IBC's (op een rij)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
           ["10 IBC's", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prijzen per stuk, exclusief btw en transport. Klik op een prijs om te bestellen.'
+        note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen.'
       },
       after: [
         '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, ook geschikt voor diesel en benzine, en heeft 7 jaar fabrieksgarantie.',

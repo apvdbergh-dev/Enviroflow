@@ -401,11 +401,16 @@ export function categoryPage(c, ctx) {
     ? `<a class="btn btn--primary" href="#h-listing">${T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="/offerte-aanvragen/?type=advies&amp;categorie=${encodeURIComponent(c.name)}">${T('Advies aanvragen', 'Request advice')}</a>`
     : `<a class="btn btn--primary" href="${canOrder ? '#h-maten' : '#h-listing'}">${canOrder ? T('Direct bestellen', 'Order directly') : T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a>`;
   // Optioneel blok direct onder de kop (category-guides: `top`), bijvoorbeeld de maten per aantal IBC's.
-  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${fillPrices(sectionHtml(guide.top), ctx)}</div></section>` : '';
+  // Prijzen in dit blok schakelen mee met de knop excl./incl. btw ({btw} wordt het label daarvan).
+  const livePrices = (html) => html.replace(/\{prijs:([a-z0-9-]+)\}/g, (m, id) => {
+    const p = ctx.products.find((x) => x.id === id);
+    if (!p || !hasRealPrice(p)) throw new Error(`Onbekende prijsverwijzing ${m}`);
+    return `<span data-price-excl="${p.price}">${fmtEUR(p.price)}</span>`;
+  }).replace(/\{btw\}/g, `<span data-vat-label>${ctx.t.pricesExcl}</span>`);
+  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}</div></section>` : '';
   const head = `<section class="page-head"><div class="container page-head__grid"><div>
     <p class="eyebrow">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
-    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>`).join('')}
-    <div class="btn-row">${buttons}</div>
+    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>${i === 0 ? `<div class="btn-row">${buttons}</div>` : ''}`).join('')}
   </div>${media({ src: c.imageSrc, alt: c.image }, '4-3', true)}</div></section>
   ${top}
   ${c.applications?.length ? `<section class="section section--tight section--grey" aria-labelledby="h-toep"><div class="container"><h2 id="h-toep" class="subhead">${T('Toepassingen', 'Applications')}</h2><ul class="check-list check-list--cols">${c.applications.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul></div></section>` : ''}`;
