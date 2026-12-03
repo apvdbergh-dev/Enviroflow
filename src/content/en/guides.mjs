@@ -9,7 +9,7 @@ const SRC = {
 const L = {
   opvang: '/flexibele-lekbak/',
   capaciteit: '/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/',
-  ibc: '/kennisbank/welke-opvangbak-heb-ik-nodig-voor-ibcs/',
+  ibc: '/flexibele-lekbak/',
   tank: '/kennisbank/flexibele-tank-of-stalen-tank/',
   maatwerk: '/maatwerk-aanvragen/'
 };
@@ -64,7 +64,7 @@ export default [
           'You want to protect the ground under a vehicle, generator or machine.',
           'You need a non-standard size. A [custom solution](' + L.maatwerk + ') is possible.',
           'There is little room to store a spill tray when it is not in use.',
-          'You store several IBCs side by side and want one large tray instead of separate ones. Read [which spill tray you need for IBCs](' + L.ibc + ').'
+          'You store several IBCs side by side and want one large tray instead of separate ones. See the [spill trays for 1, 2, 4 or 10 IBCs](' + L.ibc + ').'
         ]
       },
       {

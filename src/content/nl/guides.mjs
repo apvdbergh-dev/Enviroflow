@@ -11,7 +11,7 @@ const SRC = {
 const L = {
   opvang: '/flexibele-lekbak/',
   capaciteit: '/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/',
-  ibc: '/kennisbank/welke-opvangbak-heb-ik-nodig-voor-ibcs/',
+  ibc: '/flexibele-lekbak/',
   tank: '/kennisbank/flexibele-tank-of-stalen-tank/',
   maatwerk: '/maatwerk-aanvragen/'
 };
@@ -66,7 +66,7 @@ export default [
           'U wilt een voertuig, aggregaat of machine van onderen afschermen.',
           'U heeft een afwijkende maat nodig. [Maatwerk](' + L.maatwerk + ') is mogelijk.',
           'Er is weinig ruimte om een lekbak op te bergen als u hem niet gebruikt.',
-          'U slaat meerdere IBC\'s naast elkaar op en wilt één grote opvangbak in plaats van losse bakken. Lees [welke opvangbak u nodig heeft voor IBC\'s](' + L.ibc + ').'
+          'U slaat meerdere IBC\'s naast elkaar op en wilt één grote opvangbak in plaats van losse bakken. Bekijk de [lekbakken voor 1, 2, 4 of 10 IBC\'s](' + L.ibc + ').'
         ]
       },
       {

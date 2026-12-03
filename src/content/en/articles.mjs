@@ -37,7 +37,7 @@ const L = {
   mobiel: '/producten/mobiel-en-calamiteiten/mobiele-watertanks/',
   open: '/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/',
   capaciteit: '/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/',
-  ibc: '/kennisbank/welke-opvangbak-heb-ik-nodig-voor-ibcs/',
+  ibc: '/flexibele-lekbak/',
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
   brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/'
@@ -183,7 +183,7 @@ export default [
         h: 'Which spill tray suits your storage?',
         p: [
           `A [flexible spill tray](${L.opvang}) is available in standard sizes for 1, 2, 4 or 10 IBCs, for drums, for a generator and for vehicles. The spill tray for one IBC has a containment capacity of 1,149 litres. According to the manufacturer, with the IBC in place at least 110% of the contents of the IBC remains available.`,
-          `If you store diesel, petrol or aggressive chemicals, choose the EVA version. The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Help with the size is in [Choosing an IBC spill tray](${L.ibc}).`
+          `If you store diesel, petrol or aggressive chemicals, choose the EVA version. The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
         ]
       }
     ],
@@ -206,9 +206,10 @@ export default [
     slug: 'ibc-afmetingen',
     kicker: 'Containment',
     title: 'IBC dimensions: sizes, capacity and weight of an IBC container',
-    seoTitle: 'IBC dimensions: sizes, weight and capacity per type | EnviroFlow',
-    description: 'A 1,000-litre IBC container measures 120 × 100 × 116 cm. All dimensions per type, the weight empty and full, and stacking, taken from manufacturers’ datasheets.',
-    updated: '2026-11-13',
+    seoTitle: 'IBC dimensions (1000 litres): sizes, weight and table | EnviroFlow',
+    description: 'A 1000-litre IBC measures 120 × 100 × 116 cm and weighs 57 to 63 kg empty. Table with the sizes of 300, 600, 800 and 1000-litre IBCs, plus the full weight.',
+    published: '2026-11-13',
+    updated: '2026-12-03',
     image: { src: IMG + 'opvangbak-1-ibc.jpg', alt: '1,000-litre IBC container in a flexible spill tray' },
     intro: 'A standard 1,000-litre IBC container is 120 cm long, 100 cm wide and about 116 cm high. Empty, it weighs 57 to 63 kilos. Below are the sizes and weights per capacity and per pallet, taken directly from manufacturers’ datasheets. You can also read how heavy a full IBC is, whether you may stack them and which spill tray fits underneath.',
     takeaways: [
@@ -219,6 +220,19 @@ export default [
       `Under one full IBC, at least 1,100 litres of containment is required if PGS 15 applies. View the [flexible spill trays for IBCs](${L.opvang}).`
     ],
     sections: [
+      {
+        h: 'IBC dimensions in one table',
+        table: {
+          head: ['Capacity', 'Length × width × height', 'Empty weight'],
+          rows: [
+            ['1,000 litres', '120 × 100 × 113.5 to 116.4 cm', '57 to 63 kg'],
+            ['800 litres', '120 × 100 × 100 cm, or 120 × 80 × 117.8 cm (Euro pallet size)', 'approx. 51 to 54 kg'],
+            ['600 litres', '120 × 80 × 100.3 to 101.3 cm', 'approx. 46 to 50 kg'],
+            ['300 litres', '60 × 80 × 100 cm', 'approx. 23 kg']
+          ],
+          note: 'Including pallet and cage. Source: datasheets from Schütz and Werit. The details per manufacturer and pallet are below.'
+        }
+      },
       {
         h: 'What are the dimensions of a 1,000-litre IBC?',
         p: ['The most widely used IBC has a capacity of 1,000 litres and a footprint of 120 × 100 cm. The height differs by a few centimetres per manufacturer and per type of pallet:'],
@@ -292,19 +306,19 @@ export default [
         p: [`According to the Dutch rules, an IBC is always packaging. It also counts as a storage tank if it stands in a fixed place and is filled or emptied by a tanker. This matters for the rules and for the spill tray that belongs underneath. It is explained per situation in [When is a spill tray mandatory?](${L.verplicht})`]
       },
       {
-        h: 'Which spill tray fits under an IBC?',
-        p: ['A 1,000-litre IBC has a footprint of 1.20 × 1.00 m. If PGS 15 applies, the containment is at least 110% of the largest container: 1,100 litres for one full IBC. These are the standard sizes of our flexible spill trays for IBCs:'],
+        h: 'Spill tray for your IBCs',
+        p: ['A 1,000-litre IBC has a footprint of 1.20 × 1.00 m. If PGS 15 applies, the containment is at least 110% of the largest container: 1,100 litres for one full IBC. These are the standard sizes of our flexible spill trays for IBCs. Click a price to order:'],
         table: {
-          head: ['Number of IBCs', 'Spill tray dimensions (l × w × h)', 'Containment capacity', 'Price from, excl. VAT'],
+          head: ['Number of IBCs', 'Spill tray dimensions (l × w × h)', 'Containment capacity', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
-            ['1 IBC', '2.16 × 1.60 × 0.35 m', '1,149 litres', '{prijs:opvangbak-starter-1-ibc}'],
-            ['2 IBCs', '2.50 × 2.16 × 0.35 m', '1,795 litres', '{prijs:opvangbak-starter-2-ibc}'],
-            ['4 IBCs', '5.20 × 1.40 × 0.35 m', '2,420 litres', '{prijs:opvangbak-starter-4-ibc}'],
-            ['10 IBCs', '5.95 × 2.95 × 0.35 m', '5,836 litres', '{prijs:opvangbak-starter-10-ibc}']
+            ['[Spill tray for 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
+            ['[Spill tray for 2 IBCs](/flexibele-lekbak/opvangbak-2-ibc/)', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ['[Spill tray for 4 IBCs](/flexibele-lekbak/opvangbak-4-ibc/)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ['[Spill tray for 10 IBCs](/flexibele-lekbak/opvangbak-10-ibc/)', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: `Price of the PVC version (Starter). The EVA version (Plus) is stronger and also resistant to diesel. All sizes and prices are listed with the [flexible spill trays](${L.opvang}#h-maten).`
+          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and also resistant to diesel and petrol.'
         },
-        after: [`Help with choosing is in [Choosing an IBC spill tray: how to find the right one](${L.ibc}).`]
+        after: [`The worked example (110% rule) and help with choosing are on the page [flexible spill tray for IBCs and drums](${L.ibc}).`]
       }
     ],
     faq: [
@@ -457,88 +471,6 @@ export default [
   },
 
   {
-    slug: 'welke-opvangbak-heb-ik-nodig-voor-ibcs',
-    kicker: 'Containment',
-    title: 'Choosing an IBC spill tray: how to find the right one',
-    seoTitle: 'Choosing an IBC spill tray: size, capacity and material | EnviroFlow',
-    description: 'Which spill tray do you need for 1, 2, 4 or 10 IBCs? A step-by-step guide with a worked example (PGS 15), sizes and tips for indoor and outdoor storage.',
-    updated: UPDATED,
-    image: { src: IMG + 'sfeer-opslag-vaten.jpg', alt: 'IBCs in flexible spill trays in a warehouse, with a pallet truck' },
-    intro: 'An IBC holds 1,000 litres. If it leaks empty without proper containment underneath, you have a big problem: liquid on the floor, in the soil or in the sewer. Five questions help you choose an IBC spill tray that fits the number of containers, the liquid and the location.',
-    takeaways: [
-      'For one full 1,000-litre IBC, the Dutch PGS 15 guideline requires at least 1,100 litres of containment.',
-      'With several IBCs, 110% of the largest counts, or 10% of the total if that is more.',
-      'Outdoors, rainwater fills the tray. Leave room for it.',
-      '[Flexible spill trays for IBCs](/flexibele-lekbak/) are available for 1, 2, 4 and 10 IBCs, in PVC and EVA, and custom-made.'
-    ],
-    sections: [
-      {
-        h: 'Five questions before you choose',
-        steps: [
-          { t: 'How many IBCs are there at the same time?', d: 'Count what stands there at the busiest moment, not the average. Also think of full IBCs that are put down temporarily during a delivery.' },
-          { t: 'Which liquid do they contain?', d: 'Get the safety data sheet. The material of the tray must be resistant to the substance.' },
-          { t: 'How much containment capacity is needed?', d: 'Use the 110% rule from PGS 15. The worked example is below.' },
-          { t: 'Indoors or outdoors?', d: 'Outdoors, rainwater gets into the tray. That reduces the containment capacity.' },
-          { t: 'How much space is there?', d: 'Measure the floor: length, width and the passage for the pallet truck or forklift.' }
-        ]
-      },
-      {
-        h: 'Worked example: how much containment do you need?',
-        p: ['Under PGS 15, containment must be at least 110% of the volume of the largest container. If 10% of the total volume is more, that 10% applies. For full 1,000-litre IBCs it looks like this:'],
-        table: {
-          head: ['Number of IBCs', 'Total volume', '110% of the largest', '10% of the total', 'Minimum required'],
-          rows: [
-            ['1', '1,000 litres', '1,100 litres', '100 litres', '1,100 litres'],
-            ['2', '2,000 litres', '1,100 litres', '200 litres', '1,100 litres'],
-            ['4', '4,000 litres', '1,100 litres', '400 litres', '1,100 litres'],
-            ['10', '10,000 litres', '1,100 litres', '1,000 litres', '1,100 litres'],
-            ['12', '12,000 litres', '1,100 litres', '1,200 litres', '1,200 litres']
-          ],
-          note: 'Only from twelve full IBCs in one containment facility does the 10% rule become decisive.'
-        },
-        after: [`More examples, including drums, are in [Calculating containment capacity](${L.capaciteit}).`]
-      },
-      {
-        h: 'Which IBC spill tray fits?',
-        p: ['All standard IBC spill trays below have more containment capacity than the 1,100 litres needed for full 1,000-litre IBCs. The sizes and weight of the IBC itself are in [IBC dimensions: sizes, capacity and weight](/kennisbank/ibc-afmetingen/).'],
-        table: {
-          head: ['Version', 'Containment capacity', 'Dimensions (l × w × h)'],
-          rows: [
-            ['1 IBC', '1,149 litres', '2.16 × 1.60 × 0.35 m'],
-            ['2 IBCs', '1,795 litres', '2.50 × 2.16 × 0.35 m'],
-            ['4 IBCs (in a row)', '2,420 litres', '5.20 × 1.40 × 0.35 m'],
-            ['10 IBCs', '5,836 litres', '5.95 × 2.95 × 0.35 m']
-          ]
-        },
-        callout: { t: 'Please note', d: 'This worked example assumes a tray without rainwater. The competent authority decides which requirements apply to your storage.' },
-        image: { src: IMG + 'opvangbak-4-ibc.jpg', alt: 'Flexible spill tray with four IBCs in a row', caption: 'The spill tray for 4 IBCs is long and narrow, so it fits well along a wall or in a corridor.' }
-      },
-      {
-        h: 'Indoors or outdoors',
-        p: ['Indoors, only the contents of the IBCs count. Outdoors, rainwater is added. A tray that is half full after a few showers holds less in a leak than you think. Outdoors, choose a larger tray, place the storage under a roof or check after every shower and pump out clean rainwater.']
-      },
-      {
-        h: 'Tips for daily use',
-        list: [
-          'Put the IBCs into the tray with a pallet truck or forklift and do not slide them across the floor.',
-          'Keep the dispensing tap above the tray, so drips during dispensing are also caught.',
-          'Do not place substances that can react with each other in the same tray. The safety data sheet says which substances to keep apart.',
-          'Check the tray regularly for damage and for liquid that should not be there.'
-        ]
-      }
-    ],
-    faq: [
-      { q: 'How many litres must an IBC spill tray hold?', a: 'For one full 1,000-litre IBC at least 1,100 litres (110% of the largest container, under PGS 15).' },
-      { q: 'Can I put several IBCs in one spill tray?', a: 'Yes, if the tray is large enough: at least 110% of the largest IBC, or 10% of the total volume if that is more. For 2 to 11 full 1,000-litre IBCs that is 1,100 litres.' },
-      { q: 'Can I put IBCs with different substances in one tray?', a: 'Only if the substances do not react with each other. Check the safety data sheet or ask us.' },
-      { q: 'Can the tray stand outdoors?', a: 'Yes. Keep rainwater in mind, though: it reduces the available containment capacity.' }
-    ],
-    categories: ['flexibele-opvangbakken'],
-    products: ['opvangbak-1-ibc', 'opvangbak-2-ibc', 'opvangbak-4-ibc', 'opvangbak-10-ibc'],
-    sources: [SRC.pgs15]
-  },
-
-  {
     slug: 'hoe-kies-je-de-juiste-opvangcapaciteit',
     kicker: 'Rules and calculation',
     title: 'Calculating containment capacity: the 110% rule explained',
@@ -584,7 +516,7 @@ export default [
         h: 'One large tray or several small ones?',
         p: [
           'Both are allowed. Under PGS 15 you can arrange containment for the whole storage at once, or with smaller spill trays per rack, pallet or container. Each tray must then be sufficient for what stands in it.',
-          `Several small trays are handy when storage is spread out or changes often. One large tray keeps things simple for fixed storage. View the [sizes and prices of the flexible spill trays](${L.opvang}).`
+          `Several small trays are handy when storage is spread out or changes often. One large tray keeps things simple for fixed storage. View the sizes and prices of the [spill trays for 1, 2, 4 or 10 IBCs](${L.ibc}).`
         ],
         image: { src: IMG + 'opvangbak-10-ibc.jpg', alt: 'Flexible spill tray for ten IBCs', caption: 'One tray for ten IBCs: 5,836 litres of containment capacity.' }
       },
@@ -699,12 +631,13 @@ export default [
   {
     slug: 'tijdelijke-wateropslag-op-de-bouwplaats',
     kicker: 'Water',
-    title: 'Temporary water storage on the construction site: five solutions',
-    seoTitle: 'Temporary water storage on the construction site | Flexible water tank | EnviroFlow',
-    description: 'Need water on a construction site without a connection? Five ways to store water temporarily, from open tank to flexible buffer tank, with capacities and tips.',
-    updated: UPDATED,
+    title: 'Temporary water storage on construction sites, at events and during outages',
+    seoTitle: 'Temporary water storage: construction site, event or outage | EnviroFlow',
+    description: 'Need water on a construction site, at an event or during an outage? Five ways to store water temporarily, from open tank to buffer tank.',
+    published: UPDATED,
+    updated: '2026-12-03',
     image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Filled flexible water tank in a car park' },
-    intro: 'A construction site needs water: to clean equipment, to limit dust, as fire water or as drinking water in the site cabin. Not every location has a connection for it, and building a fixed tank for a project of a few months is a waste. A flexible or open tank solves that.',
+    intro: 'On a construction site, at an event or during an outage, you often need water temporarily at a place without a (sufficient) connection. For example to clean equipment, to limit dust, as fire water or as drinking water. Building a fixed tank is then too expensive or takes too long. A flexible or open tank solves that.',
     takeaways: [
       'An open tank is up within minutes and can be filled straight away.',
       'A flexible buffer tank stores up to 250 m³, with a maximum height of 1.4 m.',
@@ -726,6 +659,15 @@ export default [
         }
       },
       {
+        h: 'What to look out for',
+        list: [
+          'What kind of water is it: drinking water, process water, rainwater or fire water?',
+          'How much water do you need, and how quickly must it be there?',
+          'Is the ground level and strong enough for a full tank?',
+          'Does the tank need to be movable?'
+        ]
+      },
+      {
         h: 'Water needed fast: the open tank',
         p: ['An open, self-supporting tank has no frame. You lay it out, fill it and it stands. According to the manufacturer, it is set up in two minutes. Via two connections with Storz 110 couplings, several units can fill and draw water at the same time.'],
         image: { src: IMG + 'hydronion.jpg', alt: 'Open self-supporting water tank during a fire service exercise', caption: 'An open tank is ready for use in a few minutes.' }
@@ -733,6 +675,13 @@ export default [
       {
         h: 'A lot of water for a long time: the buffer tank',
         p: ['A flexible buffer tank is closed and suitable for large volumes. The tank is low: even the largest 250 m³ version is at most 1.4 m high. Empty, it weighs between 63 and 599 kg, depending on the size.']
+      },
+      {
+        h: 'At an event or during an outage',
+        p: [
+          'At an event, water is often only needed for a few days, for example for cleaning or to limit dust on the site. An open tank or a [mobile tank on a trailer](' + L.mobiel + ') is handy then: ready for use quickly and folded up again afterwards.',
+          'If the water supply fails because of an outage, maintenance or drought, a tank can collect and hold water temporarily. If the water is for drinking, always use a [drinking water tank](' + L.drinkwater + ').'
+        ]
       },
       {
         h: 'How to go about it',
@@ -753,9 +702,10 @@ export default [
     faq: [
       { q: 'How quickly is a temporary water tank up?', a: 'According to the manufacturer, an open tank is set up in two minutes. A closed waste water tank is installed in about 30 minutes. Then it is filled.' },
       { q: 'Can I reuse the tank after the project?', a: 'Yes. Empty it, let it dry and fold it up. Empty, it takes up only a few per cent of its volume.' },
+      { q: 'Which tank do I choose for an event lasting a few days?', a: 'For short use, an open tank or a mobile tank on a trailer is often the most practical: quickly set up and folded up again afterwards. If it is drinking water, choose a drinking water tank.' },
       { q: 'Can I keep drinking water in any water tank?', a: 'No. Use a tank intended for drinking water, such as the Waterbase D Plus, and use the water in time.' }
     ],
-    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks'],
+    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks', 'drinkwatertanks'],
     products: ['exflo-hydronion', 'waterbase-r-retentietank', 'exflo-flextanker'],
     sources: []
   },
@@ -935,6 +885,7 @@ export default [
           head: ['Capacity', 'Dimensions (l × w)', 'Minimum containment (110%)'],
           rows: [['200 litres', '1.89 × 0.80 m', '220 litres'], ['500 litres', '1.89 × 1.40 m', '550 litres'], ['900 litres', '1.89 × 1.90 m', '990 litres']]
         },
+        after: [`See the [flexible fuel tank for diesel](${L.brandstof}) and the [flexible spill trays](${L.opvang}) to place it in.`],
         callout: { t: 'Please note', d: 'The spill tray must not only hold enough litres; the tank must also fit in it comfortably. We will agree the right size with you.' }
       },
       {

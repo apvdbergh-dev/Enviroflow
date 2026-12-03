@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildCatalog, isOrderable, hasRealPrice, groupUrl, categoryUrl, productUrl } from './src/lib/catalog.mjs';
 import { setLang, localizeHtml, localPath, LANGS } from './src/lib/i18n.mjs';
 import { translateDeep } from './src/lib/i18n-data.mjs';
-import { layout } from './src/templates/ui.mjs';
+import { layout, solutionUrl } from './src/templates/ui.mjs';
 import * as shop from './src/templates/pages-shop.mjs';
 import * as content from './src/templates/pages-content.mjs';
 import { legalPages, LEGAL_CHOICES } from './src/content/nl/legal.mjs';
@@ -126,7 +126,7 @@ for (const lang of LANGS) {
 
   // Content
   emit(content.solutionsOverview(ctx));
-  solutions.forEach((s) => emit(content.solutionPage(s, ctx)));
+  solutions.filter((s) => !s.href).forEach((s) => emit(content.solutionPage(s, ctx))); // met `href`: samengevoegd, oude adres verwijst door (zie _redirects)
   emit(content.sectorsOverview(ctx));
   sectors.forEach((s) => emit(content.sectorPage(s, ctx)));
   emit(content.projectsPage(ctx));
@@ -154,7 +154,7 @@ for (const lang of LANGS) {
   const searchIndex = [
     ...catalog.products.map((p) => ({ t: p.name, u: localPath(ctx.urls.product(p)), d: p.short, k: K.product, x: [p.line, categoryById[p.category].name, ...(p.attributes?.application || [])].filter(Boolean).join(' ') })),
     ...catalog.categories.map((c) => ({ t: c.name, u: localPath(ctx.urls.category(c)), d: c.short, k: K.category, x: (c.applications || []).join(' ') + ' ' + (c.seoTitle || '') })),
-    ...solutions.map((s) => ({ t: s.title, u: localPath(`/oplossingen/${s.slug}/`), d: s.seoDescription, k: K.solution, x: s.tile })),
+    ...solutions.filter((s) => !s.href).map((s) => ({ t: s.title, u: localPath(solutionUrl(s)), d: s.seoDescription, k: K.solution, x: s.tile })),
     ...sectors.map((s) => ({ t: s.name, u: localPath(`/sectoren/${s.slug}/`), d: s.intro, k: K.sector, x: s.liquids.join(' ') })),
     ...articles.map((a) => ({ t: a.title, u: localPath(`/kennisbank/${a.slug}/`), d: a.description, k: K.knowledge, x: '' })),
     ...guides.map((a) => ({ t: a.title, u: localPath(a.path), d: a.description, k: K.knowledge, x: '' }))
@@ -251,6 +251,12 @@ writeFileSync(join(dist, 'version.txt'), `${process.env.CF_PAGES_COMMIT_SHA || '
 // "Flexibele lekbak" is daarin opgenomen. Alle oude adressen verwijzen blijvend (301) door, ook de Engelse.
 const OLD_CAT = '/producten/opvang-en-spill-containment/flexibele-opvangbakken';
 const OLD_ART = '/kennisbank/wat-is-een-flexibele-lekbak';
+// December 2026: twee pagina's over hetzelfde onderwerp samengevoegd (één sterke pagina per zoekvraag).
+// Het IBC-keuzeartikel staat nu op de lekbakpagina; de oplossing "tijdelijke wateropslag" in het kennisbankartikel.
+const MERGED = [
+  ['/kennisbank/welke-opvangbak-heb-ik-nodig-voor-ibcs', '/flexibele-lekbak/'],
+  ...rawContent.solutions.filter((s) => s.href).map((s) => [`/oplossingen/${s.slug}`, s.href])
+];
 const redirects = [
   '/assets/datasheets/exflo-opvangbak-chemische-bestendigheid.pdf /assets/datasheets/opvangbak-chemische-bestendigheid.pdf 301',
   ...['', '/en'].flatMap((p) => [
@@ -259,7 +265,8 @@ const redirects = [
     `${p}${OLD_CAT} ${p}/flexibele-lekbak/ 301`,
     `${p}${OLD_CAT}/* ${p}/flexibele-lekbak/:splat 301`,
     `${p}${OLD_ART} ${p}/flexibele-lekbak/ 301`,
-    `${p}${OLD_ART}/ ${p}/flexibele-lekbak/ 301`
+    `${p}${OLD_ART}/ ${p}/flexibele-lekbak/ 301`,
+    ...MERGED.flatMap(([from, to]) => [`${p}${from} ${p}${to} 301`, `${p}${from}/ ${p}${to} 301`])
   ])
 ];
 writeFileSync(join(dist, '_redirects'), redirects.join('\n') + '\n');

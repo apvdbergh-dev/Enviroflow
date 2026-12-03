@@ -5,7 +5,7 @@ export default [
     slug: 'ibc-en-vaten-veilig-opslaan',
     tile: "Ik wil IBC's of vaten veilig opslaan",
     title: "IBC's en vaten veilig opslaan",
-    seoTitle: "IBC's en vaten veilig opslaan | IBC lekbak | EnviroFlow",
+    seoTitle: "IBC's en vaten veilig opslaan: waar let u op? | EnviroFlow",
     seoDescription: "IBC's of vaten met olie of chemicaliën veilig opslaan? Lees waar u op let en welke flexibele opvangbak of lekbak bij uw situatie past.",
     problem: [
       "Een IBC of vat kan lekken door een beschadiging, een losse kraan of een fout bij het aftappen. Zonder opvang komt de vloeistof op de vloer, in de bodem of in het riool.",
@@ -18,11 +18,14 @@ export default [
       'Is de opslag tijdelijk of permanent, en moet hij verplaatsbaar zijn?',
       'Hoeveel ruimte is er beschikbaar?'
     ],
+    more: "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u bij de [flexibele lekbak voor IBC's en vaten](/flexibele-lekbak/).",
     categories: ['flexibele-opvangbakken', 'maatwerk'],
     sources: [{ label: 'Publicatiereeks Gevaarlijke Stoffen (PGS 15)', url: 'https://publicatiereeksgevaarlijkestoffen.nl/' }]
   },
   {
     slug: 'tijdelijke-wateropslag',
+    // Samengevoegd met het kennisbankartikel (december 2026): /oplossingen/tijdelijke-wateropslag/ verwijst daarheen door.
+    href: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/',
     tile: 'Ik heb tijdelijk wateropslag nodig',
     title: 'Tijdelijke wateropslag',
     seoTitle: 'Tijdelijke wateropslag met een flexibele tank | EnviroFlow',
@@ -61,7 +64,7 @@ export default [
     slug: 'brandstofopslag-op-locatie',
     tile: 'Ik zoek brandstofopslag op locatie',
     title: 'Brandstofopslag op locatie',
-    seoTitle: 'Diesel opslag op locatie | Flexibele brandstoftank | EnviroFlow',
+    seoTitle: 'Brandstofopslag op locatie: waar let u op? | EnviroFlow',
     seoDescription: 'Diesel of verwarmingsolie tijdelijk opslaan op een project of bij een aggregaat? Lees waar u op let en bekijk flexibele brandstoftanks.',
     problem: [
       'Op bouwprojecten, bij noodstroom of tijdelijke verwarming moet brandstof dicht bij het gebruik worden opgeslagen. Lekkage van brandstof leidt snel tot bodemverontreiniging.',
@@ -73,6 +76,7 @@ export default [
       'Hoe lang blijft de opslag staan?',
       'Welke eisen stelt het bevoegd gezag aan uw situatie?'
     ],
+    more: 'De regels en de benodigde opvang per tankmaat leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).',
     categories: ['brandstoftanks', 'flexibele-opvangbakken'],
     sources: [{ label: 'Publicatiereeks Gevaarlijke Stoffen (PGS 30)', url: 'https://publicatiereeksgevaarlijkestoffen.nl/' }]
   },

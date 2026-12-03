@@ -1,5 +1,5 @@
 // Home, productoverzichten, productpagina's, winkelwagen, checkout, formulieren en keuzehulp.
-import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields } from './ui.mjs';
+import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl } from './ui.mjs';
 import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
 
@@ -121,7 +121,7 @@ export function home(ctx) {
       <a class="btn btn--outline-light" href="/keuzehulp/">${icon('compass')}${T('Iets anders? Start de keuzehulp', 'Something else? Start the selection guide')}</a>
     </div>
     <ul class="problem-list">
-      ${solutions.map((s) => `<li><a href="/oplossingen/${s.slug}/"><span>${esc(s.tile)}</span>${icon('arrow')}</a></li>`).join('')}
+      ${solutions.map((s) => `<li><a href="${solutionUrl(s)}"><span>${esc(s.tile)}</span>${icon('arrow')}</a></li>`).join('')}
     </ul>
   </div>
 </section>
@@ -393,11 +393,21 @@ export function categoryPage(c, ctx) {
   const priced = list.filter((p) => hasRealPrice(p) && !p.quoteOnly);
   const fill = (x) => String(x || '').replace('{aantal}', list.length).replace('{vanafprijs}', priced.length ? fmtEUR(Math.min(...priced.map((p) => p.price))) : '');
   const crumbs = [{ name: 'Home', url: '/' }, { name: T('Producten', 'Products'), url: '/producten/' }, { name: g.name, url: urls.group(g) }, { name: c.name, url: urls.category(c) }];
+  // Knoppen bovenaan: direct naar de maten en prijzen (als er online te bestellen is) en een offerte aanvragen.
+  const sizesHtml = c.isCustom ? '' : sizeTableBlock(c, list, ctx) + variantsBlock(c, list, ctx);
+  const canOrder = sizesHtml && list.some((p) => isOrderable(p));
+  const quoteHref = `/offerte-aanvragen/?categorie=${encodeURIComponent(c.name)}`;
+  const buttons = c.isCustom
+    ? `<a class="btn btn--primary" href="#h-listing">${T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="/offerte-aanvragen/?type=advies&amp;categorie=${encodeURIComponent(c.name)}">${T('Advies aanvragen', 'Request advice')}</a>`
+    : `<a class="btn btn--primary" href="${canOrder ? '#h-maten' : '#h-listing'}">${canOrder ? T('Direct bestellen', 'Order directly') : T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a>`;
+  // Optioneel blok direct onder de kop (category-guides: `top`), bijvoorbeeld de maten per aantal IBC's.
+  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${fillPrices(sectionHtml(guide.top), ctx)}</div></section>` : '';
   const head = `<section class="page-head"><div class="container page-head__grid"><div>
     <p class="eyebrow">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
     ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>`).join('')}
-    <div class="btn-row"><a class="btn btn--primary" href="#h-listing">${T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="/offerte-aanvragen/?type=advies&amp;categorie=${c.id}">${T('Advies aanvragen', 'Request advice')}</a></div>
+    <div class="btn-row">${buttons}</div>
   </div>${media({ src: c.imageSrc, alt: c.image }, '4-3', true)}</div></section>
+  ${top}
   ${c.applications?.length ? `<section class="section section--tight section--grey" aria-labelledby="h-toep"><div class="container"><h2 id="h-toep" class="subhead">${T('Toepassingen', 'Applications')}</h2><ul class="check-list check-list--cols">${c.applications.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul></div></section>` : ''}`;
 
   let main;
@@ -410,7 +420,7 @@ export function categoryPage(c, ctx) {
   // Uit de kennisbank: artikelen over deze categorie (interne links helpen bezoekers en zoekmachines).
   const reads = (ctx.articles || []).filter((a) => (a.categories || []).includes(c.id)).slice(0, 6);
   const kb = reads.length ? `<section class="section section--tight" aria-labelledby="h-kb"><div class="container"><h2 id="h-kb" class="subhead">${T('Uit de kennisbank', 'From the knowledge base')}</h2><ul class="link-list">${c.productPage?.compare ? `<li><a href="/waarom-flexibel/">${T('Waarom flexibel? Flexibele, stalen en kunststof lekbakken vergeleken', 'Why flexible? Flexible, steel and plastic spill trays compared')}</a></li>` : ''}${reads.map((a) => `<li><a href="/kennisbank/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul></div></section>` : '';
-  const body = `${head}${main}${c.isCustom ? '' : sizeTableBlock(c, list, ctx)}${variantsBlock(c, list, ctx)}${fillPrices(guideBlock(c.guide), ctx)}${fillPrices(explain, ctx)}${faq.html}${kb}<div class="container section--tight">${adviceBlock(site)}</div>`;
+  const body = `${head}${main}${sizesHtml}${fillPrices(guideBlock(c.guide), ctx)}${fillPrices(explain, ctx)}${faq.html}${kb}<div class="container section--tight">${adviceBlock(site)}</div>`;
   const itemList = list.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site.baseUrl + localPath(urls.product(p)), name: p.name })) } : null;
   return { path: urls.category(c), title: c.seoTitle || `${c.name} | EnviroFlow`, description: fill(c.seoDescription || c.short), ogImage: c.imageSrc || undefined, body, crumbs, jsonld: [faq.ld, itemList].filter(Boolean), scripts: c.isCustom ? ['/assets/js/forms.js'] : ['/assets/js/listing.js'] };
 }

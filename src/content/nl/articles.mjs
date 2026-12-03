@@ -44,7 +44,7 @@ const L = {
   open: '/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/',
   kering: '/producten/mobiel-en-calamiteiten/mobiele-waterkeringen/',
   capaciteit: '/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/',
-  ibc: '/kennisbank/welke-opvangbak-heb-ik-nodig-voor-ibcs/',
+  ibc: '/flexibele-lekbak/', // het oude keuzeartikel voor IBC's is samengevoegd met de lekbakpagina
   lekbak: '/flexibele-lekbak/',
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
@@ -191,7 +191,7 @@ export default [
         h: 'Welke lekbak past bij uw opslag?',
         p: [
           `Een [flexibele lekbak](${L.opvang}) is er in standaardmaten voor 1, 2, 4 of 10 IBC's, voor vaten, voor een aggregaat en voor voertuigen. De lekbak voor één IBC heeft een opvangcapaciteit van 1.149 liter. Volgens de fabrikant blijft met de IBC erin minimaal 110% van de inhoud van de IBC over.`,
-          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA. Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Hulp bij de maat vindt u in [IBC lekbak kiezen](${L.ibc}).`
+          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA. Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
         ]
       }
     ],
@@ -214,9 +214,10 @@ export default [
     slug: 'ibc-afmetingen',
     kicker: 'Opvang',
     title: 'IBC afmetingen: maten, inhoud en gewicht van een IBC-container',
-    seoTitle: 'IBC afmetingen: maten, gewicht en inhoud per type | EnviroFlow',
-    description: 'Een IBC-container van 1000 liter is 120 × 100 × 116 cm. Alle afmetingen per type, het gewicht leeg en vol en stapelen, uit datasheets van fabrikanten.',
-    updated: '2026-11-13',
+    seoTitle: 'IBC afmetingen (1000 liter): maten, gewicht en tabel | EnviroFlow',
+    description: 'Een IBC van 1000 liter is 120 × 100 × 116 cm en weegt leeg 57 tot 63 kg. Tabel met de maten van IBC\'s van 300, 600, 800 en 1000 liter, plus het gewicht vol.',
+    published: '2026-11-13',
+    updated: '2026-12-03',
     image: { src: IMG + 'opvangbak-1-ibc.jpg', alt: 'IBC-container van 1.000 liter in een flexibele lekbak' },
     intro: 'Een standaard IBC-container van 1.000 liter is 120 cm lang, 100 cm breed en ongeveer 116 cm hoog. Leeg weegt hij 57 tot 63 kilo. Hieronder staan de maten en gewichten per inhoud en per pallet, rechtstreeks uit de datasheets van fabrikanten. Ook leest u hoe zwaar een volle IBC is, of u mag stapelen en welke lekbak eronder past.',
     takeaways: [
@@ -227,6 +228,19 @@ export default [
       `Onder één volle IBC hoort minimaal 1.100 liter opvang als PGS 15 geldt. Bekijk de [flexibele lekbakken voor IBC's](${L.opvang}).`
     ],
     sections: [
+      {
+        h: 'IBC afmetingen in één tabel',
+        table: {
+          head: ['Inhoud', 'Lengte × breedte × hoogte', 'Leeg gewicht'],
+          rows: [
+            ['1.000 liter', '120 × 100 × 113,5 tot 116,4 cm', '57 tot 63 kg'],
+            ['800 liter', '120 × 100 × 100 cm, of 120 × 80 × 117,8 cm (europalletmaat)', 'ca. 51 tot 54 kg'],
+            ['600 liter', '120 × 80 × 100,3 tot 101,3 cm', 'ca. 46 tot 50 kg'],
+            ['300 liter', '60 × 80 × 100 cm', 'ca. 23 kg']
+          ],
+          note: 'Inclusief pallet en kooi. Bron: datasheets van Schütz en Werit. De details per fabrikant en pallet staan hieronder.'
+        }
+      },
       {
         h: 'Wat zijn de afmetingen van een IBC van 1.000 liter?',
         p: ['De meest gebruikte IBC heeft een inhoud van 1.000 liter en een grondvlak van 120 × 100 cm. De hoogte verschilt een paar centimeter per fabrikant en per soort pallet:'],
@@ -300,19 +314,19 @@ export default [
         p: [`Een IBC is volgens de regels altijd een verpakking. Hij telt daarnaast als opslagtank als hij op een vaste plaats staat en door een tankwagen wordt gevuld of geleegd. Dat maakt uit voor de regels en voor de lekbak die eronder hoort. Per situatie staat het in [Wanneer is een lekbak verplicht?](${L.verplicht})`]
       },
       {
-        h: 'Welke lekbak past onder een IBC?',
-        p: ["Een IBC van 1.000 liter heeft een grondvlak van 1,20 × 1,00 m. Geldt PGS 15, dan is de opvang minimaal 110% van de grootste verpakking: 1.100 liter voor één volle IBC. Dit zijn de standaardmaten van onze flexibele lekbakken voor IBC's:"],
+        h: "Lekbak voor uw IBC's",
+        p: ["Een IBC van 1.000 liter heeft een grondvlak van 1,20 × 1,00 m. Geldt PGS 15, dan is de opvang minimaal 110% van de grootste verpakking: 1.100 liter voor één volle IBC. Dit zijn de standaardmaten van onze flexibele lekbakken voor IBC's. Klik op een prijs om te bestellen:"],
         table: {
-          head: ["Aantal IBC's", 'Afmetingen lekbak (l × b × h)', 'Opvangcapaciteit', 'Prijs vanaf, excl. btw'],
+          head: ["Aantal IBC's", 'Afmetingen lekbak (l × b × h)', 'Opvangcapaciteit', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
-            ['1 IBC', '2,16 × 1,60 × 0,35 m', '1.149 liter', '{prijs:opvangbak-starter-1-ibc}'],
-            ["2 IBC's", '2,50 × 2,16 × 0,35 m', '1.795 liter', '{prijs:opvangbak-starter-2-ibc}'],
-            ["4 IBC's", '5,20 × 1,40 × 0,35 m', '2.420 liter', '{prijs:opvangbak-starter-4-ibc}'],
-            ["10 IBC's", '5,95 × 2,95 × 0,35 m', '5.836 liter', '{prijs:opvangbak-starter-10-ibc}']
+            ['[Lekbak voor 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
+            ["[Lekbak voor 2 IBC's](/flexibele-lekbak/opvangbak-2-ibc/)", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ["[Lekbak voor 4 IBC's](/flexibele-lekbak/opvangbak-4-ibc/)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ["[Lekbak voor 10 IBC's](/flexibele-lekbak/opvangbak-10-ibc/)", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: `Prijs van de uitvoering in PVC (Starter). De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel. Alle maten en prijzen staan bij de [flexibele lekbakken](${L.opvang}#h-maten).`
+          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel en benzine.'
         },
-        after: [`Hulp bij het kiezen vindt u in [IBC lekbak kiezen: zo bepaalt u de juiste opvangbak](${L.ibc}).`]
+        after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [flexibele lekbak voor IBC's en vaten](${L.ibc}).`]
       }
     ],
     faq: [
@@ -465,88 +479,6 @@ export default [
   },
 
   {
-    slug: 'welke-opvangbak-heb-ik-nodig-voor-ibcs',
-    kicker: 'Opvang',
-    title: 'IBC lekbak kiezen: zo bepaalt u de juiste opvangbak',
-    seoTitle: 'IBC lekbak kiezen: maat, capaciteit en materiaal | EnviroFlow',
-    description: "Welke lekbak heeft u nodig voor 1, 2, 4 of 10 IBC's? Stappenplan met rekenvoorbeeld (PGS 15), maten en tips voor binnen- en buitenopslag.",
-    updated: UPDATED,
-    image: { src: IMG + 'sfeer-opslag-vaten.jpg', alt: "IBC's in flexibele opvangbakken in een magazijn, met een palletwagen" },
-    intro: 'Een IBC bevat 1.000 liter. Lekt die leeg zonder goede opvang eronder, dan heeft u een groot probleem: vloeistof op de vloer, in de bodem of in het riool. Met vijf vragen kiest u een IBC lekbak die past bij het aantal containers, de vloeistof en de plek.',
-    takeaways: [
-      'Voor één volle IBC van 1.000 liter is volgens PGS 15 minimaal 1.100 liter opvang nodig.',
-      "Bij meerdere IBC's telt 110% van de grootste, of 10% van het totaal als dat meer is.",
-      'Buiten vult regenwater de bak. Houd daar ruimte voor.',
-      "[Flexibele lekbakken voor IBC's](/flexibele-lekbak/) zijn er voor 1, 2, 4 en 10 IBC's, in PVC en EVA, en op maat."
-    ],
-    sections: [
-      {
-        h: 'Vijf vragen voordat u kiest',
-        steps: [
-          { t: "Hoeveel IBC's staan er tegelijk?", d: "Tel wat er op het drukste moment staat, niet het gemiddelde. Denk ook aan volle IBC's die bij een levering tijdelijk worden neergezet." },
-          { t: 'Welke vloeistof zit erin?', d: 'Pak het veiligheidsinformatieblad erbij. Het materiaal van de bak moet bestand zijn tegen de stof.' },
-          { t: 'Hoeveel opvangcapaciteit is nodig?', d: 'Reken met de 110%-regel uit PGS 15. Het rekenvoorbeeld staat hieronder.' },
-          { t: 'Binnen of buiten?', d: 'Buiten komt regenwater in de bak. Dat gaat af van de opvangcapaciteit.' },
-          { t: 'Hoeveel ruimte is er?', d: 'Meet de vloer: lengte, breedte en de doorgang voor de palletwagen of heftruck.' }
-        ]
-      },
-      {
-        h: 'Rekenvoorbeeld: hoeveel opvang heeft u nodig?',
-        p: ['Volgens PGS 15 moet de opvang minimaal 110% zijn van de inhoud van de grootste verpakking. Is 10% van de totale inhoud meer, dan geldt die 10%. Voor volle IBC’s van 1.000 liter ziet dat er zo uit:'],
-        table: {
-          head: ["Aantal IBC's", 'Totale inhoud', '110% van de grootste', '10% van het totaal', 'Minimaal nodig'],
-          rows: [
-            ['1', '1.000 liter', '1.100 liter', '100 liter', '1.100 liter'],
-            ['2', '2.000 liter', '1.100 liter', '200 liter', '1.100 liter'],
-            ['4', '4.000 liter', '1.100 liter', '400 liter', '1.100 liter'],
-            ['10', '10.000 liter', '1.100 liter', '1.000 liter', '1.100 liter'],
-            ['12', '12.000 liter', '1.100 liter', '1.200 liter', '1.200 liter']
-          ],
-          note: "Pas vanaf twaalf volle IBC's in één opvangvoorziening wordt de 10%-regel bepalend."
-        },
-        after: [`Meer voorbeelden, ook met vaten, vindt u in [Opvangcapaciteit berekenen](${L.capaciteit}).`]
-      },
-      {
-        h: 'Welke IBC lekbak past?',
-        p: ["Alle standaard IBC lekbakken hieronder hebben meer opvangcapaciteit dan de 1.100 liter die nodig is voor volle IBC's van 1.000 liter. De maten en het gewicht van de IBC zelf staan in [IBC afmetingen: maten, inhoud en gewicht](/kennisbank/ibc-afmetingen/)."],
-        table: {
-          head: ['Uitvoering', 'Opvangcapaciteit', 'Afmetingen (l × b × h)'],
-          rows: [
-            ['1 IBC', '1.149 liter', '2,16 × 1,60 × 0,35 m'],
-            ["2 IBC's", '1.795 liter', '2,50 × 2,16 × 0,35 m'],
-            ["4 IBC's (op een rij)", '2.420 liter', '5,20 × 1,40 × 0,35 m'],
-            ["10 IBC's", '5.836 liter', '5,95 × 2,95 × 0,35 m']
-          ]
-        },
-        callout: { t: 'Let op', d: 'Dit rekenvoorbeeld gaat uit van een bak zonder regenwater. Het bevoegd gezag bepaalt welke eisen voor uw opslag gelden.' },
-        image: { src: IMG + 'opvangbak-4-ibc.jpg', alt: "Flexibele opvangbak met vier IBC's op een rij", caption: "De lekbak voor 4 IBC's is smal en lang en past daardoor goed langs een wand of in een gang." }
-      },
-      {
-        h: 'Binnen of buiten',
-        p: ['Binnen telt alleen de inhoud van de IBC’s. Buiten komt daar regenwater bij. Een bak die na een paar regenbuien half vol staat, vangt bij een lekkage minder op dan u denkt. Kies buiten daarom een ruimere bak, zet de opslag onder een overkapping of controleer na elke bui en pomp schoon regenwater af.']
-      },
-      {
-        h: 'Tips voor dagelijks gebruik',
-        list: [
-          'Zet de IBC’s met een palletwagen of heftruck in de bak en schuif ze niet over de bodem.',
-          'Houd de aftapkraan boven de bak, zodat ook druppels bij het aftappen worden opgevangen.',
-          'Zet stoffen die met elkaar kunnen reageren niet in dezelfde bak. Het veiligheidsinformatieblad zegt welke stoffen u apart moet houden.',
-          'Controleer de bak regelmatig op schade en op vloeistof die er niet hoort.'
-        ]
-      }
-    ],
-    faq: [
-      { q: 'Hoeveel liter moet een IBC lekbak kunnen opvangen?', a: 'Voor één volle IBC van 1.000 liter minimaal 1.100 liter (110% van de grootste verpakking, volgens PGS 15).' },
-      { q: "Mag ik meerdere IBC's in één lekbak zetten?", a: "Ja, als de bak groot genoeg is: minimaal 110% van de grootste IBC, of 10% van de totale inhoud als dat meer is. Voor 2 tot 11 volle IBC's van 1.000 liter is dat 1.100 liter." },
-      { q: "Kan ik IBC's met verschillende stoffen in één bak zetten?", a: 'Alleen als de stoffen niet met elkaar reageren. Kijk in het veiligheidsinformatieblad of vraag het ons.' },
-      { q: 'Kan de bak buiten staan?', a: 'Ja. Houd wel rekening met regenwater: dat verkleint de beschikbare opvangcapaciteit.' }
-    ],
-    categories: ['flexibele-opvangbakken'],
-    products: ['opvangbak-1-ibc', 'opvangbak-2-ibc', 'opvangbak-4-ibc', 'opvangbak-10-ibc'],
-    sources: [SRC.pgs15]
-  },
-
-  {
     slug: 'hoe-kies-je-de-juiste-opvangcapaciteit',
     kicker: 'Regels en berekenen',
     title: 'Opvangcapaciteit berekenen: de 110%-regel uitgelegd',
@@ -592,7 +524,7 @@ export default [
         h: 'Eén grote bak of meerdere kleine?',
         p: [
           'Beide mag. Volgens PGS 15 kunt u de opvang voor de hele opslag in één keer regelen, of met kleinere lekbakken per stelling, pallet of verpakking. Elke bak moet dan wel voldoen voor wat erin staat.',
-          `Meerdere kleine bakken zijn handig als de opslag verspreid staat of vaak verandert. Eén grote bak is overzichtelijk bij een vaste opslag. Bekijk de [maten en prijzen van de flexibele lekbakken](${L.opvang}).`
+          `Meerdere kleine bakken zijn handig als de opslag verspreid staat of vaak verandert. Eén grote bak is overzichtelijk bij een vaste opslag. Bekijk de maten en prijzen van de [lekbakken voor 1, 2, 4 of 10 IBC's](${L.ibc}).`
         ],
         image: { src: IMG + 'opvangbak-10-ibc.jpg', alt: "Flexibele opvangbak voor tien IBC's", caption: "Eén bak voor tien IBC's: 5.836 liter opvangcapaciteit." }
       },
@@ -707,12 +639,13 @@ export default [
   {
     slug: 'tijdelijke-wateropslag-op-de-bouwplaats',
     kicker: 'Water',
-    title: 'Tijdelijke wateropslag op de bouwplaats: vijf oplossingen',
-    seoTitle: 'Tijdelijke wateropslag op de bouwplaats | Flexibele watertank | EnviroFlow',
-    description: 'Water nodig op een bouwplaats zonder aansluiting? Vijf manieren om tijdelijk water op te slaan, van open tank tot flexibele buffertank, met inhoud en tips.',
-    updated: UPDATED,
+    title: 'Tijdelijke wateropslag op de bouwplaats, bij evenementen en storingen',
+    seoTitle: 'Tijdelijke wateropslag: bouwplaats, evenement of storing | EnviroFlow',
+    description: 'Tijdelijk water nodig op een bouwplaats, bij een evenement of tijdens een storing? Vijf manieren om water op te slaan, van open tank tot buffertank.',
+    published: UPDATED,
+    updated: '2026-12-03',
     image: { src: IMG + 'waterbase-r-30000.jpg', alt: 'Gevulde flexibele watertank op een parkeerterrein' },
-    intro: 'Op een bouwplaats is water nodig: om materieel te reinigen, om stof te beperken, als bluswater of als drinkwater in de keet. Niet elke locatie heeft daarvoor een aansluiting, en een vaste tank bouwen is voor een project van een paar maanden zonde. Een flexibele of open tank lost dat op.',
+    intro: 'Op een bouwplaats, bij een evenement of tijdens een storing is vaak tijdelijk water nodig op een plek zonder (voldoende) aansluiting. Bijvoorbeeld om materieel te reinigen, om stof te beperken, als bluswater of als drinkwater. Een vaste tank bouwen is dan te duur of duurt te lang. Een flexibele of open tank lost dat op.',
     takeaways: [
       'Een open tank staat er binnen enkele minuten en is direct te vullen.',
       'Een flexibele buffertank slaat tot 250 m³ op, met een maximale hoogte van 1,4 m.',
@@ -734,6 +667,15 @@ export default [
         }
       },
       {
+        h: 'Waar let u op?',
+        list: [
+          'Om welk water gaat het: drinkwater, proceswater, regenwater of bluswater?',
+          'Hoeveel water heeft u nodig, en hoe snel moet het er zijn?',
+          'Is de ondergrond vlak en sterk genoeg voor een gevulde tank?',
+          'Moet de tank verplaatsbaar zijn?'
+        ]
+      },
+      {
         h: 'Snel water nodig: de open tank',
         p: ['Een open, zelfdragende tank heeft geen frame. U legt hem uit, vult hem en hij staat. Volgens de fabrikant is hij in twee minuten opgezet. Via twee aansluitingen met Storz 110-koppeling kunnen meerdere eenheden tegelijk vullen en afnemen.'],
         image: { src: IMG + 'hydronion.jpg', alt: 'Open zelfdragende watertank tijdens een oefening van de brandweer', caption: 'Een open tank is in een paar minuten klaar voor gebruik.' }
@@ -741,6 +683,13 @@ export default [
       {
         h: 'Veel water, lange tijd: de buffertank',
         p: ['Een flexibele buffertank is gesloten en geschikt voor grote volumes. De tank ligt laag: zelfs de grootste uitvoering van 250 m³ is maximaal 1,4 m hoog. Leeg weegt hij tussen de 63 en 599 kg, afhankelijk van de maat.']
+      },
+      {
+        h: 'Bij een evenement of storing',
+        p: [
+          'Bij een evenement is water vaak maar een paar dagen nodig, bijvoorbeeld om schoon te maken of om stof op het terrein te beperken. Een open tank of een [mobiele tank op een aanhanger](' + L.mobiel + ') is dan handig: snel klaar voor gebruik en na afloop weer opgevouwen.',
+          'Valt de watervoorziening uit door een storing, onderhoud of droogte, dan kan een tank tijdelijk water opvangen en bewaren. Gaat het om water om te drinken, gebruik dan altijd een [drinkwatertank](' + L.drinkwater + ').'
+        ]
       },
       {
         h: 'Zo pakt u het aan',
@@ -761,9 +710,10 @@ export default [
     faq: [
       { q: 'Hoe snel staat een tijdelijke watertank?', a: 'Een open tank is volgens de fabrikant in twee minuten opgezet. Een gesloten afvalwatertank staat in ongeveer 30 minuten. Daarna volgt het vullen.' },
       { q: 'Kan ik de tank na het project hergebruiken?', a: 'Ja. Maak hem leeg, laat hem drogen en vouw hem op. Leeg neemt hij maar een paar procent van zijn volume in.' },
+      { q: 'Welke tank kies ik voor een evenement van een paar dagen?', a: 'Voor korte inzet is een open tank of een mobiele tank op een aanhanger vaak het handigst: snel opgezet en na afloop weer opgevouwen. Gaat het om drinkwater, kies dan een drinkwatertank.' },
       { q: 'Mag ik drinkwater in elke watertank bewaren?', a: 'Nee. Gebruik een tank die bedoeld is voor drinkwater, zoals de Waterbase D Plus, en gebruik het water op tijd.' }
     ],
-    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks'],
+    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks', 'drinkwatertanks'],
     products: ['exflo-hydronion', 'waterbase-r-retentietank', 'exflo-flextanker'],
     sources: []
   },
@@ -945,6 +895,7 @@ export default [
           head: ['Inhoud', 'Afmetingen (l × b)', 'Minimale opvang (110%)'],
           rows: [['200 liter', '1,89 × 0,80 m', '220 liter'], ['500 liter', '1,89 × 1,40 m', '550 liter'], ['900 liter', '1,89 × 1,90 m', '990 liter']]
         },
+        after: [`Bekijk de [flexibele brandstoftank voor diesel](${L.brandstof}) en de [flexibele lekbakken](${L.opvang}) om hem in te zetten.`],
         callout: { t: 'Let op', d: 'De opvangbak moet niet alleen genoeg liters opvangen, de tank moet er ook ruim in passen. Wij stemmen de juiste maat met u af.' }
       },
       {

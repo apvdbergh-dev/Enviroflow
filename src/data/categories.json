@@ -50,8 +50,8 @@
       "popular": true,
       "image": "Vaten op pallets in een flexibele lekbak in een bedrijfshal",
       "short": "Lekbakken voor 1 t/m 10 IBC's, vaten, machines, voertuigen en werkplekken. Standaardmaten en maatwerk.",
-      "seoTitle": "Flexibele lekbak kopen | Opvangbak voor IBC en vaten | EnviroFlow",
-      "seoDescription": "Flexibele lekbak voor IBC's, vaten, aggregaten en voertuigen. {aantal} modellen in PVC en EVA, vanaf {vanafprijs} excl. btw. Direct online bestellen of maatwerk.",
+      "seoTitle": "Flexibele lekbak voor IBC en vaten | 1, 2, 4 of 10 IBC's | EnviroFlow",
+      "seoDescription": "Lekbak voor 1, 2, 4 of 10 IBC's: maten, opvangvolume en prijzen in PVC of EVA. Direct online bestellen of offerte aanvragen.",
       "intro": [
         "Een lekkende IBC, een omgevallen vat of een machine die olie verliest: zonder opvang komt de vloeistof direct op de vloer, in de bodem of in het riool. Een flexibele opvangbak (spill containment berm) vangt lekkages op voordat ze schade aanrichten.",
         "Een flexibele lekbak is licht, snel te plaatsen en makkelijk te verplaatsen. Leeg vouwt u hem weer op; daarom wordt hij ook wel opvouwbare of mobiele lekbak genoemd. Hij is geschikt voor de tijdelijke opslag van vaten en IBC's, wisselende werkplekken en situaties waar een stalen lekbak niet past of te zwaar is."
@@ -110,7 +110,7 @@
         }
       ],
       "imageSrc": "/assets/img/producten/opvangbak-praktijk.jpg",
-      "h1": "Flexibele lekbak voor IBC's, vaten en voertuigen",
+      "h1": "Flexibele lekbak voor IBC's en vaten",
       "productPage": {
         "_comment": "Vaste blokken op elke productpagina van deze categorie. videos: [{\"youtube\": \"id\", \"title\": \"…\", \"poster\": \"/assets/img/video/….webp\"}] of [{\"src\": \"/assets/video/….mp4\", …}]; photos: [{\"src\", \"alt\", \"width\", \"height\", \"caption\"}]. Alleen invullen met materiaal waarvoor toestemming is.",
         "videos": [],
@@ -550,8 +550,8 @@
       "popular": true,
       "image": "Fuelbase brandstoftank",
       "short": "Flexibele brandstoftanks (Fuelbase) voor diesel en verwarmingsolie.",
-      "seoTitle": "Flexibele dieseltank & brandstoftank | EnviroFlow",
-      "seoDescription": "Flexibele brandstoftanks (Fuelbase) voor tijdelijke opslag van diesel en verwarmingsolie op locatie. Prijs op aanvraag.",
+      "seoTitle": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter) | EnviroFlow",
+      "seoDescription": "Flexibele brandstoftank (Fuelbase XSD) van 200, 500 of 900 liter voor tijdelijke opslag van diesel en verwarmingsolie op locatie. Prijs op aanvraag.",
       "intro": [
         "Op afgelegen projecten, bij noodstroom of tijdelijke installaties moet brandstof dicht bij het gebruik worden opgeslagen. Een flexibele brandstoftank is licht te vervoeren en snel geplaatst.",
         "Voor de opslag van brandstof gelden regels, bijvoorbeeld uit PGS 30. Controleer welke eisen voor uw situatie gelden."
@@ -580,7 +580,7 @@
         }
       ],
       "imageSrc": "/assets/img/producten/fuelbase-2.jpg",
-      "h1": "Flexibele brandstoftanks voor diesel"
+      "h1": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter)"
     },
     {
       "id": "uan-tanks",
@@ -674,10 +674,12 @@
       "popular": true,
       "image": "Mobiele watertank",
       "short": "Compacte watertanks die u meeneemt naar de plek van gebruik.",
-      "seoTitle": "Mobiele watertank & draagbare watertank | EnviroFlow",
-      "seoDescription": "Mobiele en draagbare watertanks voor tijdelijke wateropslag en watertransport op locatie.",
+      "seoTitle": "Mobiele watertank voor watervoorziening op locatie | EnviroFlow",
+      "h1": "Mobiele watertank voor watervoorziening op locatie",
+      "seoDescription": "Mobiele watertank van 500 tot 10.000 liter op een aanhanger of pick-up: zo regelt u een mobiele watervoorziening op locatie. Ook in een drinkwateruitvoering.",
       "intro": [
-        "Water nodig op een plek zonder aansluiting? Een mobiele of draagbare watertank neemt u mee in een bestelwagen of aanhanger en vult u op locatie."
+        "Water nodig op een plek zonder aansluiting? Met een mobiele watertank regelt u een mobiele watervoorziening op locatie. De Flextanker is een flexibele tank zonder frame die u op een aanhanger, pick-up of oplegger legt. Zo vervoert u 500 tot 10.000 liter water naar de plek waar het nodig is.",
+        "Voor drinkwater is er een drinkwateruitvoering. Voor quads en ATV-aanhangers is er een tank van 300 liter."
       ],
       "applications": [
         "Tijdelijke wateropslag op locatie",

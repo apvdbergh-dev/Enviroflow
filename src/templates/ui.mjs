@@ -119,6 +119,8 @@ function readMinutes(a) {
   for (const f of a.faq || []) parts.push(f.q, f.a);
   return Math.max(3, Math.round(parts.join(' ').split(/\s+/).length / 200));
 }
+/** Adres van een oplossing: eigen pagina, of (bij `href`) de pagina waar de inhoud is samengevoegd. */
+export const solutionUrl = (s) => s.href || `/oplossingen/${s.slug}/`;
 export const readLabel = (a) => `${readMinutes(a)} ${T('min leestijd', 'min read')}`;
 
 /** Kaart van een kennisbankartikel. `tag` is de kop van de titel: h2 op het overzicht, h3 onder een eigen kop. */
@@ -275,7 +277,7 @@ function header(ctx, path, altPath) {
   const { site, t } = ctx;
   const navItems = [
     { key: 'producten', label: t.products, url: '/producten/', panel: megaMenu(ctx) },
-    { key: 'oplossingen', label: t.solutions, url: '/oplossingen/', panel: dropdown('dd-oplossingen', ctx.solutions.map((s) => ({ name: s.title, url: `/oplossingen/${s.slug}/` })).concat([{ name: T('Alle oplossingen', 'All solutions'), url: '/oplossingen/' }])) },
+    { key: 'oplossingen', label: t.solutions, url: '/oplossingen/', panel: dropdown('dd-oplossingen', ctx.solutions.map((s) => ({ name: s.title, url: solutionUrl(s) })).concat([{ name: T('Alle oplossingen', 'All solutions'), url: '/oplossingen/' }])) },
     { key: 'sectoren', label: t.sectors, url: '/sectoren/', panel: dropdown('dd-sectoren', ctx.sectors.map((s) => ({ name: s.name, url: `/sectoren/${s.slug}/` })).concat([{ name: T('Alle sectoren', 'All sectors'), url: '/sectoren/' }])) },
     { key: 'projecten', label: t.projects, url: '/projecten/' },
     { key: 'kennisbank', label: t.knowledge, url: '/kennisbank/' },

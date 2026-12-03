@@ -1,5 +1,5 @@
 // Oplossingen, sectoren, projecten, kennisbank, over ons, partners, contact, juridisch, zoeken en 404.
-import { esc, ph, icon, fmtEUR, media, CARD_SIZES, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, faqBlock, fillPrices, faqWithPrices, insightFields, inline, plain, slugify, sectionHtml, readLabel, articleCard } from './ui.mjs';
+import { esc, ph, icon, fmtEUR, media, CARD_SIZES, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, faqBlock, fillPrices, faqWithPrices, insightFields, inline, plain, slugify, sectionHtml, readLabel, articleCard, solutionUrl } from './ui.mjs';
 import { hasRealPrice } from '../lib/catalog.mjs';
 import { stepsList } from './pages-shop.mjs';
 import { T, numberLocale } from '../lib/i18n.mjs';
@@ -13,7 +13,7 @@ const sourcesBlock = (sources) => sources?.length ? `<div class="sources"><h3>${
 /* ---------------------------------------------------------------- oplossingen */
 export function solutionsOverview(ctx) {
   const body = `<section class="page-head"><div class="container"><h1>${T('Oplossingen', 'Solutions')}</h1><p class="lead">${T('Begin bij uw situatie. Per vraagstuk leest u waar u op let en welke oplossingen passen.', 'Start from your situation. For each issue, read what to look out for and which solutions fit.')}</p></div></section>
-<section class="section section--tight"><div class="container problem-grid">${ctx.solutions.map((s) => `<a class="ptile" href="/oplossingen/${s.slug}/"><span>${esc(s.tile)}</span>${icon('arrow')}</a>`).join('')}<a class="ptile ptile--alt" href="/keuzehulp/"><span>${T('Iets anders? Gebruik de keuzehulp', 'Something else? Use the selection guide')}</span>${icon('compass')}</a></div></section>
+<section class="section section--tight"><div class="container problem-grid">${ctx.solutions.map((s) => `<a class="ptile" href="${solutionUrl(s)}"><span>${esc(s.tile)}</span>${icon('arrow')}</a>`).join('')}<a class="ptile ptile--alt" href="/keuzehulp/"><span>${T('Iets anders? Gebruik de keuzehulp', 'Something else? Use the selection guide')}</span>${icon('compass')}</a></div></section>
 <div class="container section--tight">${adviceBlock(ctx.site)}</div>`;
   return { path: '/oplossingen/', title: T('Oplossingen per situatie | EnviroFlow', 'Solutions by situation | EnviroFlow'), description: T("IBC's opslaan, tijdelijke wateropslag, bluswater, brandstof, mest of wateroverlast: bekijk de oplossingen van EnviroFlow per situatie.", 'Storing IBCs, temporary water storage, fire water, fuel, manure or flooding: view the EnviroFlow solutions by situation.'), body, crumbs: [H, { name: T('Oplossingen', 'Solutions'), url: '/oplossingen/' }] };
 }
@@ -23,7 +23,7 @@ export function solutionPage(s, ctx) {
   const prods = ctx.products.filter((p) => s.categories.includes(p.category)).slice(0, 6);
   const body = `
 <section class="page-head"><div class="container page-head__grid"><div><p class="eyebrow">${T('Oplossing', 'Solution')}</p><h1>${esc(s.title)}</h1>${s.problem.map((p, i) => `<p class="${i ? '' : 'lead'}">${esc(p)}</p>`).join('')}<a class="btn btn--primary" href="/offerte-aanvragen/?type=advies">${T('Bespreek uw situatie', 'Discuss your situation')}</a></div>${media(heroImg(cats, s.title), '4-3', true)}</div></section>
-<section class="section section--tight section--grey"><div class="container split"><div><h2>${T('Waar let u op?', 'What to look out for')}</h2><ul class="check-list">${s.attention.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul></div>${sourcesBlock(s.sources)}</div></section>
+<section class="section section--tight section--grey"><div class="container split"><div><h2>${T('Waar let u op?', 'What to look out for')}</h2><ul class="check-list">${s.attention.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul>${s.more ? `<p>${inline(s.more)}</p>` : ''}</div>${sourcesBlock(s.sources)}</div></section>
 <section class="section section--tight"><div class="container"><h2>${T('Mogelijke oplossingen', 'Possible solutions')}</h2><div class="cat-grid">${cats.map((c) => categoryCard(c, ctx)).join('')}</div></div></section>
 ${prods.length ? `<section class="section section--tight"><div class="container"><h2>${T('Passende producten', 'Suitable products')}</h2><div class="product-grid product-grid--3">${prods.map((p) => productCard(p, ctx)).join('')}</div></div></section>` : ''}
 ${ctaBand({ title: T('Bespreek uw situatie', 'Discuss your situation'), text: T('Elke situatie is anders. Vertel ons wat u nodig heeft, dan denken wij mee.', 'Every situation is different. Tell us what you need and we will think along with you.'), buttons: [{ label: T('Bespreek uw situatie', 'Discuss your situation'), href: '/offerte-aanvragen/?type=advies', cls: 'btn--accent' }, { label: ctx.site.phonePrimary.display, href: `tel:${ctx.site.phonePrimary.tel}`, cls: 'btn--outline-light', icon: 'phone' }] })}`;
@@ -161,8 +161,8 @@ ${faq.html}
   // Gidspagina's (zoals /waarom-flexibel/) gebruiken dezelfde opbouw, maar met een eigen adres.
   const path = a.path || `/kennisbank/${a.slug}/`;
   const crumbs = a.path ? [H, { name: a.crumb, url: a.path }] : [H, { name: T('Kennisbank', 'Knowledge base'), url: '/kennisbank/' }, { name: a.title, url: path }];
-  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, image: [abs(a.image.src)], inLanguage: T('nl-NL', 'en'), datePublished: a.updated, dateModified: a.updated, mainEntityOfPage: abs(path), author: { '@type': 'Organization', name: 'EnviroFlow', url: ctx.site.baseUrl }, publisher: { '@type': 'Organization', name: 'EnviroFlow', logo: { '@type': 'ImageObject', url: abs('/assets/img/enviroflow-logo.png') } } };
-  return { path, title: a.seoTitle || `${a.title} | EnviroFlow`, description: a.description, ogImage: a.image.src, ogAlt: a.image.alt, ogType: 'article', ogExtra: `<meta property="article:published_time" content="${a.updated}"><meta property="article:modified_time" content="${a.updated}">`, body, crumbs, jsonld: [ld, faq.ld].filter(Boolean) };
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, image: [abs(a.image.src)], inLanguage: T('nl-NL', 'en'), datePublished: a.published || a.updated, dateModified: a.updated, mainEntityOfPage: abs(path), author: { '@type': 'Organization', name: 'EnviroFlow', url: ctx.site.baseUrl }, publisher: { '@type': 'Organization', name: 'EnviroFlow', logo: { '@type': 'ImageObject', url: abs('/assets/img/enviroflow-logo.png') } } };
+  return { path, title: a.seoTitle || `${a.title} | EnviroFlow`, description: a.description, ogImage: a.image.src, ogAlt: a.image.alt, ogType: 'article', ogExtra: `<meta property="article:published_time" content="${a.published || a.updated}"><meta property="article:modified_time" content="${a.updated}">`, body, crumbs, jsonld: [ld, faq.ld].filter(Boolean) };
 }
 
 /* ---------------------------------------------------------------- over ons & partners */
