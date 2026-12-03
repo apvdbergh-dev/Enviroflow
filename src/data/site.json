@@ -8,6 +8,8 @@
   "_phoneComment": "Eén telefoonnummer voor de hele site, gelijk aan het Google Bedrijfsprofiel en Marktplaats (december 2026).",
   "phonePrimary": { "display": "06 33 97 00 44", "tel": "+31633970044" },
   "email": "Info@enviroflow.nl",
+  "linkedin": "https://www.linkedin.com/company/enviroflow-nl",
+  "foundingDate": "2024-08-03",
   "cfAnalyticsToken": "cedfa0a0bc0c4ef9b88d8bebb1968e37",
   "address": {
     "street": "Molendijk 70",

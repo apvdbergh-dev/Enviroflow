@@ -200,6 +200,8 @@ ${ctaBand({ title: T('Weet u niet welke oplossing u nodig heeft?', "Not sure whi
     hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'NL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 5, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnShippingFees', merchantReturnLink: site.baseUrl + '/retourneren/' },
     hasOfferCatalog: { '@type': 'OfferCatalog', name: T('Assortiment', 'Range'), itemListElement: categories.filter((c) => !c.isCustom).map((c) => ({ '@type': 'OfferCatalog', name: c.name, url: site.baseUrl + urls.category(c) })) },
     vatID: site.vatNumber,
+    sameAs: [site.linkedin],
+    foundingDate: site.foundingDate,
     contactPoint: [{ '@type': 'ContactPoint', telephone: site.phonePrimary.tel, contactType: 'sales', areaServed: 'NL', availableLanguage: ['nl', 'en'] }],
     '@id': site.baseUrl + '/#organisatie',
     description: T('EnviroFlow levert flexibele lekbakken en opvangbakken voor IBC\'s, vaten, machines en voertuigen, wasmatten en flexibele tanks voor water, brandstof en mest. Online te bestellen voor bedrijven in Nederland.', 'EnviroFlow supplies flexible spill trays and containment berms for IBCs, drums, machinery and vehicles, wash mats and flexible tanks for water, fuel and manure. Available to order online for businesses in the Netherlands.'),

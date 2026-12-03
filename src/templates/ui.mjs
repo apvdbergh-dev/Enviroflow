@@ -13,6 +13,7 @@ export const fmtEUR = (n) => new Intl.NumberFormat(numberLocale(), { style: 'cur
 const ICONS = {
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
   cart: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
@@ -344,6 +345,7 @@ function footer(ctx) {
       <ul class="footer-list">
         <li><a href="tel:${site.phonePrimary.tel}">${icon('phone')}${site.phonePrimary.display}</a></li>
         <li><a href="mailto:${site.email}">${icon('mail')}${site.email}</a></li>
+        <li><a href="${site.linkedin}" target="_blank" rel="noopener" aria-label="${T('EnviroFlow op LinkedIn', 'EnviroFlow on LinkedIn')}">${icon('linkedin')}LinkedIn</a></li>
         <li><span>${icon('pin')}${esc(a.street)}<br>${esc(a.postalCode)} ${esc(a.city)}</span></li>
       </ul>
     </div>
