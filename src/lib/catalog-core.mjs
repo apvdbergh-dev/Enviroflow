@@ -11,9 +11,14 @@ export function buildCatalog({ site, brands, categories: { groups, categories },
   const discount = typeof site.distributorDiscount === 'number' ? site.distributorDiscount : 0;
   const margin = typeof site.marginOnPurchase === 'number' ? site.marginOnPurchase : 0;
   const cents = (n) => Math.round(n * 100) / 100;
-  const withSalePrice = (p) => (typeof p.price === 'number' && Number.isFinite(p.price) && p.price > 0
-    ? { ...p, basePrice: p.price, price: cents(cents(p.price * (1 - discount)) * (1 + margin)) }
-    : p);
+  // Vaste verkoopprijs (fixedPrice, excl. btw) in products.json gaat vóór deze berekening. Standaard bij geen enkel product ingevuld.
+  // Zet bij een vaste prijs met levering inbegrepen ook deliveryIncluded: true (dan 0 verzendkosten in de Google-feed).
+  const isFixed = (p) => typeof p.fixedPrice === 'number' && Number.isFinite(p.fixedPrice) && p.fixedPrice > 0;
+  const withSalePrice = (p) => (isFixed(p)
+    ? { ...p, basePrice: typeof p.price === 'number' ? p.price : null, price: cents(p.fixedPrice) }
+    : typeof p.price === 'number' && Number.isFinite(p.price) && p.price > 0
+      ? { ...p, basePrice: p.price, price: cents(cents(p.price * (1 - discount)) * (1 + margin)) }
+      : p);
   const activeProducts = products.filter((p) => categoryById[p.category]?.active).map(withSalePrice);
 
   return { site, brands, groups: activeGroups, categories: activeCategories, products: activeProducts, groupById, categoryById, brandById };

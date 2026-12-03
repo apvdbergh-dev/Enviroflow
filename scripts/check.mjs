@@ -1,4 +1,5 @@
-// Kwaliteitscontrole op de build: één H1, unieke title/description, geldige JSON-LD en geen dode interne links.
+// Kwaliteitscontrole op de build: één H1, unieke title/description, geldige JSON-LD, geen dode interne links,
+// canonical naar zichzelf, kloppende hreflang, een volledige sitemap en geen doorverwijzingsketens.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -6,13 +7,18 @@ const dist = new URL('../dist/', import.meta.url).pathname;
 const pages = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push(p); } })(dist);
 
-const errors = []; const titles = new Map(); const descs = new Map();
+const errors = []; const titles = new Map(); const descs = new Map(); const info = new Map();
+const BASE = JSON.parse(readFileSync(new URL('../src/data/site.json', import.meta.url), 'utf8')).baseUrl.replace(/\/$/, '');
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const rel = '/' + file.slice(dist.length).replace(/index\.html$/, '');
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${rel}: ${h1} × <h1>`);
   const noindex = html.includes('noindex');
+  // Canonical moet naar de pagina zelf wijzen (anders vraagt de pagina Google om een ándere pagina te tonen).
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+  if (!noindex && canonical !== BASE + rel) errors.push(`${rel}: canonical wijst naar ${canonical || '(geen)'} in plaats van naar zichzelf`);
+  info.set(rel, { noindex, canonical, alternates: [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]) });
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   const desc = html.match(/<meta name="description" content="(.*?)">/)?.[1];
   if (!title || !desc) errors.push(`${rel}: title/description ontbreekt`);
@@ -41,6 +47,28 @@ for (const file of pages) {
   }
 }
 for (const f of ['llms.txt', 'google-shopping.xml', 'sitemap.xml']) { const p = join(dist, f); if (existsSync(p) && /\{(?:prijs:[a-z0-9-]+|aantal|vanafprijs)\}/.test(readFileSync(p, 'utf8'))) errors.push(`/${f}: niet ingevulde verwijzing`); }
+// Hreflang: elke taalversie moet bestaan, indexeerbaar zijn en terugverwijzen (anders negeert Google de koppeling).
+for (const [rel, pg] of info) {
+  if (pg.noindex) continue;
+  for (const [lang, href] of pg.alternates) {
+    const target = info.get(href.replace(BASE, ''));
+    if (!href.startsWith(BASE) || !target) { errors.push(`${rel}: hreflang ${lang} wijst naar een niet-bestaande pagina ${href}`); continue; }
+    if (target.noindex) errors.push(`${rel}: hreflang ${lang} wijst naar een noindex-pagina ${href}`);
+    if (!target.alternates.some(([, h]) => h === BASE + rel)) errors.push(`${rel}: hreflang ${lang} (${href}) verwijst niet terug`);
+  }
+}
+// Sitemap: alleen bestaande, indexeerbare pagina's waarvan de canonical gelijk is aan het adres, en geen enkele indexeerbare pagina vergeten.
+if (existsSync(join(dist, 'sitemap.xml'))) {
+  const locs = [...readFileSync(join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const loc of locs) {
+    const pg = info.get(loc.replace(BASE, ''));
+    if (!pg) errors.push(`sitemap: pagina bestaat niet: ${loc}`);
+    else if (pg.noindex) errors.push(`sitemap: noindex-pagina in de sitemap: ${loc}`);
+    else if (pg.canonical !== loc) errors.push(`sitemap: canonical wijkt af voor ${loc}`);
+  }
+  const inMap = new Set(locs);
+  for (const [rel, pg] of info) if (!pg.noindex && !rel.endsWith('.html') && !inMap.has(BASE + rel)) errors.push(`sitemap: indexeerbare pagina ontbreekt: ${rel}`);
+}
 // Doorverwijzingen (_redirects): het doel moet een bestaande pagina zijn, en het oude adres mag niet meer bestaan.
 if (existsSync(join(dist, '_redirects'))) {
   for (const line of readFileSync(join(dist, '_redirects'), 'utf8').split('\n').filter(Boolean)) {
@@ -50,6 +78,10 @@ if (existsSync(join(dist, '_redirects'))) {
     const old = join(dist, from.replace(/\/\*$/, ''));
     if (!from.includes('.') && existsSync(join(old, 'index.html'))) errors.push(`_redirects: oud adres bestaat nog: ${from}`);
   }
+  // Geen ketens: een doel mag zelf niet weer doorverwijzen (elke extra stap kost tijd en linkwaarde).
+  const lines = readFileSync(join(dist, '_redirects'), 'utf8').split('\n').filter(Boolean).map((l) => l.split(/\s+/));
+  const sources = new Set(lines.map(([from]) => from));
+  for (const [from, to] of lines) if (!to.includes(':splat') && (sources.has(to) || sources.has(to.replace(/\/$/, '')))) errors.push(`_redirects: keten ${from} → ${to} → …`);
 }
 const unique = [...new Set(errors)];
 console.log(`${pages.length} pagina's gecontroleerd, ${unique.length} problemen`);

@@ -24,6 +24,13 @@
   "distributorDiscount": 0.10,
   "marginOnPurchase": 0.30,
   "currency": "EUR",
+  "googleShipping": {
+    "_comment": "Verzendkosten in de Google Shopping-feed (g:shipping, Nederland). Staat UIT tot Pieter beslist. Aanzetten: enabled op true en price invullen in euro's INCLUSIEF btw (0 = gratis verzending). Producten met deliveryIncluded: true krijgen altijd 0.",
+    "enabled": false,
+    "country": "NL",
+    "service": "Standaard",
+    "price": null
+  },
   "shipping": {
     "_comment": "Zet 'flatRate' op een bedrag excl. btw (bijv. 95) zodra bekend. Bij null: 'Verzendkosten worden na bestelling berekend'.",
     "flatRate": null,
