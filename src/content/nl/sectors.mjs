@@ -43,7 +43,7 @@ export default [
     intro: 'Bij opslag, overslag en het wassen van voertuigen wilt u lekkages en vervuild water onder controle houden.',
     liquids: ['Diesel', 'Producten in IBC\'s en vaten', 'Waswater'],
     risks: ['Lekkende verpakkingen bij op- en overslag', 'Wassen van voertuigen zonder wasplaats', 'Lekkage onder geparkeerd materieel'],
-    image: { src: IMG + 'opvangbak-praktijk.jpg', alt: 'Vaten op pallets in een flexibele opvangbak in een magazijn' },
+    image: { src: IMG + 'sfeer-ibc-hal.jpg', alt: "Twee IBC's in een flexibele lekbak in een bedrijfshal" },
     riskCategories: ['flexibele-opvangbakken', 'wasmatten-voertuigen', 'flexibele-opvangbakken'],
     categories: ['flexibele-opvangbakken', 'wasmatten-voertuigen', 'brandstoftanks']
   },

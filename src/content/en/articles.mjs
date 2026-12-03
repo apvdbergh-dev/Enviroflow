@@ -479,7 +479,7 @@ export default [
     seoTitle: 'Calculating spill tray containment capacity (the 110% rule) | EnviroFlow',
     description: 'How many litres must a spill tray hold? The 110% and 10% rules from the Dutch PGS 15 guideline explained, with worked examples for IBCs and drums.',
     updated: UPDATED,
-    image: { src: IMG + 'opvangbak-praktijk.jpg', alt: 'Drums on pallets in a large flexible spill tray' },
+    image: { src: IMG + 'sfeer-ibc-hal.jpg', alt: 'Two IBCs in a flexible spill tray in a company hall' },
     intro: 'Containment capacity is the amount of liquid a spill tray can hold before it overflows. Too little means a leak still ends up on the floor or in the soil. For storing packaged liquid hazardous substances, the Dutch PGS 15 guideline gives a clear calculation rule. This is how it works.',
     takeaways: [
       'At least 110% of the volume of the largest container.',

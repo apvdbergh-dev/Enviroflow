@@ -487,7 +487,7 @@ export default [
     seoTitle: 'Opvangcapaciteit lekbak berekenen (PGS 15: 110%-regel) | EnviroFlow',
     description: 'Hoeveel liter moet een lekbak kunnen opvangen? De 110%- en 10%-regel uit PGS 15 uitgelegd, met rekenvoorbeelden voor IBC’s en vaten.',
     updated: UPDATED,
-    image: { src: IMG + 'opvangbak-praktijk.jpg', alt: 'Vaten op pallets in een grote flexibele opvangbak' },
+    image: { src: IMG + 'sfeer-ibc-hal.jpg', alt: "Twee IBC's in een flexibele lekbak in een bedrijfshal" },
     intro: 'De opvangcapaciteit is de hoeveelheid vloeistof die een lekbak kan vasthouden voordat hij overloopt. Te weinig betekent dat een lekkage alsnog op de vloer of in de bodem komt. Voor de opslag van vloeibare gevaarlijke stoffen in verpakking geeft PGS 15 een duidelijke rekenregel. Zo werkt die.',
     takeaways: [
       'Minimaal 110% van de inhoud van de grootste verpakking.',

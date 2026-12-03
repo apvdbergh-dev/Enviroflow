@@ -45,19 +45,13 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-1-vat.jpg",
-        "alt": "Flexibele lekbak met één vat",
+        "alt": "Flexibele lekbak in zwart EVA met één blauw vat",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -141,19 +135,13 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-2-vaten.jpg",
-        "alt": "Flexibele lekbak met twee vaten",
+        "alt": "Flexibele lekbak in zwart EVA met twee blauwe vaten",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -236,19 +224,13 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-4-vaten.jpg",
-        "alt": "Flexibele lekbak met vier vaten",
-        "width": 1200,
-        "height": 900
+        "alt": "Smalle flexibele lekbak in zwart EVA met vier blauwe vaten op een rij",
+        "width": 1147,
+        "height": 860
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -332,19 +314,19 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-1-ibc.jpg",
-        "alt": "Flexibele lekbak met één IBC",
+        "alt": "Flexibele lekbak in zwart EVA met één IBC",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/sfeer-opslag-vaten.jpg",
+        "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -428,19 +410,19 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-2-ibc.jpg",
-        "alt": "Flexibele lekbak met twee IBC's",
+        "alt": "Flexibele lekbak in zwart EVA met twee IBC's naast elkaar",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
+        "src": "/assets/img/producten/sfeer-ibc-hal.jpg",
+        "alt": "Twee IBC's in een flexibele lekbak in een bedrijfshal",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "src": "/assets/img/producten/sfeer-opslag-vaten.jpg",
+        "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
         "width": 1200,
         "height": 900
       }
@@ -524,19 +506,19 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-4-ibc.jpg",
-        "alt": "Flexibele lekbak met vier IBC's",
+        "alt": "Smalle flexibele lekbak in zwart EVA met vier IBC's op een rij",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/sfeer-opslag-vaten.jpg",
+        "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -620,19 +602,19 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-10-ibc.jpg",
-        "alt": "Flexibele lekbak voor tien IBC's",
+        "alt": "Grote flexibele lekbak in zwart EVA met tien IBC's",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/sfeer-opslag-vaten.jpg",
+        "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -716,19 +698,13 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-aggregaat.jpg",
-        "alt": "Flexibele lekbak voor een aggregaat",
+        "alt": "Flexibele lekbak in zwart EVA onder een aggregaat",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
       }
@@ -811,20 +787,8 @@
     "liquids": null,
     "images": [
       {
-        "src": "/assets/img/producten/opvangbak-tankwagen.jpg",
-        "alt": "Inrijdbare flexibele lekbak voor een tankwagen",
-        "width": 1200,
-        "height": 900
-      },
-      {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Voorbeeld van een lege flexibele lekbak in zwart EVA; de lekbak voor een tankwagen is groter",
         "width": 1200,
         "height": 900
       }
@@ -907,20 +871,8 @@
     "liquids": null,
     "images": [
       {
-        "src": "/assets/img/producten/opvangbak-vrachtwagen.jpg",
-        "alt": "Inrijdbare flexibele lekbak voor een vrachtwagen",
-        "width": 1200,
-        "height": 900
-      },
-      {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Lege opvangbak met opstaande randen",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
-        "alt": "Opvangbak in gebruik",
+        "alt": "Voorbeeld van een lege flexibele lekbak in zwart EVA; de lekbak voor een vrachtwagen is groter",
         "width": 1200,
         "height": 900
       }
@@ -999,21 +951,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met één IBC",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1115,22 +1061,16 @@
     "liquids": null,
     "images": [
       {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
-      },
-      {
         "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met één IBC",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1232,21 +1172,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1354,16 +1288,10 @@
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1471,16 +1399,10 @@
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1588,16 +1510,10 @@
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1700,21 +1616,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1817,21 +1727,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met één IBC",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -1934,21 +1838,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
@@ -2051,21 +1949,15 @@
     "images": [
       {
         "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met vier IBC's op een rij",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
         "width": 1200,
         "height": 900
       },
       {
-        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met één IBC",
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
-        "height": 900
-      },
-      {
-        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
-        "alt": "Flexibele lekbak Starter in oranje PVC met twee IBC's",
-        "width": 1200,
-        "height": 900
+        "height": 800
       }
     ],
     "specs": {
