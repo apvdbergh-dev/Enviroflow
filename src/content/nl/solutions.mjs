@@ -57,7 +57,7 @@ export default [
       'Is de voorziening tijdelijk (bijvoorbeeld tijdens de bouw) of permanent?',
       'Is er voldoende vlakke ruimte voor de tank?'
     ],
-    more: 'Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).',
+    more: 'Een vaste voorraad bluswater regelt u met een [bluswatertank](/producten/flexibele-tanks/brandwatertanks/) van 50 tot 300 m³. Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).',
     categories: ['brandwatertanks', 'open-zelfdragende-tanks'],
     sources: []
   },
@@ -77,7 +77,7 @@ export default [
       'Hoe lang blijft de opslag staan?',
       'Welke eisen stelt het bevoegd gezag aan uw situatie?'
     ],
-    more: 'De regels en de benodigde opvang per tankmaat leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).',
+    more: 'Bekijk de [flexibele brandstoftank](/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/) van 200, 500 of 900 liter. De regels en de benodigde opvang per tankmaat leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).',
     categories: ['brandstoftanks', 'flexibele-opvangbakken'],
     sources: [{ label: 'Publicatiereeks Gevaarlijke Stoffen (PGS 30)', url: 'https://publicatiereeksgevaarlijkestoffen.nl/' }]
   },
@@ -85,7 +85,7 @@ export default [
     slug: 'mest-en-meststoffen-opslaan',
     tile: 'Ik wil mest of meststoffen opslaan',
     title: 'Mest en meststoffen opslaan',
-    seoTitle: 'Mest en UAN opslaan | Mestzak en UAN tank | EnviroFlow',
+    seoTitle: 'Mest en meststoffen opslaan: waar let u op? | EnviroFlow',
     seoDescription: 'Extra opslag nodig voor drijfmest, digestaat of UAN? Lees waar u op let en bekijk flexibele mestzakken en UAN-tanks.',
     problem: [
       'Te weinig opslagcapaciteit voor drijfmest of digestaat, of vloeibare meststoffen die u in grotere hoeveelheden inkoopt: een vaste opslag bouwen is duur en kost tijd.'
@@ -96,6 +96,7 @@ export default [
       'Is de ondergrond geschikt en is er ruimte op het erf?',
       'Welke regels gelden er bij uw gemeente of omgevingsdienst?'
     ],
+    more: 'Voor drijfmest en digestaat is er de [mestzak](/producten/flexibele-tanks/mest-en-slurrytanks/), voor UAN en vloeibare kunstmest de [vloeibare meststoftank](/producten/flexibele-tanks/uan-tanks/).',
     categories: ['mest-en-slurrytanks', 'uan-tanks'],
     sources: []
   },

@@ -55,10 +55,6 @@
   "nl": "Flexibele drinkwatertank van TPU, stationair of mobiel (op aanhanger).",
   "en": "Flexible TPU drinking water tank, stationary or mobile (on a trailer)."
  },
- "02f57b784d8a": {
-  "nl": "Flexibele UAN-tanks voor de opslag van vloeibare meststoffen op het agrarisch bedrijf. Prijs op aanvraag.",
-  "en": "Flexible UAN tanks for storing liquid fertilisers on the farm. Price on request."
- },
  "035332326c20": {
   "nl": "Flexibele lekbak Starter (PVC) voor tankwagen",
   "en": "Flexible spill containment berm Starter (PVC) for tanker truck"
@@ -167,10 +163,6 @@
   "nl": "10.000 liter",
   "en": "10,000 litres"
  },
- "096c9044f747": {
-  "nl": "Te weinig opslagcapaciteit voor drijfmest of digestaat? Een flexibele mestzak biedt extra ruimte, ook op plekken waar bouwen van een kelder of silo niet mogelijk is.",
-  "en": "Not enough storage capacity for liquid manure or digestate? A flexible manure bag offers extra space, even where building a cellar or silo is not possible."
- },
  "099e423ebf7a": {
   "nl": "Hoeveel ruimte is er beschikbaar?",
   "en": "How much space is available?"
@@ -186,6 +178,10 @@
  "0a2e343344b0": {
   "nl": "Volgens de fabrikant hoeft de verwarming van mei tot en met oktober niet aan. In stand-by gebruikt het systeem ongeveer 22 tot 36 kWh per maand. Als het verwarmt, hangt het verbruik af van de buitentemperatuur.",
   "en": "According to the manufacturer, the heating does not need to be on from May to October. On standby, the system uses about 22 to 36 kWh per month. When heating, consumption depends on the outside temperature."
+ },
+ "0a38ffab4076": {
+  "nl": "Opslag van vloeibare meststoffen zoals UAN: flexibele tank van 10 tot 265 m³, bestand tegen vorst tot −30 °C. Maten, tips en offerte aanvragen.",
+  "en": "Storing liquid fertilisers such as UAN: flexible tank from 10 to 265 m³, frost-resistant down to −30 °C. Sizes, tips and a quote request."
  },
  "0b56421e6ffa": {
   "nl": "Opblaasbare wasmat 8 × 4 m voor het opvangen van waswater.",
@@ -350,6 +346,10 @@
  "12f288db69ef": {
   "nl": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
   "en": "Example: Starter flexible spill tray in orange PVC, shown here with four IBCs in a row"
+ },
+ "12f78ca15c83": {
+  "nl": "Mest en meststoffen opslaan: waar let u op? | EnviroFlow",
+  "en": "Storing manure and fertilisers: what to look out for | EnviroFlow"
  },
  "1371104ff3c0": {
   "nl": "Wateropslag bij calamiteiten",
@@ -543,6 +543,10 @@
   "nl": "Moet een flexibele brandstoftank in een lekbak staan?",
   "en": "Must a flexible fuel tank stand in a spill tray?"
  },
+ "1bd99ff241c5": {
+  "nl": "Flexibele brandstoftank Fuelbase XSD",
+  "en": "Flexible fuel tank Fuelbase XSD"
+ },
  "1be23d426c44": {
   "nl": "Zonder gereedschap op te bouwen",
   "en": "Set up without tools"
@@ -574,10 +578,6 @@
  "1e13a7bf13b2": {
   "nl": "Wasmat voor auto, vrachtwagen en materieel | EnviroFlow",
   "en": "Wash mat for cars, lorries and equipment | EnviroFlow"
- },
- "1e508e804648": {
-  "nl": "Mest en UAN opslaan | Mestzak en UAN tank | EnviroFlow",
-  "en": "Storing manure and UAN | Manure bag and UAN tank | EnviroFlow"
  },
  "1e57656e2360": {
   "nl": "Decontaminatiemat voor personen in gebruik",
@@ -783,13 +783,13 @@
   "nl": "3 jaar op lekdichtheid (fabrieksgarantie)",
   "en": "3 years on leak-tightness (manufacturer's warranty)"
  },
+ "27f7fcce7769": {
+  "nl": "Flexibele bluswatertank (Waterbase F) van 50 tot 300 m³ als bluswatervoorziening, ook in de winter. Inhoud en aansluitingen stemt u af met de brandweer.",
+  "en": "Flexible fire water tank (Waterbase F) of 50 to 300 m³ as a fire water supply, also in winter. Agree the capacity and connections with the fire service."
+ },
  "284b7dde8421": {
   "nl": "Industrie",
   "en": "Industry"
- },
- "28847409fc05": {
-  "nl": "UAN-tank op een agrarisch bedrijf",
-  "en": "UAN tank on a farm"
  },
  "289ab5d87395": {
   "nl": "Open zelfdragende tank tijdens een brandweeroefening",
@@ -819,6 +819,10 @@
   "nl": "De Waterbase D Plus is er in zestien maten van 500 tot 200.000 liter: van 1,99 × 1,44 m (500 liter) tot 13,90 × 13,00 m (200.000 liter). De tank is stationair of mobiel op een aanhanger te gebruiken.",
   "en": "The Waterbase D Plus comes in sixteen sizes from 500 to 200,000 litres: from 1.99 × 1.44 m (500 litres) to 13.90 × 13.00 m (200,000 litres). The tank can be used stationary or mobile on a trailer."
  },
+ "2a9bfe250d4c": {
+  "nl": "UAN-tank in een opvangmembraan als tweede tankwand",
+  "en": "UAN tank in a containment membrane as a second tank wall"
+ },
  "2ac6bdfbbe75": {
   "nl": "Een wasmat vangt het waswater op zodat u het kunt afvoeren of verwerken. U legt hem neer waar u hem nodig heeft en ruimt hem daarna weer op.",
   "en": "A wash mat collects the wash water so you can dispose of or treat it. You lay it down where you need it and pack it away afterwards."
@@ -839,6 +843,10 @@
   "nl": "Drinkwater",
   "en": "Drinking water"
  },
+ "2cd1b22b861f": {
+  "nl": "Flexibele drinkwatertank voor korte projecten",
+  "en": "Flexible drinking water tank for short projects"
+ },
  "2ce92602e9a8": {
   "nl": "25.000 l",
   "en": "25,000 l"
@@ -855,6 +863,10 @@
   "nl": "Polyesterweefsel, aan beide zijden gecoat met TPU (thermoplastisch polyurethaan), 960 g/m²; BPA- en ftalaatvrij",
   "en": "Polyester fabric coated on both sides with TPU (thermoplastic polyurethane), 960 g/m²; BPA- and phthalate-free"
  },
+ "2e07c38bd502": {
+  "nl": "Tank voor vloeibare meststoffen (UAN) in een opvangmembraan op een agrarisch bedrijf",
+  "en": "Liquid fertiliser tank (UAN) in a containment membrane on a farm"
+ },
  "2e17a0a29a72": {
   "nl": "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder tien IBC's van 1.000 liter. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
   "en": "This flexible spill tray (drip tray) catches leaks and spills under ten 1,000-litre IBCs. This prevents oil, acid or other liquids from ending up on the floor, in the soil or in the sewer."
@@ -862,10 +874,6 @@
  "2e3bee41f954": {
   "nl": "Hoogte na vullen 89 cm",
   "en": "Height after filling 89 cm"
- },
- "2e54168eafdd": {
-  "nl": "Bluswatertank & brandwatertank (flexibel, 50–300 m³) | EnviroFlow",
-  "en": "Flexible fire water tank (50–300 m³) | EnviroFlow"
  },
  "2ea8d70012d6": {
   "nl": "Hydronion open zelfdragende tank",
@@ -894,6 +902,10 @@
  "30c3005a7fe4": {
   "nl": "Oprijstroken beschermen de mat tegen beschadiging als een voertuig erop en eraf rijdt. De uitvoeringen met oprijstroken hebben een set van twee stroken van PVC (650 g/m²). De wasmatten zonder stroken kunt u later uitbreiden met oprijstroken.",
   "en": "Drive-on strips protect the mat against damage when a vehicle drives on and off. The versions with drive-on strips include a set of two PVC strips (650 g/m²). The wash mats without strips can be extended with drive-on strips later."
+ },
+ "30f7a95073f3": {
+  "nl": "Voor drinkwater op locatie bij korte projecten, evenementen of een storing is er de Waterbase D Plus: een flexibele drinkwatertank van 500 liter tot 200 m³. Modellen tot 5.000 liter wegen minder dan 35 kg en passen leeg en opgevouwen in de kofferbak van een personenauto. Let op: de tank heeft een Pools PZH-certificaat en weefsel met een Brits WRAS-certificaat. Dat zijn geen Nederlandse goedkeuringen.",
+  "en": "For drinking water on location during short projects, events or an outage there is the Waterbase D Plus: a flexible drinking water tank from 500 litres to 200 m³. Models up to 5,000 litres weigh less than 35 kg and fit, empty and folded, in the boot of a car. Please note: the tank has a Polish PZH certificate and fabric with a British WRAS certificate. These are not Dutch approvals."
  },
  "3151d0211b33": {
   "nl": "Vul-/aftapaansluiting 2\" BSP buitendraad; inspectie-opening Ø 10 cm met dop; ontluchting met overvulbeveiliging",
@@ -967,10 +979,6 @@
   "nl": "UAN-tanks / vloeibare meststoffen",
   "en": "UAN tanks / liquid fertilisers"
  },
- "3445ed860622": {
-  "nl": "Flexibele brandwatertanks (Waterbase F) als bluswatervoorziening voor bedrijven, agrarische locaties en bouwprojecten. Prijs op aanvraag.",
-  "en": "Flexible fire water tanks (Waterbase F) as a fire water supply for businesses, agricultural sites and construction projects. Price on request."
- },
  "351817466803": {
   "nl": "Lekbak voor 4 vaten in EVA, 412 liter | EnviroFlow",
   "en": "Spill tray for 4 drums in EVA, 412 litres | EnviroFlow"
@@ -1023,6 +1031,10 @@
   "nl": "Tijdelijke watervoorziening bij storingen",
   "en": "Temporary water supply during outages"
  },
+ "3802eb413081": {
+  "nl": "Vloeibare meststoftank (UAN) van 10 tot 265 m³ | EnviroFlow",
+  "en": "Liquid fertiliser tank (UAN) from 10 to 265 m³ | EnviroFlow"
+ },
  "3815a1c7bdd1": {
   "nl": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan.",
   "en": "Remove spilled liquid as soon as possible. A berm is meant to catch leaks, not to store liquid. Follow the safety data sheet of the substance and do not leave rainwater in the berm either."
@@ -1067,10 +1079,6 @@
   "nl": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
   "en": "Technical fabric with EVA coating (poly(ethylene-co-vinyl acetate)), 1,365 g/m²"
  },
- "3a0cd590d14a": {
-  "nl": "Op locaties zonder (voldoende) waterleiding, bij storingen of tijdens evenementen is een tijdelijke drinkwatervoorraad nodig. Een flexibele drinkwatertank is snel geplaatst en neemt leeg weinig ruimte in.",
-  "en": "At locations without (sufficient) mains water, during outages or at events, a temporary drinking water supply is needed. A flexible drinking water tank is quickly installed and takes up little space when empty."
- },
  "3a123699fdaf": {
   "nl": "Bouwplaatsen in bebouwd gebied",
   "en": "Construction sites in built-up areas"
@@ -1082,6 +1090,10 @@
  "3a7e4119a616": {
   "nl": "Flexibele lekbak voor tankwagen",
   "en": "Flexible spill tray for tanker truck"
+ },
+ "3aaec349e6e2": {
+  "nl": "De prijs hangt af van de maat en de uitvoering, bijvoorbeeld met of zonder opvangmembraan. Vraag een offerte aan, dan krijgt u een prijs voor uw situatie.",
+  "en": "The price depends on the size and the version, for example with or without a containment membrane. Request a quote and you will receive a price for your situation."
  },
  "3ad0140979bc": {
   "nl": "Brandwatertank met afdekking",
@@ -1194,10 +1206,6 @@
  "409e47854826": {
   "nl": "Afmetingen (l × b)",
   "en": "Dimensions (l × w)"
- },
- "41148741b8e4": {
-  "nl": "Brandwatertanks en bluswatertanks",
-  "en": "Fire water tanks"
  },
  "416d32c43b82": {
   "nl": "De Starter is de voordelige uitvoering van de flexibele opvangbak voor vrachtwagen. Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
@@ -1335,6 +1343,10 @@
   "nl": "10.000 l",
   "en": "10,000 l"
  },
+ "47e7617e8520": {
+  "nl": "Wat kost een mestzak?",
+  "en": "What does a manure bag cost?"
+ },
  "4831c4f53e40": {
   "nl": "EVA-weefsel",
   "en": "EVA fabric"
@@ -1343,9 +1355,17 @@
   "nl": "Met water gevulde mobiele waterkering, Ø 22 cm, hoogte na vullen 22 cm. Lengtes 3 m, 5 m, 10 m, 15 m.",
   "en": "Water-filled mobile flood barrier, Ø 22 cm, height after filling 22 cm. Lengths 3 m, 5 m, 10 m, 15 m."
  },
+ "48997349429f": {
+  "nl": "De prijs hangt af van de inhoud, de aansluitingen en de toebehoren: u ontvangt een offerte.",
+  "en": "The price depends on the capacity, the connections and the accessories: you will receive a quote."
+ },
  "49d09ec7d62d": {
   "nl": "Ik zoek bluswatervoorziening",
   "en": "I am looking for a fire water supply"
+ },
+ "4a01f4981ea6": {
+  "nl": "Flexibele drinkwatertank voor korte projecten | EnviroFlow",
+  "en": "Flexible drinking water tank for short projects | EnviroFlow"
  },
  "4a0e180a5404": {
   "nl": "Heb ik een pomp nodig?",
@@ -1402,6 +1422,10 @@
  "4d1fda3bc6c1": {
   "nl": "387 kg",
   "en": "387 kg"
+ },
+ "4d38efa2ac10": {
+  "nl": "Mestzak voor drijfmest en digestaat (50–300 m³) | EnviroFlow",
+  "en": "Manure bag for slurry and digestate (50–300 m³) | EnviroFlow"
  },
  "4d54eab066c2": {
   "nl": "Tijdelijke opslag tot afvoer",
@@ -1571,10 +1595,6 @@
   "nl": "Wateropslag in de landbouw",
   "en": "Water storage in agriculture"
  },
- "5695a65cc7f9": {
-  "nl": "Heeft de mestzak een menger?",
-  "en": "Does the manure bag have a mixer?"
- },
  "56acba7a2b0a": {
   "nl": "Hoe snel staat een open zelfdragende tank?",
   "en": "How quickly is an open self-supporting tank in place?"
@@ -1599,6 +1619,10 @@
   "nl": "In werkplaatsen en op terreinen met voertuigen draait het om opvang van olie, koelvloeistof en waswater.",
   "en": "In workshops and on sites with vehicles, it is all about containing oil, coolant and wash water."
  },
+ "57aa3d991e27": {
+  "nl": "Bekijk de [flexibele brandstoftank](/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/) van 200, 500 of 900 liter. De regels en de benodigde opvang per tankmaat leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).",
+  "en": "See the [flexible fuel tank](/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/) of 200, 500 or 900 litres. The rules and the containment needed per tank size are explained in [Storing diesel temporarily on site](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/)."
+ },
  "57ba89e9a802": {
   "nl": "Een geluidsscherm werkt het best zo dicht mogelijk bij de geluidsbron. Houd rekening met de windbelasting op uw locatie, en houd afstand tot hete motoren en aggregaten: de mat is bruikbaar tot maximaal +70 °C.",
   "en": "A noise barrier works best as close as possible to the noise source. Take the wind load at your location into account, and keep a distance from hot engines and generators: the mat can be used up to a maximum of +70 °C."
@@ -1622,6 +1646,14 @@
  "595a96271200": {
   "nl": "1,00 m",
   "en": "1.00 m"
+ },
+ "595e0750d114": {
+  "nl": "Mag ik zelf een UAN-tank op het erf zetten?",
+  "en": "May I place a UAN tank on my farmyard myself?"
+ },
+ "59856e95b692": {
+  "nl": "De prijs hangt af van de maat en de uitvoering. Vraag een offerte aan met de inhoud die u nodig heeft, dan krijgt u een prijs voor uw situatie.",
+  "en": "The price depends on the size and the version. Request a quote with the capacity you need and you will receive a price for your situation."
  },
  "59c8bfb8c99d": {
   "nl": "Extra buffer op het erf of bij de plek waar de mest wordt uitgereden",
@@ -1775,10 +1807,6 @@
   "nl": "Welke maten UAN-tanks zijn er?",
   "en": "Which UAN tank sizes are available?"
  },
- "604372dab94a": {
-  "nl": "Nee. De mestzak heeft een 5\"-schuifafsluiter met hendel (één bij 50 m³, twee vanaf 100 m³) en een ontluchting. Volgens de fabrikant is hij bestand tegen vorst tot −30 °C.",
-  "en": "No. The manure bag has a 5\" gate valve with lever (one at 50 m³, two from 100 m³) and a vent. According to the manufacturer it is resistant to frost down to −30 °C."
- },
  "606cc1a59d2d": {
   "nl": "8.000 l",
   "en": "8,000 l"
@@ -1802,6 +1830,10 @@
  "621c3fad3d99": {
   "nl": "Moet u geluidsoverlast voor omwonenden beperken?",
   "en": "Do you need to limit noise nuisance for local residents?"
+ },
+ "625e16c5b696": {
+  "nl": "Drinkwatertank voor korte projecten, evenementen en storingen: de Waterbase D Plus van 500 liter tot 200 m³, tot 5.000 liter onder 35 kg. Prijs op aanvraag.",
+  "en": "Drinking water tank for short projects, events and outages: the Waterbase D Plus from 500 litres to 200 m³, under 35 kg up to 5,000 litres. Price on request."
  },
  "625eb6729eec": {
   "nl": "Nederland",
@@ -1959,6 +1991,10 @@
   "nl": "Welke regels gelden voor brandstofopslag?",
   "en": "Which rules apply to fuel storage?"
  },
+ "69519f11bcca": {
+  "nl": "Mestzak voor drijfmest en digestaat",
+  "en": "Manure bag for slurry and digestate"
+ },
  "6957b3d7e73f": {
   "nl": "1,0 m",
   "en": "1.0 m"
@@ -1983,6 +2019,10 @@
   "nl": "Flexibele lekbakken",
   "en": "Flexible spill trays"
  },
+ "6aeb593d2c1d": {
+  "nl": "Een flexibele bluswatertank geeft een vaste voorraad bluswater op uw terrein, zonder betonnen of stalen reservoir. De Waterbase F is er van 50 tot 300 m³; verwarmingsmatten en isolatie houden het water ook bij vorst bruikbaar. Welke inhoud en aansluitingen nodig zijn, stemt u af met de brandweer of veiligheidsregio.",
+  "en": "A flexible fire water tank gives you a fixed supply of fire water on your site, without a concrete or steel reservoir. The Waterbase F comes in sizes from 50 to 300 m³; heating mats and insulation keep the water usable in frost. Agree the required capacity and connections with the fire service or safety region."
+ },
  "6b04e03958c1": {
   "nl": "Hoezen voor specifieke vormen",
   "en": "Covers for specific shapes"
@@ -2006,10 +2046,6 @@
  "6ccedeb368a4": {
   "nl": "2 jaar, uit te breiden tot 10 jaar bij jaarlijkse geautoriseerde inspectie (fabrieksgarantie)",
   "en": "2 years, extendable to 10 years with an annual authorised inspection (manufacturer's warranty)"
- },
- "6cd947e37e69": {
-  "nl": "Mestzak op het erf",
-  "en": "Manure bag in the farmyard"
  },
  "6d0584fc3948": {
   "nl": "Gewicht (zonder hoes)",
@@ -2046,10 +2082,6 @@
  "6e7c1497cb2d": {
   "nl": "−30 °C tot +70 °C",
   "en": "−30 °C to +70 °C"
- },
- "6e97cd1af145": {
-  "nl": "Gevulde mestzak",
-  "en": "Filled manure bag"
  },
  "6f28a21f8bf9": {
   "nl": "UAN en vloeibare meststoffen",
@@ -2154,10 +2186,6 @@
  "73c8fa410c17": {
   "nl": "Lekbak voor 2 IBC's in EVA, 1.795 liter | EnviroFlow",
   "en": "Spill tray for 2 IBCs in EVA, 1,795 litres | EnviroFlow"
- },
- "73c97e08b7e4": {
-  "nl": "Vloeibare meststoffen zoals UAN koopt u vaak in grotere hoeveelheden in. Een flexibele UAN-tank biedt opslag op het erf zonder vaste bouwwerken.",
-  "en": "Liquid fertilisers such as UAN are often bought in larger quantities. A flexible UAN tank offers storage in the farmyard without permanent structures."
  },
  "741602d43602": {
   "nl": "Welke maten open tanks zijn er?",
@@ -2291,6 +2319,10 @@
   "nl": "Voordelige PVC-opvangbak voor 1 vat. Opvangcapaciteit 226 liter.",
   "en": "Economical PVC spill containment berm for 1 drum. Containment capacity 226 litres."
  },
+ "79eb80c9a06f": {
+  "nl": "Mestzak op een weiland, met een trekker en mesttank ernaast",
+  "en": "Manure bag on a meadow, with a tractor and slurry tanker next to it"
+ },
  "79f97051e5ce": {
   "nl": "14,70 × 12,10 m",
   "en": "14.70 × 12.10 m"
@@ -2350,10 +2382,6 @@
  "7c8db134cbdb": {
   "nl": "2,16 × 1,60 × 0,35 m",
   "en": "2.16 × 1.60 × 0.35 m"
- },
- "7ca8eb7cec5a": {
-  "nl": "Fuelbase XSD brandstoftank",
-  "en": "Fuelbase XSD fuel tank"
  },
  "7caff27d736d": {
   "nl": "Opvang van decontaminatiewater",
@@ -2506,10 +2534,6 @@
  "8491e69bf67a": {
   "nl": "Er zijn geen bouwwerkzaamheden nodig. De retentietank kunt u plaatsen op gras, betonplaten of een zandbed. Leeg weegt hij van 63 kg (10 m³) tot 599 kg (250 m³).",
   "en": "No construction work is needed. The retention tank can be placed on grass, concrete slabs or a sand bed. Empty, it weighs from 63 kg (10 m³) to 599 kg (250 m³)."
- },
- "84a8423aa582": {
-  "nl": "Mestzak & flexibele mestopslag (50–300 m³) | EnviroFlow",
-  "en": "Manure bag & flexible manure storage (50–300 m³) | EnviroFlow"
  },
  "86645525d8b1": {
   "nl": "Leverbaar als Exflooder en als Exflooder+ (met koppelmof). Optioneel: beschermmat onder de kering en opberghoes.",
@@ -2687,6 +2711,10 @@
   "nl": "Mobiele watertanks, open zelfdragende tanks en mobiele waterkeringen.",
   "en": "Mobile water tanks, open self-supporting tanks and mobile flood barriers."
  },
+ "8fac1a242d44": {
+  "nl": "Kan ik een mestzak verplaatsen?",
+  "en": "Can I move a manure bag?"
+ },
  "8ff2608b7759": {
   "nl": "Afvalwatertank flexibel | Vuilwater opslaan | EnviroFlow",
   "en": "Flexible waste water tank | Grey water storage | EnviroFlow"
@@ -2775,10 +2803,6 @@
   "nl": "Retentie, buffering van proceswater en opslag van regenwater.",
   "en": "Retention, buffering of process water and storage of rainwater."
  },
- "93b60b288203": {
-  "nl": "Flexibele drinkwatertanks van TPU (Waterbase D Plus) voor tijdelijke en noodvoorziening van drinkwater.",
-  "en": "Flexible TPU drinking water tanks (Waterbase D Plus) for temporary and emergency drinking water supply."
- },
  "944cf7e53466": {
   "nl": "Vul-/aftapaansluiting met 1\"-afsluiter, bocht 90° en 1\" Camlock-koppeling (F) met stofkap; ontluchting; interne aanzuigzeef",
   "en": "Fill/drain connection with 1\" valve, 90° elbow and 1\" Camlock coupling (F) with dust cap; vent; internal suction strainer"
@@ -2790,10 +2814,6 @@
  "94d79f6e2c8b": {
   "nl": "Flexibele mestzakken en slurrytanks voor extra opslagcapaciteit.",
   "en": "Flexible manure bags and slurry tanks for extra storage capacity."
- },
- "94db22fe6d2b": {
-  "nl": "UAN-tanks voor vloeibare meststoffen",
-  "en": "UAN tanks for liquid fertilisers"
  },
  "952e2e209dab": {
   "nl": "PVC lekbak voor 2 vaten (Starter), 410 liter | EnviroFlow",
@@ -2815,6 +2835,14 @@
   "nl": "Flexibele lekbak Starter (PVC) voor vrachtwagen",
   "en": "Flexible spill containment berm Starter (PVC) for truck"
  },
+ "967b540250b5": {
+  "nl": "Mestzak kopen? Flexibele mestzakken van 50 tot 300 m³ voor drijfmest en digestaat, zonder te bouwen. Maten, regels met bron en offerte aanvragen.",
+  "en": "Buying a manure bag? Flexible manure bags from 50 to 300 m³ for slurry and digestate, without construction. Sizes, rules with source and a quote request."
+ },
+ "96a49f786a3b": {
+  "nl": "Wat kost een tank voor vloeibare meststoffen?",
+  "en": "What does a liquid fertiliser tank cost?"
+ },
  "96fcac8d6c49": {
   "nl": "5.000, 8.000, 10.000, 15.000 of 25.000 liter",
   "en": "5,000, 8,000, 10,000, 15,000 or 25,000 litres"
@@ -2830,10 +2858,6 @@
  "97f56c7a8217": {
   "nl": "Waterbase W afvalwatertanks",
   "en": "Waterbase W waste water tanks"
- },
- "9809f6e28038": {
-  "nl": "Flexibele mesttanks en mestzakken voor extra opslagcapaciteit voor drijfmest en slurry. Prijs op aanvraag.",
-  "en": "Flexible manure tanks and manure bags for extra storage capacity for liquid manure and slurry. Price on request."
  },
  "9875e73ee3b3": {
   "nl": "5,92 × 5,60 m",
@@ -2879,6 +2903,10 @@
   "nl": "Bouw- en infraprojecten",
   "en": "Construction and infrastructure projects"
  },
+ "9b365e7fcf3b": {
+  "nl": "Tank voor vloeibare meststoffen (UAN) in een groen opvangmembraan",
+  "en": "Liquid fertiliser tank (UAN) in a green containment membrane"
+ },
  "9b6a8e2251b7": {
   "nl": "Elke maat is er in twee uitvoeringen: de Starter in PVC en de Plus in EVA. De afmetingen en de opvangcapaciteit zijn gelijk; alleen het weefsel verschilt.",
   "en": "Every size comes in two versions: the Starter in PVC and the Plus in EVA. The dimensions and the containment capacity are the same; only the fabric differs."
@@ -2918,10 +2946,6 @@
  "9c4f3a8941dd": {
   "nl": "Montagehandleiding wasmat (PDF)",
   "en": "Assembly instructions for the car wash mat (PDF)"
- },
- "9c870d874028": {
-  "nl": "Flexibele drinkwatertank | Waterbase D Plus | EnviroFlow",
-  "en": "Flexible drinking water tank | Waterbase D Plus | EnviroFlow"
  },
  "9cdba6144ac9": {
   "nl": "Combinaties van producten",
@@ -3031,6 +3055,10 @@
   "nl": "Lekbak voor 4 IBC's in EVA, 2.420 liter | EnviroFlow",
   "en": "Spill tray for 4 IBCs in EVA, 2,420 litres | EnviroFlow"
  },
+ "a2b3e9042d34": {
+  "nl": "Twee mestzakken op het erf, van bovenaf gezien",
+  "en": "Two manure bags on a farmyard, seen from above"
+ },
  "a3041d80d813": {
   "nl": "Oppervlaktewater en hemelwater",
   "en": "Surface water and rainwater"
@@ -3038,10 +3066,6 @@
  "a3095f5674c2": {
   "nl": "Drinkwatertank op locatie",
   "en": "Drinking water tank on site"
- },
- "a31306bddc1f": {
-  "nl": "Flexibele drinkwatertanks",
-  "en": "Flexible drinking water tanks"
  },
  "a35ee7e84150": {
   "nl": "Decontaminatiebad voor personen | EnviroFlow",
@@ -3062,10 +3086,6 @@
  "a45d3a4b2a53": {
   "nl": "Brandstoftanks (Fuelbase)",
   "en": "Fuel tanks (Fuelbase)"
- },
- "a47b1c824374": {
-  "nl": "Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).",
-  "en": "Only need fire water temporarily, for example during construction? Compare the tanks for [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/)."
  },
  "a492fd25d43a": {
   "nl": "Afwijkende afmetingen",
@@ -3131,13 +3151,13 @@
   "nl": "Van welk materiaal is de tank?",
   "en": "What is the tank made of?"
  },
- "a7e98b15fe9f": {
-  "nl": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter) | EnviroFlow",
-  "en": "Flexible fuel tank for diesel (200, 500 and 900 litres) | EnviroFlow"
- },
  "a816fdc74ba9": {
   "nl": "Opvang onder machines, aggregaten en pompen",
   "en": "Containment under machinery, generators and pumps"
+ },
+ "a8320aea9db6": {
+  "nl": "Mag ik zomaar een mestzak neerleggen?",
+  "en": "Can I simply put down a manure bag?"
  },
  "a872d30357f5": {
   "nl": "25 kg (inclusief oprijstroken)",
@@ -3174,6 +3194,10 @@
  "aa4bc5edc350": {
   "nl": "3,90 × 3,00 × 1,45 m",
   "en": "3.90 × 3.00 × 1.45 m"
+ },
+ "aa83785bc94d": {
+  "nl": "Tip: gebruik het water op tijd. Volgens de fabrikant moet drinkwater uit een flexibele tank bij 20 °C binnen 24 tot 48 uur worden gebruikt.",
+  "en": "Tip: use the water in time. According to the manufacturer, drinking water from a flexible tank must be used within 24 to 48 hours at 20 °C."
  },
  "aa95d42962de": {
   "nl": "491 kg",
@@ -3231,6 +3255,10 @@
   "nl": "17,67 × 12,50 m",
   "en": "17.67 × 12.50 m"
  },
+ "adf6058078f7": {
+  "nl": "Ja. Leeg kunt u de zak opvouwen en op een andere plek opnieuw gebruiken.",
+  "en": "Yes. When empty, you can fold the bag up and reuse it somewhere else."
+ },
  "ae1e437976fe": {
   "nl": "Vuil en verontreinigd water",
   "en": "Dirty and contaminated water"
@@ -3287,6 +3315,10 @@
   "nl": "Smalle flexibele lekbak in zwart EVA met vier IBC's op een rij",
   "en": "Narrow flexible spill tray in black EVA with four IBCs in a row"
  },
+ "b1476ce6ebcf": {
+  "nl": "Flexibele bluswatertank van 50 tot 300 m³",
+  "en": "Flexible fire water tank of 50 to 300 m³"
+ },
  "b1660cd694ed": {
   "nl": "Een opblaasbare wasmat van 8 × 4 m vangt waswater met reinigingsmiddelen, olie en vuil op. Zo komt het niet in de bodem of het riool terecht en kunt u het opzuigen en afvoeren.",
   "en": "An inflatable 8 × 4 m wash mat collects wash water containing cleaning agents, oil and dirt. This keeps it out of the soil and the sewer, and you can vacuum it up and dispose of it."
@@ -3302,6 +3334,10 @@
  "b27195efad36": {
   "nl": "Opgevouwen slechts een paar procent van het volume",
   "en": "Folded, only a few per cent of its volume"
+ },
+ "b27c4ecd5a4c": {
+  "nl": "Vloeibare meststoftank voor UAN en vloeibare kunstmest",
+  "en": "Liquid fertiliser tank for UAN and liquid mineral fertiliser"
  },
  "b282dd52ca70": {
   "nl": "Kan ik de tank later verplaatsen?",
@@ -3407,6 +3443,10 @@
   "nl": "Lekkage bij opslag en aftappen",
   "en": "Leakage during storage and dispensing"
  },
+ "b6c27928a8d1": {
+  "nl": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Wij denken graag mee over de plek en de maat.",
+  "en": "Check which rules apply to your farm with your municipality or environmental service. We are happy to help you think about the location and the size."
+ },
  "b6fb926502ea": {
   "nl": "Opslag van vaten en IBC's",
   "en": "Storage of drums and IBCs"
@@ -3426,6 +3466,10 @@
  "b815c6287af6": {
   "nl": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
   "en": "Polyester fabric with PVC coating, 900 g/m² (orange)"
+ },
+ "b848c9a011d2": {
+  "nl": "Bluswatertank (flexibel, 50 tot 300 m³) | EnviroFlow",
+  "en": "Fire water tank (flexible, 50 to 300 m³) | EnviroFlow"
  },
  "b873a3f5ee91": {
   "nl": "De Waterbase D Plus heeft volgens de fabrikant een Pools PZH-certificaat en is gemaakt van weefsel conform BS 6920 met een Brits WRAS-certificaat. Dat zijn geen Nederlandse goedkeuringen. Controleer welke eisen voor uw situatie gelden; wij denken graag met u mee.",
@@ -3547,6 +3591,10 @@
   "nl": "Technisch weefsel met EVA-coating, 1.365 g/m²",
   "en": "Technical fabric with EVA coating, 1,365 g/m²"
  },
+ "bf81f2f0c6ef": {
+  "nl": "Voor drijfmest en digestaat is er de [mestzak](/producten/flexibele-tanks/mest-en-slurrytanks/), voor UAN en vloeibare kunstmest de [vloeibare meststoftank](/producten/flexibele-tanks/uan-tanks/).",
+  "en": "For slurry and digestate there is the [manure bag](/producten/flexibele-tanks/mest-en-slurrytanks/), for UAN and liquid mineral fertiliser the [liquid fertiliser tank](/producten/flexibele-tanks/uan-tanks/)."
+ },
  "bfa07038bc4b": {
   "nl": "Automotive",
   "en": "Automotive"
@@ -3562,6 +3610,10 @@
  "bfe1d1573fb0": {
   "nl": "5,80 × 4,45 m",
   "en": "5.80 × 4.45 m"
+ },
+ "bff8e7a16c82": {
+  "nl": "Brandstoftanks voor diesel en verwarmingsolie | EnviroFlow",
+  "en": "Fuel tanks for diesel and heating oil | EnviroFlow"
  },
  "c022c01276ed": {
   "nl": "Het opgevangen water kunt u (laten) afpompen en afvoeren of verwerken volgens de regels die voor uw locatie gelden. Wij denken mee over een praktische opstelling.",
@@ -3659,13 +3711,13 @@
   "nl": "Drijfmest",
   "en": "Liquid manure"
  },
- "c59c46d6d863": {
-  "nl": "Flexibele UAN-tank",
-  "en": "Flexible UAN tank"
- },
  "c5ebdb9d5035": {
   "nl": "Mobiele watertank voor aanhanger of pick-up | EnviroFlow",
   "en": "Mobile water tank for trailer or pick-up | EnviroFlow"
+ },
+ "c5ebddeb9f90": {
+  "nl": "Flexibele brandstoftank Fuelbase (200–900 liter) | EnviroFlow",
+  "en": "Flexible fuel tank Fuelbase (200–900 litres) | EnviroFlow"
  },
  "c5ff035cc06c": {
   "nl": "Opvang & spill containment",
@@ -3711,9 +3763,9 @@
   "nl": "Voor het afdekken en beschermen van machines, installaties en opslag. Gemaakt op de afmetingen die u opgeeft.",
   "en": "For covering and protecting machinery, installations and storage. Made to the dimensions you specify."
  },
- "c78ff715ad8e": {
-  "nl": "Voor mestopslag gelden regels. Controleer bij uw gemeente of omgevingsdienst welke eisen voor uw situatie gelden.",
-  "en": "Rules apply to manure storage. Check with your municipality or environmental agency which requirements apply to your situation."
+ "c7b0e318b4d8": {
+  "nl": "Brandstoftanks voor diesel en verwarmingsolie",
+  "en": "Fuel tanks for diesel and heating oil"
  },
  "c7d67af52456": {
   "nl": "Inspectieluik van 146 mm voor reiniging en controle",
@@ -3738,6 +3790,10 @@
  "c948867da218": {
   "nl": "Niet elke locatie heeft voldoende bluswater uit het waterleidingnet of uit open water. De brandweer of veiligheidsregio kan dan een eigen bluswatervoorziening vragen.",
   "en": "Not every location has enough fire water from the mains or from open water. The fire service or safety region may then require your own fire water supply."
+ },
+ "c948b6137fa9": {
+  "nl": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Onder 'Welke regels gelden voor mestopslag?' op deze pagina staan de officiële regels voor een mestbassin, met de bron.",
+  "en": "Check which rules apply to your farm with your municipality or environmental service. Under 'Which rules apply to manure storage?' on this page you will find the official rules for a manure basin, with the source."
  },
  "c95bb980c69e": {
   "nl": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
@@ -3851,6 +3907,10 @@
   "nl": "6,50 × 2,84 m",
   "en": "6.50 × 2.84 m"
  },
+ "ce26c0b00fcb": {
+  "nl": "Gevulde mestzak naast een stal op een agrarisch bedrijf",
+  "en": "Filled manure bag next to a barn on a farm"
+ },
  "ce3a773a322e": {
   "nl": "Werkplaatsen",
   "en": "Workshops"
@@ -3923,10 +3983,6 @@
   "nl": "7,20 × 5,80 m",
   "en": "7.20 × 5.80 m"
  },
- "d1bf940676e0": {
-  "nl": "UAN-tank & opslag vloeibare kunstmest | EnviroFlow",
-  "en": "UAN tank & liquid fertiliser storage | EnviroFlow"
- },
  "d216a2094d55": {
   "nl": "Chemicaliën in IBC's en vaten",
   "en": "Chemicals in IBCs and drums"
@@ -3963,10 +4019,6 @@
   "nl": "UV-bestendig, gelakt PVC-weefsel",
   "en": "UV-resistant, lacquered PVC fabric"
  },
- "d37761ca373d": {
-  "nl": "De regels en de benodigde opvang per tankmaat leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).",
-  "en": "The rules and the containment needed per tank size are explained in [Storing diesel temporarily on site](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/)."
- },
  "d48f6aad50aa": {
   "nl": "17,67 × 14,00 m",
   "en": "17.67 × 14.00 m"
@@ -3978,10 +4030,6 @@
  "d4e168f0dda3": {
   "nl": "Optioneel opvangmembraan als tweede tankwand",
   "en": "Optional containment membrane as a second tank wall"
- },
- "d4e80a75a70f": {
-  "nl": "Een flexibele bluswatertank is een alternatief voor een betonnen of stalen reservoir. Welke inhoud en aansluitingen nodig zijn, stemt u af met de brandweer of veiligheidsregio.",
-  "en": "A flexible fire water tank is an alternative to a concrete or steel reservoir. You agree on the required volume and connections with the fire service or safety region."
  },
  "d56d73a36eaf": {
   "nl": "Te koppelen aan een hydrofoorinstallatie of waterstandsbewaking",
@@ -3999,6 +4047,10 @@
   "nl": "Voor flexibele tanks en opvangoplossingen werkt EnviroFlow samen met EXFLO, Europese fabrikant van oplossingen op basis van technisch textiel sinds 2011.",
   "en": "For flexible tanks and containment solutions, EnviroFlow works with EXFLO, a European manufacturer of solutions based on technical textiles since 2011."
  },
+ "d62b4d3484ee": {
+  "nl": "Voor de opslag van vloeibare meststoffen zoals UAN is er een flexibele tank van 10 tot 265 m³: de Farmer type U. Volgens de fabrikant is hij geschikt voor vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%. Hij staat op vrijwel elke vlakke ondergrond, zonder vaste bouwwerken.",
+  "en": "For storing liquid fertilisers such as UAN there is a flexible tank from 10 to 265 m³: the Farmer type U. According to the manufacturer, it is suitable for liquid mineral fertilisers with a pH of 3 to 10 and an alcohol content below 4%. It stands on almost any level surface, without fixed structures."
+ },
  "d62ca9d9e337": {
   "nl": "931, 1.509 of 2.090 liter",
   "en": "931, 1,509 or 2,090 litres"
@@ -4010,10 +4062,6 @@
  "d63eaf8c7427": {
   "nl": "1,1 m",
   "en": "1.1 m"
- },
- "d6c472113cfb": {
-  "nl": "Niet elke locatie heeft voldoende bluswater uit het waterleidingnet of uit open water in de buurt. Een brandwatertank zorgt voor een vaste voorraad bluswater op uw terrein.",
-  "en": "Not every location has enough fire water from the mains or from open water nearby. A fire water tank provides a permanent supply of fire water on your site."
  },
  "d6dbfbf86355": {
   "nl": "Lekbak voor 10 IBC's in EVA, 5.836 liter | EnviroFlow",
@@ -4050,10 +4098,6 @@
  "d7eeb266da7f": {
   "nl": "Inhoud",
   "en": "Capacity"
- },
- "d81260dcbce7": {
-  "nl": "Mestzakken en flexibele mestopslag",
-  "en": "Manure bags and flexible manure storage"
  },
  "d868ff857bf1": {
   "nl": "Niet elke situatie past in een standaardmaat. Een opvangbak rond een specifieke machine, een tank voor een ruimte met beperkte hoogte of een afwijkende aansluiting: vertel ons wat u nodig heeft.",
@@ -4138,6 +4182,10 @@
  "dc4b8ee936fc": {
   "nl": "Eisen voor bluswater op het terrein",
   "en": "Fire water requirements on site"
+ },
+ "dc5e9997f424": {
+  "nl": "Een vaste voorraad bluswater regelt u met een [bluswatertank](/producten/flexibele-tanks/brandwatertanks/) van 50 tot 300 m³. Alleen tijdelijk bluswater nodig, bijvoorbeeld tijdens de bouw? Vergelijk de tanks voor [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).",
+  "en": "A fixed supply of fire water is arranged with a [fire water tank](/producten/flexibele-tanks/brandwatertanks/) of 50 to 300 m³. Only need fire water temporarily, for example during construction? Compare the tanks for [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/)."
  },
  "dcaeea6e15be": {
   "nl": "Voor de opslag van vloeibare brandstoffen gelden onder meer de richtlijnen uit PGS 30. Welke eisen voor uw locatie van toepassing zijn, bepaalt het bevoegd gezag. Raadpleeg de officiële publicatie en bespreek uw situatie met ons.",
@@ -4246,10 +4294,6 @@
  "e10ece72bccb": {
   "nl": "Bestand tegen vorst tot −30 °C",
   "en": "Frost-resistant down to −30 °C"
- },
- "e111bfacdd83": {
-  "nl": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter)",
-  "en": "Flexible fuel tank for diesel (200, 500 and 900 litres)"
  },
  "e202b63baa6f": {
   "nl": "Flexibele lekbak voor 4 vaten",
@@ -4559,10 +4603,6 @@
   "nl": "Geen vaste water- of rioolaansluiting",
   "en": "No fixed water or sewer connection"
  },
- "f0358d95724d": {
-  "nl": "Mestzak op een agrarisch bedrijf",
-  "en": "Manure bag on a farm"
- },
  "f036474d2218": {
   "nl": "Door één persoon te vervoeren en te plaatsen (tot 5.000 l)",
   "en": "Can be transported and set up by one person (up to 5,000 l)"
@@ -4779,6 +4819,10 @@
   "nl": "Flexibele tanks",
   "en": "Flexible tanks"
  },
+ "fbb01cbaeaf0": {
+  "nl": "Een mestzak geeft extra opslag voor drijfmest en digestaat, zonder dat u hoeft te bouwen. De Farmer type S is er van 50 tot 300 m³ en ligt op een vlakke ondergrond op het erf of bij het land. De prijs hangt af van de maat: u ontvangt een offerte.",
+  "en": "A manure bag gives extra storage for slurry and digestate, without any construction. The Farmer type S comes in sizes from 50 to 300 m³ and lies on a level surface on the farmyard or near the field. The price depends on the size: you will receive a quote."
+ },
  "fbb212a3b289": {
   "nl": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen voor een bepaald aantal vaten of IBC's heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over.",
   "en": "No. The stated containment capacity applies to an empty spill tray. The volume taken up by the containers themselves must be subtracted. For the standard models for a given number of drums or IBCs, the manufacturer has already allowed for this: at least 110% of the largest container remains."
@@ -4818,6 +4862,10 @@
  "fd7d2b5cf33b": {
   "nl": "Flexibele IBC opvangbak voor tien IBC's. Opvangcapaciteit 5.836 liter.",
   "en": "Flexible IBC spill tray for ten IBCs. Containment capacity 5,836 litres."
+ },
+ "fe670501ecc2": {
+  "nl": "Voor mestopslag gelden regels. Check welke regels voor uw bedrijf gelden; de officiële bronnen staan verderop op deze pagina.",
+  "en": "Rules apply to manure storage. Check which rules apply to your farm; the official sources are further down this page."
  },
  "fed3e3f1e40b": {
   "nl": "De Waterbase W is een dichte, verplaatsbare tank voor afvalwater, fecaliën en vuil water. Geschikt voor tijdelijke containerbases, modulaire woningen, evenementen en campings, en voor het opvangen van decontaminatiewater.",

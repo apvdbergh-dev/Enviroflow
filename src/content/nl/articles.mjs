@@ -49,7 +49,9 @@ const L = {
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
   brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/',
-  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/' // hoofdpagina tijdelijke wateropslag en mobiele watervoorziening
+  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/', // hoofdpagina tijdelijke wateropslag en mobiele watervoorziening
+  zwembad: '/kennisbank/zwembadwater-tijdelijk-opslaan/',
+  fuelbase: '/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/' // hoofdpagina voor "flexibele brandstoftank"
 };
 const UPDATED = '2026-10-17';
 
@@ -611,7 +613,7 @@ export default [
             ['Drinkwater', `[Waterbase D Plus](${L.drinkwater})`, '500 liter tot 200 m³'],
             ['Regen- en proceswater', `[Waterbase R](${L.buffer})`, '10 tot 250 m³'],
             ['Afvalwater', `[Waterbase W](${L.afvalwater})`, '10 tot 250 m³'],
-            ['Diesel en verwarmingsolie', `[Fuelbase XSD](${L.brandstof})`, '200, 500 of 900 liter'],
+            ['Diesel en verwarmingsolie', `[Flexibele brandstoftank Fuelbase XSD](${L.fuelbase})`, '200, 500 of 900 liter'],
             ['Drijfmest en digestaat', `[Farmer type S](${L.mest})`, '50 tot 300 m³'],
             ['UAN en vloeibare kunstmest', `[Farmer type U](${L.uan})`, '10 tot 265 m³'],
             ['Snel veel water, open bovenkant', `[Hydronion](${L.open})`, '5.000 tot 25.000 liter']
@@ -679,8 +681,9 @@ export default [
           '**Bouwplaats:** water om materieel te reinigen, om stof te beperken of voor de keet, op een plek zonder aansluiting.',
           '**Evenementen:** water voor een paar dagen, bijvoorbeeld om schoon te maken of om stof op het terrein te beperken. Water om te drinken alleen uit een drinkwatertank.',
           '**Landbouw:** regenwater opvangen en hergebruiken in een buffertank, of een bluswatervoorziening op het erf.',
-          '**Bluswater:** tijdelijk met een open tank, of voor langere tijd met een [brandwatertank](' + L.brandwater + ') die ook in de winter bruikbaar blijft.',
-          '**Storing of droogte:** valt de watervoorziening uit, dan vangt een tank tijdelijk water op en bewaart hij het.'
+          '**Bluswater:** tijdelijk met een open tank, of voor langere tijd met een [bluswatertank](' + L.brandwater + ') die ook in de winter bruikbaar blijft.',
+          '**Storing of droogte:** valt de watervoorziening uit, dan vangt een tank tijdelijk water op en bewaart hij het.',
+          '**Zwembad:** water tijdelijk bewaren bij leegmaken of verversen. Lees meer in [zwembadwater tijdelijk opslaan](' + L.zwembad + ').'
         ]
       },
       {
@@ -720,6 +723,7 @@ export default [
       {
         h: 'Drinkwater: alleen in een drinkwatertank',
         p: ['Voor drinkwater gebruikt u een aparte tank van een materiaal dat geschikt is voor contact met drinkwater. De Waterbase D Plus heeft volgens de fabrikant een Pools PZH-certificaat en is gemaakt van weefsel conform BS 6920 met een Brits WRAS-certificaat. Dat zijn geen Nederlandse goedkeuringen; controleer welke eisen voor uw situatie gelden.'],
+        after: [`Bekijk de [drinkwatertank voor korte projecten](${L.drinkwater}): van 500 liter tot 200 m³.`],
         callout: { t: 'Goed om te weten', d: 'Volgens de fabrikant moet drinkwater uit een flexibele tank bij 20 °C binnen 24 tot 48 uur worden gebruikt. Daarna kunnen bacteriën snel groeien.' },
         image: { src: IMG + 'waterbase-d-plus-2.jpg', alt: 'Gevulde flexibele drinkwatertank (Waterbase D Plus) op een grasveld', caption: 'Drinkwater bewaart u alleen in een tank die daarvoor bedoeld is.' }
       }
@@ -741,14 +745,14 @@ export default [
     slug: 'bluswatervoorziening-met-een-flexibele-tank',
     kicker: 'Brandveiligheid',
     title: 'Bluswatervoorziening regelen met een flexibele brandwatertank',
-    seoTitle: 'Bluswatertank en brandwatertank: bluswatervoorziening regelen | EnviroFlow',
+    seoTitle: 'Bluswatervoorziening regelen: eisen, inhoud en tips | EnviroFlow',
     description: 'Onvoldoende bluswater op uw locatie? Lees wie de eisen bepaalt, hoe een flexibele brandwatertank werkt, welke maten er zijn en hoe hij vorstvrij blijft.',
     updated: UPDATED,
     image: { src: IMG + 'waterbase-f-2.jpg', alt: 'Flexibele brandwatertank naast een bedrijfsgebouw' },
     intro: 'Niet elke locatie heeft genoeg bluswater uit de waterleiding of uit open water in de buurt. Denk aan een bedrijf op een bedrijventerrein aan de rand van het net, een boerderij in het buitengebied of een tijdelijke bouwlocatie. De brandweer kan dan om een eigen bluswatervoorziening vragen. Een flexibele brandwatertank is een snelle manier om die te regelen.',
     takeaways: [
       'De brandweer of veiligheidsregio adviseert over hoeveel bluswater nodig is.',
-      'Een flexibele brandwatertank is er van 50 tot 300 m³.',
+      `Een [flexibele bluswatertank](${L.brandwater}) is er van 50 tot 300 m³.`,
       'Verwarmingsmatten met sensoren en isolatie houden het water ook in de winter vloeibaar.',
       'Voor tijdelijk bluswater is een open tank in enkele minuten opgezet.'
     ],
@@ -811,17 +815,19 @@ export default [
   {
     slug: 'mest-en-uan-flexibel-opslaan',
     kicker: 'Landbouw',
-    title: 'Mestzak of UAN-tank: extra opslag zonder te bouwen',
-    seoTitle: 'Mestzak en flexibele mestopslag: regels, maten en tips | EnviroFlow',
-    description: 'Extra opslag nodig voor drijfmest, digestaat of UAN? Hoe een mestzak werkt, welke maten er zijn en welke regels gelden voor folie en lekdichtheid.',
-    updated: UPDATED,
+    // Gaat over de regels; de hoofdpagina's voor "mestzak" en "vloeibare meststoftank" zijn de categoriepagina's (december 2026).
+    title: 'Extra mestopslag zonder te bouwen: regels en tips',
+    seoTitle: 'Extra mestopslag: regels voor mestbassin en folie | EnviroFlow',
+    description: 'Extra opslag nodig voor drijfmest, digestaat of UAN? Welke regels gelden voor een mestbassin en de folie (met officiële bron), en waar u op let.',
+    published: UPDATED,
+    updated: '2026-12-03',
     image: { src: IMG + 'farmer-s-2.jpg', alt: 'Mestzak naast een akker, met een trekker en mesttank op de achtergrond' },
     intro: 'In het najaar en de winter mag er geen drijfmest worden uitgereden. De opslag moet die maanden overbruggen, en dan blijkt vaak dat de kelder of het bassin te klein is. Een flexibele mestzak geeft extra ruimte, ook op plekken waar bouwen niet kan of te lang duurt.',
     takeaways: [
-      'Een mestzak biedt 50 tot 300 m³ extra opslag, zonder bouwwerkzaamheden.',
+      `Een [mestzak](${L.mest}) biedt 50 tot 300 m³ extra opslag, zonder bouwwerkzaamheden.`,
       'De zak is gesloten, wat volgens de fabrikant gas- en geuruitstoot beperkt.',
       'Voor mestbassins moet de folie gecertificeerd zijn en moet het bassin lekdicht zijn.',
-      'Voor UAN en vloeibare kunstmest is er een aparte tank van 10 tot 265 m³.'
+      `Voor UAN en vloeibare kunstmest is er een aparte [vloeibare meststoftank](${L.uan}) van 10 tot 265 m³.`
     ],
     sections: [
       {
@@ -836,11 +842,7 @@ export default [
       {
         h: 'Zo werkt een mestzak',
         p: ['Een mestzak is een gesloten, flexibele tank van gelakt, PVC-gecoat weefsel van 1.300 g/m². Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat. U vult en leegt de zak via een 5"-schuifafsluiter met hendel: één bij 50 m³, twee vanaf 100 m³. De zak heeft geen menger.'],
-        table: {
-          head: ['Inhoud', 'Afmetingen (l × b)'],
-          rows: [['50 m³', '8,78 × 7,20 m'], ['100 m³', '11,74 × 8,60 m'], ['150 m³', '14,70 × 9,40 m'], ['200 m³', '14,70 × 12,10 m'], ['250 m³', '17,67 × 12,50 m'], ['300 m³', '20,64 × 12,65 m']]
-        },
-        after: ['Het materiaal is volgens de fabrikant bestand tegen temperaturen van −30 °C tot +70 °C. Op de lekdichtheid zit 10 jaar fabrieksgarantie.']
+        after: [`Alle maten en afmetingen staan bij de [mestzak voor drijfmest en digestaat](${L.mest}).`, 'Het materiaal is volgens de fabrikant bestand tegen temperaturen van −30 °C tot +70 °C. Op de lekdichtheid zit 10 jaar fabrieksgarantie.']
       },
       {
         h: 'Welke regels gelden?',
@@ -848,16 +850,16 @@ export default [
           'Voor de opslag van drijfmest, digestaat of dunne fractie in een mestbassin staan de regels in paragraaf 4.86 van het Besluit activiteiten leefomgeving (Bal). Voor de bodem komt het hierop neer:'
         ],
         list: [
-          'Het bassin moet lekdicht zijn, inclusief de aansluitingen voor vullen en legen.',
+          'Het bassin moet lekdicht zijn, en de aansluitingen voor vullen, aftappen en roeren zoveel mogelijk ook.',
           'De folie moet gecertificeerd zijn volgens een van de beoordelingsrichtlijnen BRL-K519, BRL-K537, BRL-K538, BRL-K546 of BRL-1149. Gecertificeerde folie herkent u aan een stempel met de code MB.',
           'Sinds 1 januari 2024 is er geen keuringsplicht meer. U moet het bassin wel regelmatig zelf controleren op schade.',
-          'Voor een grote mestopslag, meer dan 750 m² of 2.500 m³ drijfmest, is een omgevingsvergunning nodig.'
+          'Voor een grote mestopslag, meer dan 750 m² of 2.500 m³ drijfmest, is een omgevingsvergunning nodig, tenzij de opslag al onder de vergunningplicht van de veehouderij valt.'
         ],
         callout: { t: 'Ons advies', d: 'Of en hoe deze regels op uw mestzak van toepassing zijn, hangt af van uw bedrijf en de plek. Vraag het na bij uw gemeente of omgevingsdienst. Vraag bij elke mestzak naar het certificaat van de folie. Wij zoeken dat voor u uit.' }
       },
       {
         h: 'UAN en vloeibare kunstmest',
-        p: [`Voor UAN en andere vloeibare minerale meststoffen is er een aparte [flexibele UAN-tank](${L.uan}) van 10 tot 265 m³. Volgens de fabrikant is hij geschikt voor meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%. De fabrikant adviseert de tank in een extra opvangmembraan te zetten; dat is als tweede tankwand leverbaar.`],
+        p: [`Voor UAN en andere vloeibare minerale meststoffen is er een aparte [vloeibare meststoftank](${L.uan}) van 10 tot 265 m³. Volgens de fabrikant is hij geschikt voor meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%. De fabrikant adviseert de tank in een extra opvangmembraan te zetten; dat is als tweede tankwand leverbaar.`],
         image: { src: IMG + 'farmer-u-2.jpg', alt: 'Flexibele UAN-tank in een opvangmembraan', caption: 'Een UAN-tank in een opvangmembraan als tweede tankwand.' }
       },
       {
@@ -874,7 +876,7 @@ export default [
       { q: 'Moet een mestzak gekeurd worden?', a: 'Sinds 1 januari 2024 is er geen keuringsplicht meer voor mestbassins. Het bassin moet wel lekdicht zijn en u moet het regelmatig zelf controleren.' },
       { q: 'Hoe lang gaat een mestzak mee?', a: 'De fabrikant geeft 10 jaar garantie op de lekdichtheid. De werkelijke levensduur hangt af van gebruik en zon.' },
       { q: 'Kan ik een mestzak verplaatsen?', a: 'Ja. Leeg kan de zak worden opgevouwen en op een andere plek opnieuw worden gebruikt.' },
-      { q: 'Heb ik een vergunning nodig?', a: 'Voor een grote mestopslag (meer dan 750 m² of 2.500 m³) is een omgevingsvergunning nodig. Voor kleinere opslag hangt het af van uw situatie; vraag het na bij uw gemeente.' }
+      { q: 'Heb ik een vergunning nodig?', a: 'Volgens IPLO is voor een grote mestopslag (meer dan 750 m² of 2.500 m³) een omgevingsvergunning nodig, tenzij de opslag al onder de vergunningplicht van de veehouderij valt. Voor kleinere opslag hangt het af van uw situatie: check welke regels voor uw bedrijf gelden bij uw gemeente.' }
     ],
     categories: ['mest-en-slurrytanks', 'uan-tanks'],
     products: ['farmer-s-mestzak', 'farmer-u-uan-tank'],
@@ -914,7 +916,7 @@ export default [
           head: ['Inhoud', 'Afmetingen (l × b)', 'Minimale opvang (110%)'],
           rows: [['200 liter', '1,89 × 0,80 m', '220 liter'], ['500 liter', '1,89 × 1,40 m', '550 liter'], ['900 liter', '1,89 × 1,90 m', '990 liter']]
         },
-        after: [`Bekijk de [flexibele brandstoftank voor diesel](${L.brandstof}) en de [flexibele lekbakken](${L.opvang}) om hem in te zetten.`],
+        after: [`Bekijk de [flexibele brandstoftank](${L.fuelbase}) en de [flexibele lekbakken](${L.opvang}) om hem in te zetten.`],
         callout: { t: 'Let op', d: 'De opvangbak moet niet alleen genoeg liters opvangen, de tank moet er ook ruim in passen. Wij stemmen de juiste maat met u af.' }
       },
       {
@@ -1011,6 +1013,93 @@ export default [
     ],
     categories: ['mobiele-waterkeringen'],
     products: ['exflooder-22', 'exflooder-46', 'exflooder-94'],
+    sources: []
+  },
+  {
+    slug: 'zwembadwater-tijdelijk-opslaan',
+    kicker: 'Water',
+    // Eerlijk: wij leveren tanks, geen water en geen tankwagen. Lozen: verwijzen naar gemeente of waterschap.
+    title: 'Zwembadwater tijdelijk opslaan bij leegmaken, verversen of vullen',
+    seoTitle: 'Zwembad vullen of leegmaken: water tijdelijk opslaan | EnviroFlow',
+    description: 'Zwembad leegmaken, verversen of vullen met een tankwagen? Zo bewaart u water tijdelijk in een flexibele tank. Wij leveren tanks, geen water of tankwagen.',
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    image: { src: IMG + 'waterbase-r.jpg', alt: 'Gevulde flexibele buffertank naast een bakstenen gebouw' },
+    intro: 'Moet een (buiten)zwembad leeg voor onderhoud, of wilt u het water verversen? Met een flexibele watertank bewaart u het water tijdelijk, in plaats van het meteen weg te laten lopen. Wij leveren die tanks; water en een tankwagen leveren wij niet.',
+    cta: [{ label: 'Offerte aanvragen', href: '/offerte-aanvragen/?categorie=Zwembadwater%20opslaan' }, { label: 'Welke tank past?', href: '#welke-tank-past' }],
+    takeaways: [
+      'Reken eerst uit hoeveel water het is: lengte × breedte × gemiddelde diepte geeft de inhoud in m³.',
+      'Een flexibele buffertank bewaart 10 tot 250 m³ en ligt laag: maximaal 1,4 m hoog.',
+      'Wij leveren geen water en hebben geen tankwagen. Voor vullen met een tankwagen vraagt u een waterleverancier.',
+      'Mag het water weg naar het riool of de sloot? Dat bepaalt uw gemeente of het waterschap.'
+    ],
+    sections: [
+      {
+        h: 'Hoeveel water zit er in uw zwembad?',
+        p: ['Vermenigvuldig de lengte, de breedte en de gemiddelde diepte in meters. Dan heeft u de inhoud in m³. Eén m³ is 1.000 liter en weegt 1.000 kg.'],
+        table: {
+          head: ['Zwembad', 'Inhoud', 'In liters'],
+          rows: [
+            ['8 × 4 m, gemiddeld 1,40 m diep', '44,8 m³', '44.800 liter'],
+            ['10 × 5 m, gemiddeld 1,50 m diep', '75 m³', '75.000 liter'],
+            ['12 × 6 m, gemiddeld 1,60 m diep', '115,2 m³', '115.200 liter']
+          ],
+          note: 'Rekenvoorbeelden. Meet uw eigen zwembad op.'
+        }
+      },
+      {
+        h: 'Welke tank past?',
+        table: {
+          head: ['Tank', 'Inhoud', 'Afmetingen', 'Goed om te weten'],
+          rows: [
+            ['[Buffertank (Waterbase R)](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-retentietank/)', '10 tot 250 m³', '6,50 × 2,90 m (10 m³) tot 18,50 × 11,80 m (250 m³)', 'Gesloten; ligt laag, maximaal 1,4 m hoog'],
+            ['[Industriewatertank 30.000 liter](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-30000/)', '30 m³', '8,78 × 4,95 m', 'Voor industriewater, vuil water en regenwater; geen drinkwater'],
+            ['[Open tank (Hydronion)](/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/exflo-hydronion/)', '5.000 tot 25.000 liter', '2,90 × 2,45 × 1,10 m tot 5,00 × 4,20 × 1,45 m', 'Open bovenkant; volgens de fabrikant in twee minuten opgezet'],
+            ['[Mobiele watertank (Flextanker)](/producten/mobiel-en-calamiteiten/mobiele-watertanks/exflo-flextanker/)', '500 tot 10.000 liter', 'Op een aanhanger, pick-up of oplegger', 'Om water zelf te vervoeren']
+          ],
+          note: 'Afmetingen volgens de fabrikant. Geschiktheid voor gechloreerd water stemmen we af met de fabrikant. Vermeld in uw aanvraag dat het om zwembadwater gaat.'
+        },
+        after: ['Is uw zwembad groter dan één tank, dan kunt u meerdere tanks naast elkaar zetten. Alle tanks voor water op locatie vergelijkt u bij [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
+        image: { src: IMG + 'hydronion.jpg', alt: 'Open zelfdragende watertank tijdens een oefening van de brandweer', caption: 'Een open tank staat er in een paar minuten.' }
+      },
+      {
+        h: 'Zwembad leegmaken of verversen',
+        p: [
+          'Wilt u het water na onderhoud opnieuw gebruiken? Pomp het in een tank en na het onderhoud weer terug. Laat de waterkwaliteit controleren voordat u het zwembad weer gebruikt.',
+          'Zet de tank op een vlakke, stevige ondergrond zonder scherpe stenen. Houd er rekening mee dat een gevulde tank zwaar is: elke m³ water weegt 1.000 kg.'
+        ]
+      },
+      {
+        h: 'Zwembad vullen: met een tankwagen of uit de kraan',
+        p: [
+          'Wij leveren geen water en hebben geen tankwagen. Wilt u uw zwembad laten vullen met een tankwagen, vraag dan een waterleverancier of uw drinkwaterbedrijf naar de mogelijkheden.',
+          'Waar een flexibele tank wel helpt: met een mobiele watertank op uw eigen aanhanger vervoert u zelf 500 tot 10.000 liter water. En heeft u het oude water in een tank bewaard, dan kunt u het na controle terugpompen.'
+        ]
+      },
+      {
+        h: 'Water lozen: vraag het eerst na',
+        p: ['Mag zwembadwater in het riool, in een sloot of in de bodem? Welke regels daarvoor gelden, bepaalt uw gemeente of het waterschap. Vraag het na voordat u het zwembad leegpompt.']
+      },
+      {
+        h: 'Zo pakt u het aan',
+        steps: [
+          { t: 'Reken de inhoud uit', d: 'Lengte × breedte × gemiddelde diepte in meters geeft de inhoud in m³.' },
+          { t: 'Kies de tank en de plek', d: 'Meet de ruimte die u heeft. De tabel hierboven geeft de afmetingen per tank.' },
+          { t: 'Maak de ondergrond klaar', d: 'Vlak en stevig, zonder stenen of scherpe delen. Een zandbed of een beschermmat onder de tank helpt.' },
+          { t: 'Regel een pomp en slangen', d: 'Controleer welke koppeling uw pomp heeft. De buffertank heeft Storz 75 (inlaat) en Storz 52 (uitlaat), de open tank Storz 110.' },
+          { t: 'Opruimen', d: 'Leeg maken, laten drogen en opvouwen. Zo is de tank klaar voor de volgende keer.' }
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Kunnen jullie mijn zwembad vullen met een tankwagen?', a: 'Nee. Wij leveren geen water en hebben geen tankwagen. Wij leveren flexibele tanks waarin u water tijdelijk bewaart. Voor vullen met een tankwagen kunt u een waterleverancier of uw drinkwaterbedrijf vragen.' },
+      { q: 'Kan gechloreerd zwembadwater in een flexibele tank?', a: 'Geschiktheid voor gechloreerd water stemmen we af met de fabrikant. Vermeld in uw aanvraag dat het om zwembadwater gaat.' },
+      { q: 'Hoe groot moet de tank zijn?', a: 'Reken lengte × breedte × gemiddelde diepte van het zwembad in meters. Dat is de inhoud in m³. Een flexibele buffertank is er van 10 tot 250 m³.' },
+      { q: 'Mag ik zwembadwater lozen op het riool of in de sloot?', a: 'Dat bepaalt uw gemeente of het waterschap. Vraag het na voordat u het zwembad leegpompt.' },
+      { q: 'Kan ik de tank daarna opvouwen?', a: 'Ja. Maak hem leeg, laat hem drogen en vouw hem op. Zo is hij klaar voor de volgende keer.' }
+    ],
+    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks'],
+    products: ['waterbase-r-retentietank', 'waterbase-r-30000', 'exflo-hydronion'],
     sources: []
   }
 ];

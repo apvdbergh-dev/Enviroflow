@@ -41,7 +41,9 @@ const L = {
   verplicht: '/kennisbank/wanneer-is-een-lekbak-verplicht/',
   ibcMaten: '/kennisbank/ibc-afmetingen/',
   brandstofArtikel: '/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/',
-  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/'
+  wateropslag: '/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/',
+  zwembad: '/kennisbank/zwembadwater-tijdelijk-opslaan/',
+  fuelbase: '/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/'
 };
 const UPDATED = '2026-10-17';
 
@@ -603,7 +605,7 @@ export default [
             ['Drinking water', `[Waterbase D Plus](${L.drinkwater})`, '500 litres to 200 m³'],
             ['Rainwater and process water', `[Waterbase R](${L.buffer})`, '10 to 250 m³'],
             ['Waste water', `[Waterbase W](${L.afvalwater})`, '10 to 250 m³'],
-            ['Diesel and heating oil', `[Fuelbase XSD](${L.brandstof})`, '200, 500 or 900 litres'],
+            ['Diesel and heating oil', `[Flexible fuel tank Fuelbase XSD](${L.fuelbase})`, '200, 500 or 900 litres'],
             ['Liquid manure and digestate', `[Farmer type S](${L.mest})`, '50 to 300 m³'],
             ['UAN and liquid fertiliser', `[Farmer type U](${L.uan})`, '10 to 265 m³'],
             ['A lot of water fast, open top', `[Hydronion](${L.open})`, '5,000 to 25,000 litres']
@@ -671,7 +673,8 @@ export default [
           '**Events:** water for a few days, for example for cleaning or to limit dust on the site. Water for drinking only from a drinking water tank.',
           '**Agriculture:** collecting and reusing rainwater in a buffer tank, or a fire water supply on the farm.',
           '**Fire water:** temporarily with an open tank, or for longer with a [fire water tank](' + L.brandwater + ') that stays usable in winter.',
-          '**Outage or drought:** if the water supply fails, a tank collects and holds water temporarily.'
+          '**Outage or drought:** if the water supply fails, a tank collects and holds water temporarily.',
+          '**Swimming pool:** keeping water temporarily when emptying or changing a pool. Read more in [storing swimming pool water temporarily](' + L.zwembad + ').'
         ]
       },
       {
@@ -711,6 +714,7 @@ export default [
       {
         h: 'Drinking water: only in a drinking water tank',
         p: ['For drinking water, use a separate tank made of a material suitable for contact with drinking water. According to the manufacturer, the Waterbase D Plus has a Polish PZH certificate and is made of fabric conforming to BS 6920 with a British WRAS certificate. These are not Dutch approvals; check which requirements apply to your situation.'],
+        after: [`See the [drinking water tank for short projects](${L.drinkwater}): from 500 litres to 200 m³.`],
         callout: { t: 'Good to know', d: 'According to the manufacturer, drinking water from a flexible tank must be used within 24 to 48 hours at 20 °C. After that, bacteria can grow quickly.' },
         image: { src: IMG + 'waterbase-d-plus-2.jpg', alt: 'Filled flexible drinking water tank (Waterbase D Plus) on a lawn', caption: 'Keep drinking water only in a tank intended for it.' }
       }
@@ -732,14 +736,14 @@ export default [
     slug: 'bluswatervoorziening-met-een-flexibele-tank',
     kicker: 'Fire safety',
     title: 'Arranging a fire water supply with a flexible fire water tank',
-    seoTitle: 'Fire water tank: arranging a fire water supply | EnviroFlow',
+    seoTitle: 'Arranging a fire water supply: requirements and tips | EnviroFlow',
     description: 'Not enough fire water at your location? Who sets the requirements, how a flexible fire water tank works, which sizes are available and how it stays frost-free.',
     updated: UPDATED,
     image: { src: IMG + 'waterbase-f-2.jpg', alt: 'Flexible fire water tank next to a commercial building' },
     intro: 'Not every location has enough fire water from the mains or from open water nearby. Think of a business on the edge of the network, a farm in the countryside or a temporary construction site. The fire service may then ask for your own fire water supply. A flexible fire water tank is a quick way to arrange it.',
     takeaways: [
       'The fire service or safety region advises on how much fire water is needed.',
-      'A flexible fire water tank is available from 50 to 300 m³.',
+      `A [flexible fire water tank](${L.brandwater}) is available from 50 to 300 m³.`,
       'Heating mats with sensors and insulation keep the water liquid in winter too.',
       'For temporary fire water, an open tank is set up within minutes.'
     ],
@@ -802,17 +806,18 @@ export default [
   {
     slug: 'mest-en-uan-flexibel-opslaan',
     kicker: 'Agriculture',
-    title: 'Manure bag or UAN tank: extra storage without building',
-    seoTitle: 'Manure bag and flexible manure storage: rules, sizes and tips | EnviroFlow',
-    description: 'Need extra storage for liquid manure, digestate or UAN? How a manure bag works, which sizes are available and which Dutch rules apply to the liner and leak-tightness.',
-    updated: UPDATED,
+    title: 'Extra manure storage without building: rules and tips',
+    seoTitle: 'Extra manure storage: rules for basin and liner | EnviroFlow',
+    description: 'Need extra storage for slurry, digestate or UAN? Which Dutch rules apply to a manure basin and its liner (with official source), and what to look out for.',
+    published: UPDATED,
+    updated: '2026-12-03',
     image: { src: IMG + 'farmer-s-2.jpg', alt: 'Manure bag next to a field, with a tractor and slurry tanker in the background' },
     intro: 'In the Netherlands, liquid manure may not be spread in autumn and winter. Storage has to bridge those months, and the pit or basin often turns out to be too small. A flexible manure bag gives extra space, even where building is not possible or takes too long.',
     takeaways: [
-      'A manure bag offers 50 to 300 m³ of extra storage, without construction work.',
+      `A [manure bag](${L.mest}) offers 50 to 300 m³ of extra storage, without construction work.`,
       'The bag is closed, which according to the manufacturer limits gas and odour emissions.',
       'For manure basins in the Netherlands, the liner must be certified and the basin must be leak-tight.',
-      'For UAN and liquid fertiliser there is a separate tank of 10 to 265 m³.'
+      `For UAN and liquid fertiliser there is a separate [liquid fertiliser tank](${L.uan}) of 10 to 265 m³.`
     ],
     sections: [
       {
@@ -827,26 +832,22 @@ export default [
       {
         h: 'How a manure bag works',
         p: ['A manure bag is a closed, flexible tank made of lacquered, PVC-coated fabric of 1,300 g/m². According to the manufacturer, the fabric is specifically intended for contact with natural fertilisers and digestate. You fill and empty the bag via a 5" slide valve with lever: one for 50 m³, two from 100 m³. The bag has no mixer.'],
-        table: {
-          head: ['Capacity', 'Dimensions (l × w)'],
-          rows: [['50 m³', '8.78 × 7.20 m'], ['100 m³', '11.74 × 8.60 m'], ['150 m³', '14.70 × 9.40 m'], ['200 m³', '14.70 × 12.10 m'], ['250 m³', '17.67 × 12.50 m'], ['300 m³', '20.64 × 12.65 m']]
-        },
-        after: ['According to the manufacturer, the material withstands temperatures from −30 °C to +70 °C. There is a 10-year manufacturer’s warranty on leak-tightness.']
+        after: [`All sizes and dimensions are listed with the [manure bag for slurry and digestate](${L.mest}).`, 'According to the manufacturer, the material withstands temperatures from −30 °C to +70 °C. There is a 10-year manufacturer’s warranty on leak-tightness.']
       },
       {
         h: 'Which rules apply?',
         p: ['In the Netherlands, the rules for storing liquid manure, digestate or liquid fraction in a manure basin are in section 4.86 of the Activities (Living Environment) Decree (Bal). For the soil, it comes down to this:'],
         list: [
-          'The basin must be leak-tight, including the filling and emptying connections.',
+          'The basin must be leak-tight, and the connections for filling, draining and stirring as far as possible too.',
           'The liner must be certified according to one of the assessment guidelines BRL-K519, BRL-K537, BRL-K538, BRL-K546 or BRL-1149. Certified liner carries a stamp with the code MB.',
           'Since 1 January 2024 there is no longer an inspection obligation. You must, however, check the basin yourself regularly for damage.',
-          'Large manure storage, more than 750 m² or 2,500 m³ of liquid manure, requires an environmental permit.'
+          'Large manure storage, more than 750 m² or 2,500 m³ of liquid manure, requires an environmental permit, unless the storage already falls under the livestock farm permit.'
         ],
         callout: { t: 'Our advice', d: 'Whether and how these rules apply to your manure bag depends on your business and the location. Check with your municipality or environmental agency. Ask for the liner certificate of any manure bag. We will find it out for you.' }
       },
       {
         h: 'UAN and liquid fertiliser',
-        p: [`For UAN and other liquid mineral fertilisers there is a separate [flexible UAN tank](${L.uan}) of 10 to 265 m³. According to the manufacturer, it is suitable for fertilisers with a pH of 3 to 10 and an alcohol content below 4%. The manufacturer recommends placing the tank in an additional containment membrane; this is available as a second tank wall.`],
+        p: [`For UAN and other liquid mineral fertilisers there is a separate [liquid fertiliser tank](${L.uan}) of 10 to 265 m³. According to the manufacturer, it is suitable for fertilisers with a pH of 3 to 10 and an alcohol content below 4%. The manufacturer recommends placing the tank in an additional containment membrane; this is available as a second tank wall.`],
         image: { src: IMG + 'farmer-u-2.jpg', alt: 'Flexible UAN tank in a containment membrane', caption: 'A UAN tank in a containment membrane as a second tank wall.' }
       },
       {
@@ -863,7 +864,7 @@ export default [
       { q: 'Does a manure bag need to be inspected?', a: 'Since 1 January 2024, there has been no inspection obligation for manure basins in the Netherlands. The basin must still be leak-tight and you must check it yourself regularly.' },
       { q: 'How long does a manure bag last?', a: 'The manufacturer gives a 10-year warranty on leak-tightness. The actual service life depends on use and sun exposure.' },
       { q: 'Can I move a manure bag?', a: 'Yes. When empty, the bag can be folded and used again in another location.' },
-      { q: 'Do I need a permit?', a: 'Large manure storage (more than 750 m² or 2,500 m³) requires an environmental permit. For smaller storage it depends on your situation; check with your municipality.' }
+      { q: 'Do I need a permit?', a: 'According to IPLO, large manure storage (more than 750 m² or 2,500 m³) requires an environmental permit, unless the storage already falls under the livestock farm permit. For smaller storage it depends on your situation: check which rules apply to your farm with your municipality.' }
     ],
     categories: ['mest-en-slurrytanks', 'uan-tanks'],
     products: ['farmer-s-mestzak', 'farmer-u-uan-tank'],
@@ -903,7 +904,7 @@ export default [
           head: ['Capacity', 'Dimensions (l × w)', 'Minimum containment (110%)'],
           rows: [['200 litres', '1.89 × 0.80 m', '220 litres'], ['500 litres', '1.89 × 1.40 m', '550 litres'], ['900 litres', '1.89 × 1.90 m', '990 litres']]
         },
-        after: [`See the [flexible fuel tank for diesel](${L.brandstof}) and the [flexible spill trays](${L.opvang}) to place it in.`],
+        after: [`See the [flexible fuel tank](${L.fuelbase}) and the [flexible spill trays](${L.opvang}) to place it in.`],
         callout: { t: 'Please note', d: 'The spill tray must not only hold enough litres; the tank must also fit in it comfortably. We will agree the right size with you.' }
       },
       {
@@ -1000,6 +1001,92 @@ export default [
     ],
     categories: ['mobiele-waterkeringen'],
     products: ['exflooder-22', 'exflooder-46', 'exflooder-94'],
+    sources: []
+  },
+  {
+    slug: 'zwembadwater-tijdelijk-opslaan',
+    kicker: 'Water',
+    title: 'Storing swimming pool water temporarily when emptying, changing or filling',
+    seoTitle: 'Filling or emptying a pool: storing water temporarily | EnviroFlow',
+    description: 'Emptying, changing or filling a swimming pool with a tanker? How to keep water temporarily in a flexible tank. We supply tanks, not water or a tanker.',
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    image: { src: IMG + 'waterbase-r.jpg', alt: 'Filled flexible buffer tank next to a brick building' },
+    intro: 'Does an (outdoor) swimming pool need to be emptied for maintenance, or do you want to change the water? With a flexible water tank you keep the water temporarily instead of letting it run away straight away. We supply those tanks; we do not supply water or a tanker.',
+    cta: [{ label: 'Request a quote', href: '/offerte-aanvragen/?categorie=Pool%20water%20storage' }, { label: 'Which tank fits?', href: '#which-tank-fits' }],
+    takeaways: [
+      'First work out how much water there is: length × width × average depth gives the volume in m³.',
+      'A flexible buffer tank holds 10 to 250 m³ and lies low: at most 1.4 m high.',
+      'We do not supply water and have no tanker. For filling with a tanker, ask a water supplier.',
+      'May the water go into the sewer or a ditch? That is decided by your municipality or the water authority.'
+    ],
+    sections: [
+      {
+        h: 'How much water is in your pool?',
+        p: ['Multiply the length, the width and the average depth in metres. That gives the volume in m³. One m³ is 1,000 litres and weighs 1,000 kg.'],
+        table: {
+          head: ['Pool', 'Volume', 'In litres'],
+          rows: [
+            ['8 × 4 m, average 1.40 m deep', '44.8 m³', '44,800 litres'],
+            ['10 × 5 m, average 1.50 m deep', '75 m³', '75,000 litres'],
+            ['12 × 6 m, average 1.60 m deep', '115.2 m³', '115,200 litres']
+          ],
+          note: 'Worked examples. Measure your own pool.'
+        }
+      },
+      {
+        h: 'Which tank fits?',
+        table: {
+          head: ['Tank', 'Capacity', 'Dimensions', 'Good to know'],
+          rows: [
+            ['[Buffer tank (Waterbase R)](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-retentietank/)', '10 to 250 m³', '6.50 × 2.90 m (10 m³) to 18.50 × 11.80 m (250 m³)', 'Closed; lies low, at most 1.4 m high'],
+            ['[Industrial water tank 30,000 litres](/producten/flexibele-tanks/industriele-water-en-buffertanks/waterbase-r-30000/)', '30 m³', '8.78 × 4.95 m', 'For industrial water, dirty water and rainwater; not drinking water'],
+            ['[Open tank (Hydronion)](/producten/mobiel-en-calamiteiten/open-zelfdragende-tanks/exflo-hydronion/)', '5,000 to 25,000 litres', '2.90 × 2.45 × 1.10 m to 5.00 × 4.20 × 1.45 m', 'Open top; set up in two minutes according to the manufacturer'],
+            ['[Mobile water tank (Flextanker)](/producten/mobiel-en-calamiteiten/mobiele-watertanks/exflo-flextanker/)', '500 to 10,000 litres', 'On a trailer, pick-up or semi-trailer', 'To transport water yourself']
+          ],
+          note: 'Dimensions according to the manufacturer. Suitability for chlorinated water is agreed with the manufacturer. State in your request that it concerns pool water.'
+        },
+        after: ['If your pool holds more than one tank, you can place several tanks side by side. All tanks for water on location are compared under [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
+        image: { src: IMG + 'hydronion.jpg', alt: 'Open self-supporting water tank during a fire service exercise', caption: 'An open tank is up in a few minutes.' }
+      },
+      {
+        h: 'Emptying or changing the pool water',
+        p: [
+          'Want to reuse the water after maintenance? Pump it into a tank and back again afterwards. Have the water quality checked before you use the pool again.',
+          'Place the tank on a level, firm surface without sharp stones. Keep in mind that a full tank is heavy: every m³ of water weighs 1,000 kg.'
+        ]
+      },
+      {
+        h: 'Filling the pool: with a tanker or from the tap',
+        p: [
+          'We do not supply water and have no tanker. If you want your pool filled by a tanker, ask a water supplier or your drinking water company about the options.',
+          'Where a flexible tank does help: with a mobile water tank on your own trailer you transport 500 to 10,000 litres of water yourself. And if you kept the old water in a tank, you can pump it back after it has been checked.'
+        ]
+      },
+      {
+        h: 'Discharging water: ask first',
+        p: ['May pool water go into the sewer, a ditch or the ground? The rules for that are set by your municipality or the water authority. Ask before you pump the pool empty.']
+      },
+      {
+        h: 'How to go about it',
+        steps: [
+          { t: 'Work out the volume', d: 'Length × width × average depth in metres gives the volume in m³.' },
+          { t: 'Choose the tank and the location', d: 'Measure the space you have. The table above gives the dimensions per tank.' },
+          { t: 'Prepare the ground', d: 'Level and firm, without stones or sharp objects. A sand bed or a protective mat under the tank helps.' },
+          { t: 'Arrange a pump and hoses', d: 'Check which coupling your pump has. The buffer tank has Storz 75 (inlet) and Storz 52 (outlet), the open tank Storz 110.' },
+          { t: 'Clear up', d: 'Empty, let dry and fold up. That way the tank is ready for the next time.' }
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Can you fill my pool with a tanker?', a: 'No. We do not supply water and have no tanker. We supply flexible tanks in which you keep water temporarily. For filling with a tanker, ask a water supplier or your drinking water company.' },
+      { q: 'Can chlorinated pool water go into a flexible tank?', a: 'Suitability for chlorinated water is agreed with the manufacturer. State in your request that it concerns pool water.' },
+      { q: 'How big does the tank need to be?', a: 'Calculate length × width × average depth of the pool in metres. That is the volume in m³. A flexible buffer tank is available from 10 to 250 m³.' },
+      { q: 'May I discharge pool water into the sewer or a ditch?', a: 'That is decided by your municipality or the water authority. Ask before you pump the pool empty.' },
+      { q: 'Can I fold the tank up afterwards?', a: 'Yes. Empty it, let it dry and fold it up. That way it is ready for the next time.' }
+    ],
+    categories: ['industriele-water-en-buffertanks', 'open-zelfdragende-tanks', 'mobiele-watertanks'],
+    products: ['waterbase-r-retentietank', 'waterbase-r-30000', 'exflo-hydronion'],
     sources: []
   }
 ];

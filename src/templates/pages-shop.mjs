@@ -1,6 +1,7 @@
 // Home, productoverzichten, productpagina's, winkelwagen, checkout, formulieren en keuzehulp.
 import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl, inclVat } from './ui.mjs';
 import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
+import { leadDays, isoDateIn } from '../lib/catalog-core.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
 
 
@@ -394,7 +395,8 @@ export function categoryPage(c, ctx) {
   const fill = (x) => String(x || '').replace('{aantal}', list.length).replace('{vanafprijs}', priced.length ? fmtEUR(Math.min(...priced.map((p) => p.price))) : '');
   const crumbs = [{ name: 'Home', url: '/' }, { name: T('Producten', 'Products'), url: '/producten/' }, { name: g.name, url: urls.group(g) }, { name: c.name, url: urls.category(c) }];
   // Knoppen bovenaan: direct naar de maten en prijzen (als er online te bestellen is) en een offerte aanvragen.
-  const sizesHtml = c.isCustom ? '' : sizeTableBlock(c, list, ctx) + variantsBlock(c, list, ctx);
+  // Staat de maattabel al in het blok onder de kop (category-guides: top.table), dan niet nog een keer onderaan.
+  const sizesHtml = c.isCustom ? '' : sizeTableBlock(c, list, ctx) + (guide?.top?.table ? '' : variantsBlock(c, list, ctx));
   const canOrder = sizesHtml && list.some((p) => isOrderable(p));
   const quoteHref = `/offerte-aanvragen/?categorie=${encodeURIComponent(c.name)}`;
   const buttons = c.isCustom
@@ -407,7 +409,7 @@ export function categoryPage(c, ctx) {
     if (!p || !hasRealPrice(p)) throw new Error(`Onbekende prijsverwijzing ${m}`);
     return `<span data-price-excl="${p.price}">${fmtEUR(p.price)}</span>`;
   }).replace(/\{btw\}/g, `<span data-vat-label>${ctx.t.pricesExcl}</span>`);
-  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}${guide.top.cta ? `<div class="btn-row"><a class="btn btn--primary" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a><a class="btn btn--ghost" href="#h-maten">${T('Alle maten en prijzen', 'All sizes and prices')}</a></div>` : ''}</div></section>` : '';
+  const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}${guide.top.cta ? `<div class="btn-row"><a class="btn btn--primary" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a>${guide.top.cta === 'offerte' ? '' : `<a class="btn btn--ghost" href="#h-maten">${T('Alle maten en prijzen', 'All sizes and prices')}</a>`}</div>` : ''}</div></section>` : '';
   const head = `<section class="page-head"><div class="container page-head__grid"><div>
     <p class="eyebrow">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
     ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(fillPrices(p, ctx))}</p>${i === 0 ? `<div class="btn-row">${buttons}</div>` : ''}`).join('')}
@@ -431,6 +433,7 @@ export function categoryPage(c, ctx) {
 }
 
 /* ================================================================ PRODUCT */
+const fmtLongDate = (iso) => new Intl.DateTimeFormat(T('nl-NL', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 const SPEC_LABELS = () => [
   ['afmetingen', T('Afmetingen', 'Dimensions')], ['capaciteit', T('Capaciteit', 'Capacity')], ['materiaal', T('Materiaal', 'Material')], ['gewicht', T('Gewicht', 'Weight')],
   ['aansluitingen', T('Aansluitingen', 'Connections')], ['temperatuurbereik', T('Temperatuurbereik', 'Temperature range')], ['chemischeBestendigheid', T('Chemische bestendigheid', 'Chemical resistance')],
@@ -471,9 +474,13 @@ function compareBlock(c) {
 }
 
 // Link vanaf de productpagina naar de hoofdpagina van het onderwerp (één hoofdpagina per zoekvraag).
-const WATER_CATS = ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks', 'drinkwatertanks'];
+const WATER_CATS = ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks'];
 function hubLink(c) {
   if (c.id === 'flexibele-opvangbakken') return `<p>${T('Alle maten, prijzen en de uitleg over de 110%-regel vindt u op de pagina', 'All sizes, prices and the explanation of the 110% rule are on the page')} <a href="/flexibele-lekbak/">${T("lekbak voor IBC's en vaten", 'spill tray for IBCs and drums')}</a>.</p>`;
+  if (c.id === 'drinkwatertanks') return `<p>${T('Uitleg, tips en veelgestelde vragen vindt u op de pagina', 'Explanation, tips and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/drinkwatertanks/">${T('drinkwatertank voor korte projecten', 'drinking water tank for short projects')}</a>. ${T('Alle tanks voor water op locatie vergelijkt u bij', 'All tanks for water on location are compared under')} <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">${T('tijdelijke wateropslag', 'temporary water storage')}</a>.</p>`;
+  if (c.id === 'brandwatertanks') return `<p>${T('Uitleg en veelgestelde vragen vindt u op de pagina', 'Explanation and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/brandwatertanks/">${T('flexibele bluswatertank', 'flexible fire water tank')}</a>. ${T('Hoe u een bluswatervoorziening regelt, leest u in', 'How to arrange a fire water supply is explained in')} <a href="/kennisbank/bluswatervoorziening-met-een-flexibele-tank/">${T('bluswatervoorziening regelen', 'arranging a fire water supply')}</a>.</p>`;
+  if (c.id === 'mest-en-slurrytanks') return `<p>${T('Alle maten, de regels voor mestopslag (met bron) en veelgestelde vragen vindt u op de pagina', 'All sizes, the rules for manure storage (with source) and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/mest-en-slurrytanks/">${T('mestzak voor drijfmest en digestaat', 'manure bag for slurry and digestate')}</a>.</p>`;
+  if (c.id === 'uan-tanks') return `<p>${T('Alle maten en veelgestelde vragen vindt u op de pagina', 'All sizes and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/uan-tanks/">${T('vloeibare meststoftank', 'liquid fertiliser tank')}</a>.</p>`;
   if (WATER_CATS.includes(c.id)) return `<p>${T('Welke tank past bij uw situatie? Vergelijk alle tanks voor', 'Which tank suits your situation? Compare all tanks for')} <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">${T('tijdelijke wateropslag', 'temporary water storage')}</a>.</p>`;
   return '';
 }
@@ -508,6 +515,7 @@ export function productPage(p, ctx) {
       ${priceBlock(p, t, 'price--lg', site.vatRate)}
       <ul class="buybox__meta">
         <li>${icon('truck')}${p.leadTime ? esc(p.leadTime) : t.leadTimeOnRequest}</li>
+        ${orderable && leadDays(p) ? `<li>${icon('check')}<span>${T('Verwachte verzending rond', 'Expected dispatch around')} <time data-ship-days="${leadDays(p)}" datetime="${isoDateIn(leadDays(p))}">${fmtLongDate(isoDateIn(leadDays(p)))}</time></span></li>` : ''}
         ${p.stock ? `<li>${icon('check')}${esc(p.stock)}</li>` : ''}
         ${p.sku ? `<li>${T('Artikelnummer', 'Item number')}: ${esc(p.sku)}</li>` : ''}
       </ul>

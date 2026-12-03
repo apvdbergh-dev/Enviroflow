@@ -304,11 +304,11 @@
       "popular": true,
       "image": "Flexibele brandwatertank naast een bedrijfspand",
       "short": "Flexibele brandwatertanks (Waterbase F) als bluswatervoorziening.",
-      "seoTitle": "Bluswatertank & brandwatertank (flexibel, 50–300 m³) | EnviroFlow",
-      "seoDescription": "Flexibele brandwatertanks (Waterbase F) als bluswatervoorziening voor bedrijven, agrarische locaties en bouwprojecten. Prijs op aanvraag.",
+      "seoTitle": "Bluswatertank (flexibel, 50 tot 300 m³) | EnviroFlow",
+      "seoDescription": "Flexibele bluswatertank (Waterbase F) van 50 tot 300 m³ als bluswatervoorziening, ook in de winter. Inhoud en aansluitingen stemt u af met de brandweer.",
       "intro": [
-        "Niet elke locatie heeft voldoende bluswater uit het waterleidingnet of uit open water in de buurt. Een brandwatertank zorgt voor een vaste voorraad bluswater op uw terrein.",
-        "Een flexibele bluswatertank is een alternatief voor een betonnen of stalen reservoir. Welke inhoud en aansluitingen nodig zijn, stemt u af met de brandweer of veiligheidsregio."
+        "Een flexibele bluswatertank geeft een vaste voorraad bluswater op uw terrein, zonder betonnen of stalen reservoir. De Waterbase F is er van 50 tot 300 m³; verwarmingsmatten en isolatie houden het water ook bij vorst bruikbaar. Welke inhoud en aansluitingen nodig zijn, stemt u af met de brandweer of veiligheidsregio.",
+        "De prijs hangt af van de inhoud, de aansluitingen en de toebehoren: u ontvangt een offerte."
       ],
       "applications": [
         "Bluswatervoorziening bij bedrijven en bedrijventerreinen",
@@ -347,7 +347,7 @@
         }
       ],
       "imageSrc": "/assets/img/producten/waterbase-f-2.jpg",
-      "h1": "Brandwatertanks en bluswatertanks",
+      "h1": "Flexibele bluswatertank van 50 tot 300 m³",
       "productPage": {
         "videos": [],
         "photos": [],
@@ -389,10 +389,11 @@
       "popular": true,
       "image": "Flexibele drinkwatertank op locatie",
       "short": "Flexibele drinkwatertanks van TPU (Waterbase D Plus).",
-      "seoTitle": "Flexibele drinkwatertank | Waterbase D Plus | EnviroFlow",
-      "seoDescription": "Flexibele drinkwatertanks van TPU (Waterbase D Plus) voor tijdelijke en noodvoorziening van drinkwater.",
+      "seoTitle": "Flexibele drinkwatertank voor korte projecten | EnviroFlow",
+      "seoDescription": "Drinkwatertank voor korte projecten, evenementen en storingen: de Waterbase D Plus van 500 liter tot 200 m³, tot 5.000 liter onder 35 kg. Prijs op aanvraag.",
       "intro": [
-        "Op locaties zonder (voldoende) waterleiding, bij storingen of tijdens evenementen is een tijdelijke drinkwatervoorraad nodig. Een flexibele drinkwatertank is snel geplaatst en neemt leeg weinig ruimte in."
+        "Voor drinkwater op locatie bij korte projecten, evenementen of een storing is er de Waterbase D Plus: een flexibele drinkwatertank van 500 liter tot 200 m³. Modellen tot 5.000 liter wegen minder dan 35 kg en passen leeg en opgevouwen in de kofferbak van een personenauto. Let op: de tank heeft een Pools PZH-certificaat en weefsel met een Brits WRAS-certificaat. Dat zijn geen Nederlandse goedkeuringen.",
+        "Tip: gebruik het water op tijd. Volgens de fabrikant moet drinkwater uit een flexibele tank bij 20 °C binnen 24 tot 48 uur worden gebruikt."
       ],
       "applications": [
         "Tijdelijke drinkwatervoorziening",
@@ -422,7 +423,7 @@
         }
       ],
       "imageSrc": "/assets/img/producten/waterbase-d-plus-2.jpg",
-      "h1": "Flexibele drinkwatertanks"
+      "h1": "Flexibele drinkwatertank voor korte projecten"
     },
     {
       "id": "industriele-water-en-buffertanks",
@@ -512,7 +513,7 @@
       "popular": true,
       "image": "Fuelbase brandstoftank",
       "short": "Flexibele brandstoftanks (Fuelbase) voor diesel en verwarmingsolie.",
-      "seoTitle": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter) | EnviroFlow",
+      "seoTitle": "Brandstoftanks voor diesel en verwarmingsolie | EnviroFlow",
       "seoDescription": "Flexibele brandstoftank (Fuelbase XSD) van 200, 500 of 900 liter voor tijdelijke opslag van diesel en verwarmingsolie op locatie. Prijs op aanvraag.",
       "intro": [
         "Op afgelegen projecten, bij noodstroom of tijdelijke installaties moet brandstof dicht bij het gebruik worden opgeslagen. Een flexibele brandstoftank is licht te vervoeren en snel geplaatst.",
@@ -542,7 +543,7 @@
         }
       ],
       "imageSrc": "/assets/img/producten/fuelbase-2.jpg",
-      "h1": "Flexibele brandstoftank voor diesel (200, 500 en 900 liter)"
+      "h1": "Brandstoftanks voor diesel en verwarmingsolie"
     },
     {
       "id": "uan-tanks",
@@ -552,37 +553,27 @@
       "menuName": "UAN-tanks / vloeibare meststoffen",
       "active": true,
       "popular": false,
-      "image": "UAN-tank op een agrarisch bedrijf",
+      "image": "Tank voor vloeibare meststoffen (UAN) in een opvangmembraan op een agrarisch bedrijf",
       "short": "Flexibele opslag van UAN en andere vloeibare meststoffen.",
-      "seoTitle": "UAN-tank & opslag vloeibare kunstmest | EnviroFlow",
-      "seoDescription": "Flexibele UAN-tanks voor de opslag van vloeibare meststoffen op het agrarisch bedrijf. Prijs op aanvraag.",
+      "seoTitle": "Vloeibare meststoftank (UAN) van 10 tot 265 m³ | EnviroFlow",
+      "seoDescription": "Opslag van vloeibare meststoffen zoals UAN: flexibele tank van 10 tot 265 m³, bestand tegen vorst tot −30 °C. Maten, tips en offerte aanvragen.",
       "intro": [
-        "Vloeibare meststoffen zoals UAN koopt u vaak in grotere hoeveelheden in. Een flexibele UAN-tank biedt opslag op het erf zonder vaste bouwwerken."
+        "Voor de opslag van vloeibare meststoffen zoals UAN is er een flexibele tank van 10 tot 265 m³: de Farmer type U. Volgens de fabrikant is hij geschikt voor vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%. Hij staat op vrijwel elke vlakke ondergrond, zonder vaste bouwwerken."
       ],
       "applications": [
         "Opslag van UAN op het agrarisch bedrijf",
         "Opslag van andere vloeibare meststoffen"
       ],
       "faq": [
-        {
-          "q": "Welke maten UAN-tanks zijn er?",
-          "a": "De Farmer type U is er in dertien maten van 10 tot 265 m³: van 5,81 × 3,20 m (10 m³) tot 17,67 × 14,80 m (265 m³). Vanaf 100 m³ heeft de tank een extra vulaansluiting."
-        },
-        {
-          "q": "Welke meststoffen mogen erin?",
-          "a": "UAN en andere vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%."
-        },
-        {
-          "q": "Is een opvangmembraan nodig?",
-          "a": "De fabrikant adviseert de tank in een extra opvangmembraan te plaatsen, als tweede tankwand. Dat membraan is optioneel leverbaar."
-        },
-        {
-          "q": "Kan de tank buiten staan bij vorst?",
-          "a": "Ja. Volgens de fabrikant is het gelakte, UV-bestendige PVC-weefsel van 1.300 g/m² bestand tegen vorst tot −30 °C."
-        }
+        { "q": "Welke maten UAN-tanks zijn er?", "a": "De Farmer type U is er in dertien maten van 10 tot 265 m³: van 5,81 × 3,20 m (10 m³) tot 17,67 × 14,80 m (265 m³). Vanaf 100 m³ heeft de tank een extra vulaansluiting." },
+        { "q": "Welke meststoffen mogen erin?", "a": "UAN en andere vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%." },
+        { "q": "Wat kost een tank voor vloeibare meststoffen?", "a": "De prijs hangt af van de maat en de uitvoering, bijvoorbeeld met of zonder opvangmembraan. Vraag een offerte aan, dan krijgt u een prijs voor uw situatie." },
+        { "q": "Is een opvangmembraan nodig?", "a": "De fabrikant adviseert de tank in een extra opvangmembraan te plaatsen, als tweede tankwand. Dat membraan is optioneel leverbaar." },
+        { "q": "Kan de tank buiten staan bij vorst?", "a": "Ja. Volgens de fabrikant is het gelakte, UV-bestendige PVC-weefsel van 1.300 g/m² bestand tegen vorst tot −30 °C." },
+        { "q": "Mag ik zelf een UAN-tank op het erf zetten?", "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Wij denken graag mee over de plek en de maat." }
       ],
       "imageSrc": "/assets/img/producten/farmer-u.jpg",
-      "h1": "UAN-tanks voor vloeibare meststoffen"
+      "h1": "Vloeibare meststoftank voor UAN en vloeibare kunstmest"
     },
     {
       "id": "mest-en-slurrytanks",
@@ -592,13 +583,13 @@
       "menuName": "Mest- en slurrytanks",
       "active": true,
       "popular": true,
-      "image": "Mestzak op een agrarisch bedrijf",
+      "image": "Gevulde mestzak naast een stal op een agrarisch bedrijf",
       "short": "Flexibele mestzakken en slurrytanks voor extra opslagcapaciteit.",
-      "seoTitle": "Mestzak & flexibele mestopslag (50–300 m³) | EnviroFlow",
-      "seoDescription": "Flexibele mesttanks en mestzakken voor extra opslagcapaciteit voor drijfmest en slurry. Prijs op aanvraag.",
+      "seoTitle": "Mestzak voor drijfmest en digestaat (50–300 m³) | EnviroFlow",
+      "seoDescription": "Mestzak kopen? Flexibele mestzakken van 50 tot 300 m³ voor drijfmest en digestaat, zonder te bouwen. Maten, regels met bron en offerte aanvragen.",
       "intro": [
-        "Te weinig opslagcapaciteit voor drijfmest of digestaat? Een flexibele mestzak biedt extra ruimte, ook op plekken waar bouwen van een kelder of silo niet mogelijk is.",
-        "Voor mestopslag gelden regels. Controleer bij uw gemeente of omgevingsdienst welke eisen voor uw situatie gelden."
+        "Een mestzak geeft extra opslag voor drijfmest en digestaat, zonder dat u hoeft te bouwen. De Farmer type S is er van 50 tot 300 m³ en ligt op een vlakke ondergrond op het erf of bij het land. De prijs hangt af van de maat: u ontvangt een offerte.",
+        "Voor mestopslag gelden regels. Check welke regels voor uw bedrijf gelden; de officiële bronnen staan verderop op deze pagina."
       ],
       "applications": [
         "Extra opslag van drijfmest",
@@ -606,25 +597,15 @@
         "Tijdelijke opslag bij verbouw of calamiteiten"
       ],
       "faq": [
-        {
-          "q": "Welke maten mestzakken zijn er?",
-          "a": "De Farmer type S is er in zes maten van 50 tot 300 m³: van 8,78 × 7,20 m (50 m³) tot 20,64 × 12,65 m (300 m³). De mestzak is geschikt voor drijfmest, digestaat en andere natuurlijke meststoffen."
-        },
-        {
-          "q": "Hoeveel garantie geldt op een mestzak?",
-          "a": "De fabrikant geeft 10 jaar garantie op de lekdichtheid. Het weefsel is gelakt, PVC-gecoat en weegt 1.300 g/m², met een treksterkte van 4.300 N/5 cm."
-        },
-        {
-          "q": "Beperkt een mestzak de geur?",
-          "a": "Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat, en beperkt het de uitstoot van gassen en geur."
-        },
-        {
-          "q": "Heeft de mestzak een menger?",
-          "a": "Nee. De mestzak heeft een 5\"-schuifafsluiter met hendel (één bij 50 m³, twee vanaf 100 m³) en een ontluchting. Volgens de fabrikant is hij bestand tegen vorst tot −30 °C."
-        }
+        { "q": "Welke maten mestzakken zijn er?", "a": "De Farmer type S is er in zes maten van 50 tot 300 m³: van 8,78 × 7,20 m (50 m³) tot 20,64 × 12,65 m (300 m³). De mestzak is geschikt voor drijfmest, digestaat en andere natuurlijke meststoffen." },
+        { "q": "Wat kost een mestzak?", "a": "De prijs hangt af van de maat en de uitvoering. Vraag een offerte aan met de inhoud die u nodig heeft, dan krijgt u een prijs voor uw situatie." },
+        { "q": "Mag ik zomaar een mestzak neerleggen?", "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Onder 'Welke regels gelden voor mestopslag?' op deze pagina staan de officiële regels voor een mestbassin, met de bron." },
+        { "q": "Hoeveel garantie geldt op een mestzak?", "a": "De fabrikant geeft 10 jaar garantie op de lekdichtheid. Het weefsel is gelakt, PVC-gecoat en weegt 1.300 g/m², met een treksterkte van 4.300 N/5 cm." },
+        { "q": "Beperkt een mestzak de geur?", "a": "Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat, en beperkt het de uitstoot van gassen en geur." },
+        { "q": "Kan ik een mestzak verplaatsen?", "a": "Ja. Leeg kunt u de zak opvouwen en op een andere plek opnieuw gebruiken." }
       ],
       "imageSrc": "/assets/img/producten/farmer-s.jpg",
-      "h1": "Mestzakken en flexibele mestopslag"
+      "h1": "Mestzak voor drijfmest en digestaat"
     },
     {
       "id": "mobiele-watertanks",

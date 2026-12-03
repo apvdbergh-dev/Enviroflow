@@ -5,11 +5,122 @@
 const IMG = '/assets/img/producten/';
 
 export default {
+  'industriele-water-en-buffertanks': {
+    sections: [
+      {
+        h: 'Waarvoor gebruikt u een buffertank?',
+        p: ['Een flexibele buffertank bewaart proces-, industrie- en regenwater, ook tijdelijk op een project. Alle tanks voor water op locatie vergelijkt u bij [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Wilt u een zwembad leegmaken of verversen, lees dan [zwembadwater tijdelijk opslaan](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      }
+    ]
+  },
+  'open-zelfdragende-tanks': {
+    sections: [
+      {
+        h: 'Waarvoor gebruikt u een open tank?',
+        p: ['Een open tank is snel opgezet voor bluswater, calamiteiten of tijdelijke wateropslag. Alle tanks voor water op locatie vergelijkt u bij [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Wilt u een zwembad leegmaken of verversen, lees dan [zwembadwater tijdelijk opslaan](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      }
+    ]
+  },
+  'mest-en-slurrytanks': {
+    // Hoofdpagina voor "mestzak", "mestzakken" en "mestzak kopen" (december 2026). Regels alleen met officiële bron (IPLO).
+    top: {
+      h: 'Mestzak: inhoud en afmetingen',
+      p: ['De Farmer type S is er in zes maten van 50 tot 300 m³. Hij ligt op een vlakke ondergrond; bouwen is niet nodig. U vult en leegt de zak via een 5"-schuifafsluiter met hendel.'],
+      table: {
+        head: ['Inhoud', 'Afmetingen (l × b)', 'Afsluiters'],
+        rows: [
+          ['50 m³', '8,78 × 7,20 m', '1 × 5"-schuifafsluiter'],
+          ['100 m³', '11,74 × 8,60 m', '2 × 5"-schuifafsluiter'],
+          ['150 m³', '14,70 × 9,40 m', '2 × 5"-schuifafsluiter'],
+          ['200 m³', '14,70 × 12,10 m', '2 × 5"-schuifafsluiter'],
+          ['250 m³', '17,67 × 12,50 m', '2 × 5"-schuifafsluiter'],
+          ['300 m³', '20,64 × 12,65 m', '2 × 5"-schuifafsluiter']
+        ],
+        note: 'Afmetingen volgens de fabrikant. De prijs hangt af van de maat: u ontvangt een offerte.'
+      },
+      after: ['Bekijk ook de [Farmer type S mestzak](/producten/flexibele-tanks/mest-en-slurrytanks/farmer-s-mestzak/) met alle specificaties. Voor UAN en vloeibare kunstmest is er een aparte [vloeibare meststoftank](/producten/flexibele-tanks/uan-tanks/).'],
+      cta: 'offerte'
+    },
+    sections: [
+      {
+        h: 'Zo werkt een mestzak',
+        p: [
+          'Een mestzak is een gesloten, flexibele tank van gelakt, PVC-gecoat weefsel van 1.300 g/m², met een treksterkte van 4.300 N/5 cm. Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat, en beperkt het de uitstoot van gassen en geur.',
+          'De zak heeft een ontluchting en geen menger. Het materiaal is volgens de fabrikant bestand tegen −30 °C tot +70 °C. Op de lekdichtheid zit 10 jaar fabrieksgarantie. Leeg vouwt u de zak op en kunt u hem op een andere plek opnieuw gebruiken.'
+        ],
+        image: { src: IMG + 'farmer-s-3.jpg', alt: 'Twee mestzakken op het erf, van bovenaf gezien', caption: 'Twee mestzakken op een vlakke ondergrond.' }
+      },
+      {
+        h: 'Waar let u op bij plaatsen?',
+        list: [
+          'Een vlakke ondergrond zonder scherpe stenen.',
+          'Bereikbaarheid voor de mesttank of pomp.',
+          'Afstanden tot sloten, gebouwen en buren: vraag bij de gemeente na wat voor uw plek geldt.',
+          'Regelmatig controleren op schade aan de zak en de aansluitingen.'
+        ]
+      },
+      {
+        h: 'Welke regels gelden voor mestopslag?',
+        p: ['Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. De officiële regels gaan over een mestbassin; een mestzak wordt daarin niet apart genoemd. Dit staat op de site van IPLO, het informatiepunt van de overheid:'],
+        list: [
+          'De regels voor de bodem bij opslag van drijfmest, digestaat of dunne fractie in een mestbassin staan in paragraaf 4.86 van het Besluit activiteiten leefomgeving. Het bassin moet lekdicht zijn, en de aansluitingen voor vullen, aftappen en roeren zoveel mogelijk ook. Bron: [IPLO, regels bodem](https://iplo.nl/regelgeving/regels-voor-activiteiten/opslaan-drijfmest-digestaat-dunne-fractie/regels-bodem/).',
+          'Folie voor een mestbassin moet gecertificeerd zijn volgens een beoordelingsrichtlijn zoals BRL-K519, BRL-K537, BRL-K538, BRL-K546 of BRL-1149. U herkent zulke folie aan een stempel met de code MB. Bron: [IPLO, regels bodem](https://iplo.nl/regelgeving/regels-voor-activiteiten/opslaan-drijfmest-digestaat-dunne-fractie/regels-bodem/).',
+          'Sinds 1 januari 2024 is er geen keuringsplicht meer voor mestbassins. U moet het bassin wel regelmatig zelf controleren op lekkages en schade. Bron: [IPLO, opslaan van mest](https://iplo.nl/thema/toepassing-regels-praktijk/veehouderijen/opslaan-mest-wanneer-welke-regels-gelden/).',
+          'Voor opslag van meer dan 750 m² of 2.500 m³ drijfmest, digestaat of dunne fractie in een mestbassin is een omgevingsvergunning nodig, tenzij de opslag al onder de vergunningplicht van de veehouderij valt. Bron: [IPLO, opslaan van mest](https://iplo.nl/thema/toepassing-regels-praktijk/veehouderijen/opslaan-mest-wanneer-welke-regels-gelden/).'
+        ],
+        callout: { t: 'Folie en certificaat', d: 'Vraag bij elke mestzak naar het certificaat van de folie. Wij zoeken dat voor u uit bij de fabrikant.' },
+        after: ['Meer uitleg leest u in [extra mestopslag: regels en tips](/kennisbank/mest-en-uan-flexibel-opslaan/).']
+      }
+    ]
+  },
+  'uan-tanks': {
+    // Hoofdpagina voor "vloeibare meststoftank", "opslag vloeibare meststoffen" en "UAN-tank" (december 2026).
+    top: {
+      h: 'Vloeibare meststoftank: inhoud en afmetingen',
+      p: ['De Farmer type U is er in dertien maten van 10 tot 265 m³. Vanaf 100 m³ heeft de tank een extra vulaansluiting.'],
+      table: {
+        head: ['Inhoud', 'Afmetingen (l × b)', 'Vulaansluitingen'],
+        rows: [
+          ['10 m³', '5,81 × 3,20 m', '1'], ['20 m³', '5,81 × 5,30 m', '1'], ['25 m³', '8,77 × 4,30 m', '1'], ['30 m³', '8,77 × 5,00 m', '1'],
+          ['50 m³', '8,77 × 7,10 m', '1'], ['60 m³', '8,77 × 8,30 m', '1'], ['75 m³', '11,74 × 6,60 m', '1'], ['100 m³', '11,74 × 9,00 m', '2'],
+          ['155 m³', '14,70 × 10,40 m', '2'], ['200 m³', '14,70 × 13,50 m', '2'], ['210 m³', '14,70 × 14,10 m', '2'], ['250 m³', '17,67 × 14,00 m', '2'],
+          ['265 m³', '17,67 × 14,80 m', '2']
+        ],
+        note: 'Afmetingen volgens de prijslijst van de fabrikant. De prijs hangt af van de maat: u ontvangt een offerte.'
+      },
+      after: ['Bekijk ook de [Farmer type U](/producten/flexibele-tanks/uan-tanks/farmer-u-uan-tank/) met alle specificaties. Voor drijfmest en digestaat is er de [mestzak](/producten/flexibele-tanks/mest-en-slurrytanks/).'],
+      cta: 'offerte'
+    },
+    sections: [
+      {
+        h: 'Zo werkt de tank',
+        p: [
+          'De tank is gemaakt van polyesterweefsel dat aan beide zijden PVC-gecoat en gelakt is: UV-bestendig en cadmiumvrij, 1.300 g/m², met een treksterkte van 4.400 N/5 cm. Volgens de fabrikant is hij bestand tegen vorst tot −30 °C en tot +70 °C.',
+          'U vult en leegt de tank via een 3"-aansluiting; er is een ontluchting van 2". Extra aansluitingen zijn op vrijwel elke plek mogelijk. Volgens de productpagina van de fabrikant geldt 10 jaar garantie op de lekdichtheid.'
+        ]
+      },
+      {
+        h: 'Opvangmembraan als tweede tankwand',
+        p: ['De fabrikant adviseert de tank in een extra opvangmembraan te plaatsen. Lekt de tank, dan blijft de meststof binnen het membraan. Het membraan is optioneel leverbaar.'],
+        image: { src: IMG + 'farmer-u-2.jpg', alt: 'Tank voor vloeibare meststoffen in een groen opvangmembraan', caption: 'De tank in een opvangmembraan als tweede tankwand.' }
+      },
+      {
+        h: 'Waar let u op?',
+        list: [
+          'Welke meststof: volgens de fabrikant geschikt voor vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%.',
+          'Een vlakke ondergrond zonder scherpe stenen.',
+          'Bereikbaarheid voor het vullen en legen.',
+          'Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst.'
+        ],
+        after: ['Meer uitleg leest u in [extra mestopslag: regels en tips](/kennisbank/mest-en-uan-flexibel-opslaan/).']
+      }
+    ]
+  },
   'mobiele-watertanks': {
     sections: [
       {
         h: 'Alle tanks voor water op locatie vergelijken',
-        p: ['Moet het water op één plek blijven, of heeft u meer nodig dan op een aanhanger past? Op de pagina [tijdelijke wateropslag en mobiele watervoorziening](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) vergelijkt u alle tanks: van 500 liter tot 300 m³, voor de bouwplaats, evenementen, landbouw en bluswater.']
+        p: ['Moet het water op één plek blijven, of heeft u meer nodig dan op een aanhanger past? Op de pagina [tijdelijke wateropslag en mobiele watervoorziening](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) vergelijkt u alle tanks: van 500 liter tot 300 m³, voor de bouwplaats, evenementen, landbouw en bluswater. Voor een zwembad leest u [zwembadwater tijdelijk opslaan](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
       }
     ]
   },
@@ -18,6 +129,7 @@ export default {
       {
         h: 'Opvang onder de brandstoftank',
         p: [
+          'De [flexibele brandstoftank Fuelbase XSD](/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/) is er in 200, 500 en 900 liter. Op die pagina staan alle maten en specificaties.',
           'Volgens de fabrikant moet de Fuelbase XSD in een opvangbak staan die minimaal 110% van de tankinhoud kan opvangen: 220 liter voor de tank van 200 liter, 550 liter voor 500 liter en 990 liter voor 900 liter. De tank moet er ook ruim in passen. Wij stemmen de juiste [flexibele lekbak](/flexibele-lekbak/) met u af.',
           'Welke regels gelden voor diesel op een bouwplaats of bij een aggregaat, leest u in [Diesel tijdelijk opslaan op locatie](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).'
         ]

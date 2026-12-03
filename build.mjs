@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, isOrderable, hasRealPrice, groupUrl, categoryUrl, productUrl } from './src/lib/catalog.mjs';
+import { leadDays, isoDateIn } from './src/lib/catalog-core.mjs';
 import { setLang, localizeHtml, localPath, LANGS } from './src/lib/i18n.mjs';
 import { translateDeep } from './src/lib/i18n-data.mjs';
 import { layout, solutionUrl } from './src/templates/ui.mjs';
@@ -174,9 +175,11 @@ for (const lang of LANGS) {
       const gs = S.googleShipping;
       const shipPrice = gs?.enabled ? (p.deliveryIncluded ? 0 : gs.price) : null;
       const shipping = typeof shipPrice === 'number' && shipPrice >= 0 ? `<g:shipping><g:country>${x(gs.country || 'NL')}</g:country><g:service>${x(gs.service || 'Standaard')}</g:service><g:price>${shipPrice.toFixed(2)} EUR</g:price></g:shipping>` : '';
-      return `<item><g:id>${x(p.id)}</g:id><g:title>${x(p.feedTitle || (p.seoTitle ? p.seoTitle.split(' | ')[0] : p.name))}</g:title><g:description>${x(desc).slice(0, 4900)}</g:description><g:link>${B}${ctx.urls.product(p)}</g:link>${imgs[0] ? `<g:image_link>${imgs[0]}</g:image_link>` : ''}${imgs.slice(1, 10).map((u) => `<g:additional_image_link>${u}</g:additional_image_link>`).join('')}<g:availability>backorder</g:availability><g:price>${incl} EUR</g:price>${shipping}<g:condition>new</g:condition><g:brand>${x(catalog.brands.find((b) => b.id === p.brand)?.name || 'EnviroFlow')}</g:brand><g:identifier_exists>no</g:identifier_exists><g:product_type>${x(c ? c.name : '')}</g:product_type>${p.attributes?.material ? `<g:material>${x(p.attributes.material)}</g:material>` : ''}</item>`;
+      return `<item><g:id>${x(p.id)}</g:id><g:title>${x(p.feedTitle || (p.seoTitle ? p.seoTitle.split(' | ')[0] : p.name))}</g:title><g:description>${x(desc).slice(0, 4900)}</g:description><g:link>${B}${ctx.urls.product(p)}</g:link>${imgs[0] ? `<g:image_link>${imgs[0]}</g:image_link>` : ''}${imgs.slice(1, 10).map((u) => `<g:additional_image_link>${u}</g:additional_image_link>`).join('')}<g:availability>backorder</g:availability>${leadDays(p) ? `<g:availability_date>${isoDateIn(leadDays(p))}T12:00Z</g:availability_date>` : ''}<g:price>${incl} EUR</g:price>${shipping}<g:condition>new</g:condition><g:brand>${x(catalog.brands.find((b) => b.id === p.brand)?.name || 'EnviroFlow')}</g:brand><g:identifier_exists>no</g:identifier_exists><g:product_type>${x(c ? c.name : '')}</g:product_type>${p.attributes?.material ? `<g:material>${x(p.attributes.material)}</g:material>` : ''}</item>`;
     });
-    writeFileSync(join(dist, 'google-shopping.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>EnviroFlow</title><link>${B}/</link><description>Producten van EnviroFlow</description>\n${items.join('\n')}\n</channel></rss>\n`);
+    // Google eist bij backorder een verwachte datum (availability_date). De functie functions/google-shopping.xml.js
+    // schuift die datums bij elke ophaling op vanaf de builddatum hieronder, zodat ze nooit in het verleden liggen.
+    writeFileSync(join(dist, 'google-shopping.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<!-- gebouwd: ${isoDateIn(0)} -->\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>EnviroFlow</title><link>${B}/</link><description>Producten van EnviroFlow</description>\n${items.join('\n')}\n</channel></rss>\n`);
   }
 
   // llms.txt: beknopt overzicht van het bedrijf en het aanbod voor AI-assistenten (ChatGPT, Perplexity, Gemini).

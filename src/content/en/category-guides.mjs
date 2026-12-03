@@ -3,11 +3,120 @@
 const IMG = '/assets/img/producten/';
 
 export default {
+  'industriele-water-en-buffertanks': {
+    sections: [
+      {
+        h: 'What do you use a buffer tank for?',
+        p: ['A flexible buffer tank holds process, industrial and rainwater, also temporarily on a project. All tanks for water on location are compared under [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Want to empty or change a swimming pool? Read [storing swimming pool water temporarily](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      }
+    ]
+  },
+  'open-zelfdragende-tanks': {
+    sections: [
+      {
+        h: 'What do you use an open tank for?',
+        p: ['An open tank is quickly set up for fire water, emergencies or temporary water storage. All tanks for water on location are compared under [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Want to empty or change a swimming pool? Read [storing swimming pool water temporarily](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      }
+    ]
+  },
+  'mest-en-slurrytanks': {
+    top: {
+      h: 'Manure bag: capacity and dimensions',
+      p: ['The Farmer type S comes in six sizes from 50 to 300 m³. It lies on a level surface; no construction is needed. You fill and empty the bag through a 5" slide valve with lever.'],
+      table: {
+        head: ['Capacity', 'Dimensions (l × w)', 'Valves'],
+        rows: [
+          ['50 m³', '8.78 × 7.20 m', '1 × 5" slide valve'],
+          ['100 m³', '11.74 × 8.60 m', '2 × 5" slide valve'],
+          ['150 m³', '14.70 × 9.40 m', '2 × 5" slide valve'],
+          ['200 m³', '14.70 × 12.10 m', '2 × 5" slide valve'],
+          ['250 m³', '17.67 × 12.50 m', '2 × 5" slide valve'],
+          ['300 m³', '20.64 × 12.65 m', '2 × 5" slide valve']
+        ],
+        note: 'Dimensions according to the manufacturer. The price depends on the size: you will receive a quote.'
+      },
+      after: ['See also the [Farmer type S manure bag](/producten/flexibele-tanks/mest-en-slurrytanks/farmer-s-mestzak/) with all specifications. For UAN and liquid fertiliser there is a separate [liquid fertiliser tank](/producten/flexibele-tanks/uan-tanks/).'],
+      cta: 'offerte'
+    },
+    sections: [
+      {
+        h: 'How a manure bag works',
+        p: [
+          'A manure bag is a closed, flexible tank made of lacquered, PVC-coated fabric of 1,300 g/m², with a tensile strength of 4,300 N/5 cm. According to the manufacturer, the fabric is specially designed for contact with natural fertilisers and digestate, and it limits gas and odour emissions.',
+          'The bag has a vent and no mixer. According to the manufacturer, the material withstands −30 °C to +70 °C. There is a 10-year factory warranty on leak-tightness. When empty, you fold the bag up and can reuse it somewhere else.'
+        ],
+        image: { src: IMG + 'farmer-s-3.jpg', alt: 'Two manure bags on a farmyard, seen from above', caption: 'Two manure bags on a level surface.' }
+      },
+      {
+        h: 'What to look out for when installing',
+        list: [
+          'A level surface without sharp stones.',
+          'Access for the slurry tanker or pump.',
+          'Distances to ditches, buildings and neighbours: ask the municipality what applies to your location.',
+          'Check the bag and the connections regularly for damage.'
+        ]
+      },
+      {
+        h: 'Which rules apply to manure storage?',
+        p: ['Check which rules apply to your farm with your municipality or environmental service. The official rules are about a manure basin (mestbassin); a manure bag is not mentioned separately. This is what IPLO, the Dutch government information point, states (in Dutch):'],
+        list: [
+          'The soil rules for storing slurry, digestate or thin fraction in a manure basin are in paragraph 4.86 of the Besluit activiteiten leefomgeving. The basin must be leak-tight, and the connections for filling, draining and stirring as far as possible too. Source: [IPLO, soil rules](https://iplo.nl/regelgeving/regels-voor-activiteiten/opslaan-drijfmest-digestaat-dunne-fractie/regels-bodem/).',
+          'Liner for a manure basin must be certified according to an assessment guideline such as BRL-K519, BRL-K537, BRL-K538, BRL-K546 or BRL-1149. Such liner is recognisable by a stamp with the code MB. Source: [IPLO, soil rules](https://iplo.nl/regelgeving/regels-voor-activiteiten/opslaan-drijfmest-digestaat-dunne-fractie/regels-bodem/).',
+          'Since 1 January 2024 there is no longer an inspection obligation for manure basins. You must still check the basin regularly yourself for leaks and damage. Source: [IPLO, storing manure](https://iplo.nl/thema/toepassing-regels-praktijk/veehouderijen/opslaan-mest-wanneer-welke-regels-gelden/).',
+          'Storing more than 750 m² or 2,500 m³ of slurry, digestate or thin fraction in a manure basin requires an environmental permit, unless the storage already falls under the livestock farm permit. Source: [IPLO, storing manure](https://iplo.nl/thema/toepassing-regels-praktijk/veehouderijen/opslaan-mest-wanneer-welke-regels-gelden/).'
+        ],
+        callout: { t: 'Liner and certificate', d: 'Ask for the liner certificate with every manure bag. We will check this with the manufacturer for you.' },
+        after: ['More explanation is in [extra manure storage: rules and tips](/kennisbank/mest-en-uan-flexibel-opslaan/).']
+      }
+    ]
+  },
+  'uan-tanks': {
+    top: {
+      h: 'Liquid fertiliser tank: capacity and dimensions',
+      p: ['The Farmer type U comes in thirteen sizes from 10 to 265 m³. From 100 m³ the tank has an extra filling connection.'],
+      table: {
+        head: ['Capacity', 'Dimensions (l × w)', 'Filling connections'],
+        rows: [
+          ['10 m³', '5.81 × 3.20 m', '1'], ['20 m³', '5.81 × 5.30 m', '1'], ['25 m³', '8.77 × 4.30 m', '1'], ['30 m³', '8.77 × 5.00 m', '1'],
+          ['50 m³', '8.77 × 7.10 m', '1'], ['60 m³', '8.77 × 8.30 m', '1'], ['75 m³', '11.74 × 6.60 m', '1'], ['100 m³', '11.74 × 9.00 m', '2'],
+          ['155 m³', '14.70 × 10.40 m', '2'], ['200 m³', '14.70 × 13.50 m', '2'], ['210 m³', '14.70 × 14.10 m', '2'], ['250 m³', '17.67 × 14.00 m', '2'],
+          ['265 m³', '17.67 × 14.80 m', '2']
+        ],
+        note: 'Dimensions according to the manufacturer\'s price list. The price depends on the size: you will receive a quote.'
+      },
+      after: ['See also the [Farmer type U](/producten/flexibele-tanks/uan-tanks/farmer-u-uan-tank/) with all specifications. For slurry and digestate there is the [manure bag](/producten/flexibele-tanks/mest-en-slurrytanks/).'],
+      cta: 'offerte'
+    },
+    sections: [
+      {
+        h: 'How the tank works',
+        p: [
+          'The tank is made of polyester fabric that is PVC-coated and lacquered on both sides: UV-resistant and cadmium-free, 1,300 g/m², with a tensile strength of 4,400 N/5 cm. According to the manufacturer, it withstands frost down to −30 °C and temperatures up to +70 °C.',
+          'You fill and empty the tank through a 3" connection; there is a 2" vent. Extra connections are possible in almost any position. According to the manufacturer\'s product page, there is a 10-year warranty on leak-tightness.'
+        ]
+      },
+      {
+        h: 'Containment membrane as a second tank wall',
+        p: ['The manufacturer advises placing the tank in an additional containment membrane. If the tank leaks, the fertiliser stays inside the membrane. The membrane is available as an option.'],
+        image: { src: IMG + 'farmer-u-2.jpg', alt: 'Liquid fertiliser tank in a green containment membrane', caption: 'The tank in a containment membrane as a second tank wall.' }
+      },
+      {
+        h: 'What to look out for',
+        list: [
+          'Which fertiliser: according to the manufacturer, suitable for liquid mineral fertilisers with a pH of 3 to 10 and an alcohol content below 4%.',
+          'A level surface without sharp stones.',
+          'Access for filling and emptying.',
+          'Check which rules apply to your farm with your municipality or environmental service.'
+        ],
+        after: ['More explanation is in [extra manure storage: rules and tips](/kennisbank/mest-en-uan-flexibel-opslaan/).']
+      }
+    ]
+  },
   'mobiele-watertanks': {
     sections: [
       {
         h: 'Compare all tanks for water on location',
-        p: ['Does the water need to stay in one place, or do you need more than fits on a trailer? On the page [temporary water storage and mobile water supply](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) you can compare all tanks: from 500 litres to 300 m³, for construction sites, events, agriculture and fire water.']
+        p: ['Does the water need to stay in one place, or do you need more than fits on a trailer? On the page [temporary water storage and mobile water supply](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) you can compare all tanks: from 500 litres to 300 m³, for construction sites, events, agriculture and fire water. For a swimming pool, read [storing swimming pool water temporarily](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
       }
     ]
   },
@@ -16,6 +125,7 @@ export default {
       {
         h: 'Containment under the fuel tank',
         p: [
+          'The [flexible fuel tank Fuelbase XSD](/producten/flexibele-tanks/brandstoftanks/fuelbase-brandstoftank/) comes in 200, 500 and 900 litres. That page lists all sizes and specifications.',
           'According to the manufacturer, the Fuelbase XSD must stand in a spill tray that holds at least 110% of the tank volume: 220 litres for the 200-litre tank, 550 litres for 500 litres and 990 litres for 900 litres. The tank must also fit in it comfortably. We agree the right [flexible spill tray](/flexibele-lekbak/) with you.',
           'Which rules apply to diesel on a construction site or at a generator is explained in [Storing diesel temporarily on site](/kennisbank/brandstof-tijdelijk-opslaan-op-locatie/).'
         ]

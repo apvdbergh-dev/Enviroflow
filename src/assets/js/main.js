@@ -85,6 +85,13 @@
     });
   });
 
+  /* ---------- verwachte verzenddatum: vanaf vandaag rekenen (de pagina is op een eerdere dag gebouwd) ---------- */
+  document.querySelectorAll('[data-ship-days]').forEach(function (el) {
+    var days = parseInt(el.getAttribute('data-ship-days'), 10); if (isNaN(days)) return;
+    var d = new Date(Date.now() + days * 86400000);
+    try { el.textContent = d.toLocaleDateString(EF.lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); el.setAttribute('datetime', d.toISOString().slice(0, 10)); } catch (e) {}
+  });
+
   /* ---------- btw-schakelaar ---------- */
   EF.applyVat = function () {
     var mode = EF.vatMode(); var rate = EF.vatRate || 0.21;

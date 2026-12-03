@@ -3403,7 +3403,8 @@
     "slug": "fuelbase-brandstoftank",
     "category": "brandstoftanks",
     "brand": "exflo",
-    "name": "Fuelbase XSD brandstoftank",
+    "name": "Flexibele brandstoftank Fuelbase XSD",
+    "seoTitle": "Flexibele brandstoftank Fuelbase (200–900 liter) | EnviroFlow",
     "line": "Fuelbase",
     "sku": null,
     "short": "Flexibele tank van 200, 500 of 900 liter voor tijdelijke opslag van diesel en verwarmingsolie.",
@@ -3540,13 +3541,13 @@
     "images": [
       {
         "src": "/assets/img/producten/farmer-u.jpg",
-        "alt": "UAN-tank op een agrarisch bedrijf",
+        "alt": "Tank voor vloeibare meststoffen (UAN) in een groen opvangmembraan",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/farmer-u-2.jpg",
-        "alt": "Flexibele UAN-tank",
+        "alt": "UAN-tank in een opvangmembraan als tweede tankwand",
         "width": 1200,
         "height": 900
       }
@@ -3680,19 +3681,19 @@
     "images": [
       {
         "src": "/assets/img/producten/farmer-s.jpg",
-        "alt": "Mestzak op een agrarisch bedrijf",
+        "alt": "Gevulde mestzak naast een stal op een agrarisch bedrijf",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/farmer-s-2.jpg",
-        "alt": "Gevulde mestzak",
+        "alt": "Mestzak op een weiland, met een trekker en mesttank ernaast",
         "width": 1200,
         "height": 900
       },
       {
         "src": "/assets/img/producten/farmer-s-3.jpg",
-        "alt": "Mestzak op het erf",
+        "alt": "Twee mestzakken op het erf, van bovenaf gezien",
         "width": 1200,
         "height": 900
       }

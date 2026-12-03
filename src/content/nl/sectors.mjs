@@ -54,7 +54,8 @@ export default [
     risks: ['Wateroverlast bij hevige regen of hoog water', 'Tijdelijke watervoorziening bij storingen', 'Opvang van vervuild water bij werkzaamheden'],
     image: { src: IMG + 'sfeer-waterkering.jpg', alt: 'Mobiele waterkering in gebruik' },
     riskCategories: ['mobiele-waterkeringen', 'drinkwatertanks', 'afvalwatertanks'],
-    categories: ['mobiele-waterkeringen', 'drinkwatertanks', 'open-zelfdragende-tanks', 'afvalwatertanks']
+    categories: ['mobiele-waterkeringen', 'drinkwatertanks', 'open-zelfdragende-tanks', 'afvalwatertanks'],
+    articles: ['tijdelijke-wateropslag-op-de-bouwplaats', 'zwembadwater-tijdelijk-opslaan']
   },
   {
     slug: 'brandweer-en-veiligheidsregios', name: "Brandweer & veiligheidsregio's",
@@ -72,7 +73,8 @@ export default [
     risks: ['Geen vaste water- of rioolaansluiting', 'Lekkage onder aggregaten', 'Eisen voor bluswater op het terrein'],
     image: { src: IMG + 'waterbase-d-plus-2.jpg', alt: 'Flexibele watertank op een open terrein' },
     riskCategories: ['drinkwatertanks', 'flexibele-opvangbakken', 'brandwatertanks'],
-    categories: ['drinkwatertanks', 'afvalwatertanks', 'flexibele-opvangbakken', 'brandwatertanks']
+    categories: ['drinkwatertanks', 'afvalwatertanks', 'flexibele-opvangbakken', 'brandwatertanks'],
+    articles: ['tijdelijke-wateropslag-op-de-bouwplaats']
   },
   {
     slug: 'scheepvaart-en-offshore', name: 'Scheepvaart & offshore',

@@ -24,6 +24,15 @@ export function buildCatalog({ site, brands, categories: { groups, categories },
   return { site, brands, groups: activeGroups, categories: activeCategories, products: activeProducts, groupById, categoryById, brandById };
 }
 
+/** Levertijd in dagen uit de levertekst ("Ca. 4 weken" → 28), of null als die niet bekend is. Voor de verwachte verzenddatum. */
+export const leadDays = (p) => {
+  const m = /(\d+)\s*(weken|week|weeks|werkdagen|dagen|days)/i.exec(p?.leadTime || '');
+  if (!m) return null;
+  return Number(m[1]) * (/^we/i.test(m[2]) ? 7 : 1);
+};
+/** Datum over n dagen als JJJJ-MM-DD (UTC). */
+export const isoDateIn = (days, from = Date.now()) => new Date(from + days * 86400000).toISOString().slice(0, 10);
+
 /** Een numerieke prijs is ingevuld (bestelbaar en afrekenbaar). */
 export const hasRealPrice = (p) => typeof p.price === 'number' && Number.isFinite(p.price) && p.price > 0;
 /** Prijs is nog een placeholder zoals "[PRIJS]": bestelknoppen tonen, afrekenen geblokkeerd. */

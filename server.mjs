@@ -87,6 +87,8 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://local');
   try {
     if (url.pathname.startsWith('/api/')) return await handleApi(req, res);
+    // Zelfde korte reviewlink als functions/review/[[path]].js op Cloudflare.
+    if (/^\/review(\/|$)/.test(url.pathname)) { res.writeHead(302, { Location: 'https://g.page/r/CSMtmfUBRXoHEBM/review', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' }); return res.end(); }
     if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, url.pathname);
     return send(res, 405, 'Method not allowed');
   } catch (err) {

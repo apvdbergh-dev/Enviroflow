@@ -53,7 +53,9 @@ export function sectorsOverview(ctx) {
 
 export function sectorPage(s, ctx) {
   const cats = sectorCats(s, ctx);
-  const reads = ctx.articles.filter((a) => a.categories.some((c) => s.categories.includes(c))).slice(0, 3);
+  // Eerst de artikelen die bij de sector zijn gekozen (articles), daarna de artikelen over dezelfde productcategorieën.
+  const picked = (s.articles || []).map((slug) => ctx.articles.find((a) => a.slug === slug)).filter(Boolean);
+  const reads = [...picked, ...ctx.articles.filter((a) => !picked.includes(a) && a.categories.some((c) => s.categories.includes(c)))].slice(0, 3);
   const others = ctx.sectors.filter((o) => o.slug !== s.slug);
   const risk = (r, i) => {
     const c = ctx.categoryById[s.riskCategories?.[i]];
