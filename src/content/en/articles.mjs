@@ -209,10 +209,17 @@ export default [
     slug: 'ibc-afmetingen',
     kicker: 'Containment',
     title: 'IBC dimensions: sizes, capacity and weight of an IBC container',
-    seoTitle: 'IBC dimensions (1000 litres): sizes, weight and table | EnviroFlow',
-    description: 'A 1000-litre IBC measures 120 × 100 × 116 cm and weighs 57 to 63 kg empty. Table with the sizes of 300, 600, 800 and 1000-litre IBCs, plus the full weight.',
+    seoTitle: 'IBC dimensions 1000 litres: table, weight and spill tray',
+    description: 'Sizes of 300 to 1000-litre IBCs in one table, with a dimension drawing and the weight empty and full. Plus: which spill tray you need for 1, 2, 4 or 10 IBCs.',
     published: '2026-11-13',
-    updated: '2026-12-03',
+    updated: '2026-12-05',
+    drawing: { src: '/assets/img/kennisbank/ibc-dimensions-1000-litres.svg', png: '/assets/img/kennisbank/ibc-dimensions-1000-litres.png', width: 900, height: 640, alt: 'Dimension drawing of a 1,000-litre IBC: length 120 cm, width 100 cm, height approximately 116 cm, including pallet and cage', caption: 'Dimensions according to the Schütz and Werit datasheets.' },
+    picker: {
+      title: 'Which spill tray fits under your IBCs?',
+      items: [['1 IBC', 'opvangbak-1-ibc', 'opvangbak-starter-1-ibc'], ['2 IBCs', 'opvangbak-2-ibc', 'opvangbak-starter-2-ibc'], ['4 IBCs', 'opvangbak-4-ibc', 'opvangbak-starter-4-ibc'], ['10 IBCs', 'opvangbak-10-ibc', 'opvangbak-starter-10-ibc']],
+      text: `If PGS 15 applies, a spill tray must hold at least 110% of the largest container: 1,100 litres for one full 1,000-litre IBC. [How to calculate the containment capacity](${L.capaciteit}).`
+    },
+    download: { file: 'ibc-dimensions-table.pdf', label: 'Download the table (PDF)', below: 'IBC dimensions in one table', tables: ['IBC dimensions in one table', 'What are the dimensions of a 1,000-litre IBC?', 'Dimensions of a 300, 600 and 800-litre IBC'], title: 'IBC dimensions: sizes and empty weight', intro: 'Sizes of IBC containers from 300 to 1,000 litres, including pallet and cage. Source: Schütz and Werit datasheets.', footer: 'EnviroFlow · www.enviroflow.nl/en/kennisbank/ibc-afmetingen/ · flexible spill trays for IBCs: www.enviroflow.nl/en/flexibele-lekbak/' },
     image: { src: IMG + 'opvangbak-1-ibc.jpg', alt: '1,000-litre IBC container in a flexible spill tray' },
     intro: 'A standard 1,000-litre IBC container is 120 cm long, 100 cm wide and about 116 cm high. Empty, it weighs 57 to 63 kilos. Below are the sizes and weights per capacity and per pallet, taken directly from manufacturers’ datasheets. You can also read how heavy a full IBC is, whether you may stack them and which spill tray fits underneath.',
     takeaways: [
@@ -235,6 +242,22 @@ export default [
           ],
           note: 'Including pallet and cage. Source: datasheets from Schütz and Werit. The details per manufacturer and pallet are below.'
         }
+      },
+      {
+        h: 'Spill tray for your IBCs',
+        p: ['A 1,000-litre IBC has a footprint of 1.20 × 1.00 m. If PGS 15 applies, the containment is at least 110% of the largest container: 1,100 litres for one full IBC. These are the standard sizes of our flexible spill trays for IBCs. Click a price to order:'],
+        table: {
+          cls: 'kb-table--sizes',
+          head: ['Number of IBCs', 'Spill tray dimensions (l × w × h)', 'Containment capacity', 'Starter (PVC)', 'Plus (EVA)'],
+          rows: [
+            ['[Spill tray for 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
+            ['[Spill tray for 2 IBCs](/flexibele-lekbak/opvangbak-2-ibc/)', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ['[Spill tray for 4 IBCs](/flexibele-lekbak/opvangbak-4-ibc/)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ['[Spill tray for 10 IBCs](/flexibele-lekbak/opvangbak-10-ibc/)', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
+          ],
+          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and also resistant to diesel and petrol.'
+        },
+        after: [`The worked example (110% rule) and help with choosing are on the page [spill tray for IBCs](${L.ibc}).`]
       },
       {
         h: 'What are the dimensions of a 1,000-litre IBC?',
@@ -307,22 +330,6 @@ export default [
       {
         h: 'Is an IBC packaging or a storage tank?',
         p: [`According to the Dutch rules, an IBC is always packaging. It also counts as a storage tank if it stands in a fixed place and is filled or emptied by a tanker. This matters for the rules and for the spill tray that belongs underneath. It is explained per situation in [When is a spill tray mandatory?](${L.verplicht})`]
-      },
-      {
-        h: 'Spill tray for your IBCs',
-        p: ['A 1,000-litre IBC has a footprint of 1.20 × 1.00 m. If PGS 15 applies, the containment is at least 110% of the largest container: 1,100 litres for one full IBC. These are the standard sizes of our flexible spill trays for IBCs. Click a price to order:'],
-        table: {
-          cls: 'kb-table--sizes',
-          head: ['Number of IBCs', 'Spill tray dimensions (l × w × h)', 'Containment capacity', 'Starter (PVC)', 'Plus (EVA)'],
-          rows: [
-            ['[Spill tray for 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
-            ['[Spill tray for 2 IBCs](/flexibele-lekbak/opvangbak-2-ibc/)', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
-            ['[Spill tray for 4 IBCs](/flexibele-lekbak/opvangbak-4-ibc/)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
-            ['[Spill tray for 10 IBCs](/flexibele-lekbak/opvangbak-10-ibc/)', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
-          ],
-          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and also resistant to diesel and petrol.'
-        },
-        after: [`The worked example (110% rule) and help with choosing are on the page [spill tray for IBCs](${L.ibc}).`]
       }
     ],
     faq: [

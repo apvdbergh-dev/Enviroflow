@@ -217,10 +217,20 @@ export default [
     slug: 'ibc-afmetingen',
     kicker: 'Opvang',
     title: 'IBC afmetingen: maten, inhoud en gewicht van een IBC-container',
-    seoTitle: 'IBC afmetingen (1000 liter): maten, gewicht en tabel | EnviroFlow',
-    description: 'Een IBC van 1000 liter is 120 × 100 × 116 cm en weegt leeg 57 tot 63 kg. Tabel met de maten van IBC\'s van 300, 600, 800 en 1000 liter, plus het gewicht vol.',
+    seoTitle: 'IBC afmetingen 1000 liter: tabel, gewicht en passende lekbak',
+    description: 'Maten van IBC\'s van 300 tot 1000 liter in één tabel, met maattekening en gewicht leeg en vol. Plus: welke lekbak u nodig heeft voor 1, 2, 4 of 10 IBC\'s.',
     published: '2026-11-13',
-    updated: '2026-12-03',
+    updated: '2026-12-05',
+    // Maattekening direct onder "In het kort" (ook in de gestructureerde data). Maten uit dit artikel; zie scripts/make-ibc-drawing.mjs.
+    drawing: { src: '/assets/img/kennisbank/ibc-afmetingen-1000-liter.svg', png: '/assets/img/kennisbank/ibc-afmetingen-1000-liter.png', width: 900, height: 640, alt: 'Maattekening van een IBC van 1.000 liter: lengte 120 cm, breedte 100 cm, hoogte ongeveer 116 cm, inclusief pallet en kooi', caption: 'Maten volgens de datasheets van Schütz en Werit.' },
+    // Blok met de lekbakken voor 1, 2, 4 en 10 IBC's (opvangcapaciteit en vanaf-prijs uit de productgegevens).
+    picker: {
+      title: "Welke lekbak past onder uw IBC's?",
+      items: [['1 IBC', 'opvangbak-1-ibc', 'opvangbak-starter-1-ibc'], ["2 IBC's", 'opvangbak-2-ibc', 'opvangbak-starter-2-ibc'], ["4 IBC's", 'opvangbak-4-ibc', 'opvangbak-starter-4-ibc'], ["10 IBC's", 'opvangbak-10-ibc', 'opvangbak-starter-10-ibc']],
+      text: `Geldt PGS 15, dan moet een lekbak minimaal 110% van de grootste verpakking opvangen: 1.100 liter voor één volle IBC van 1.000 liter. [Zo rekent u de opvangcapaciteit uit](${L.capaciteit}).`
+    },
+    // Downloadbare PDF (één A4) met de maattabellen; de build maakt hem uit de tabellen hieronder.
+    download: { file: 'ibc-afmetingen-tabel.pdf', label: 'Download de tabel (PDF)', below: 'IBC afmetingen in één tabel', tables: ['IBC afmetingen in één tabel', 'Wat zijn de afmetingen van een IBC van 1.000 liter?', 'Afmetingen van een IBC van 300, 600 en 800 liter'], title: 'IBC afmetingen: maten en leeg gewicht', intro: 'Maten van IBC-containers van 300 tot 1.000 liter, inclusief pallet en kooi. Bron: datasheets van Schütz en Werit.', footer: 'EnviroFlow · www.enviroflow.nl/kennisbank/ibc-afmetingen/ · flexibele lekbakken voor IBC\'s: www.enviroflow.nl/flexibele-lekbak/' },
     image: { src: IMG + 'opvangbak-1-ibc.jpg', alt: 'IBC-container van 1.000 liter in een flexibele lekbak' },
     intro: 'Een standaard IBC-container van 1.000 liter is 120 cm lang, 100 cm breed en ongeveer 116 cm hoog. Leeg weegt hij 57 tot 63 kilo. Hieronder staan de maten en gewichten per inhoud en per pallet, rechtstreeks uit de datasheets van fabrikanten. Ook leest u hoe zwaar een volle IBC is, of u mag stapelen en welke lekbak eronder past.',
     takeaways: [
@@ -243,6 +253,22 @@ export default [
           ],
           note: 'Inclusief pallet en kooi. Bron: datasheets van Schütz en Werit. De details per fabrikant en pallet staan hieronder.'
         }
+      },
+      {
+        h: "Lekbak voor uw IBC's",
+        p: ["Een IBC van 1.000 liter heeft een grondvlak van 1,20 × 1,00 m. Geldt PGS 15, dan is de opvang minimaal 110% van de grootste verpakking: 1.100 liter voor één volle IBC. Dit zijn de standaardmaten van onze flexibele lekbakken voor IBC's. Klik op een prijs om te bestellen:"],
+        table: {
+          cls: 'kb-table--sizes',
+          head: ["Aantal IBC's", 'Afmetingen lekbak (l × b × h)', 'Opvangcapaciteit', 'Starter (PVC)', 'Plus (EVA)'],
+          rows: [
+            ['[Lekbak voor 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
+            ["[Lekbak voor 2 IBC's](/flexibele-lekbak/opvangbak-2-ibc/)", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ["[Lekbak voor 4 IBC's](/flexibele-lekbak/opvangbak-4-ibc/)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ["[Lekbak voor 10 IBC's](/flexibele-lekbak/opvangbak-10-ibc/)", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
+          ],
+          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel en benzine.'
+        },
+        after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [lekbak voor IBC's](${L.ibc}).`]
       },
       {
         h: 'Wat zijn de afmetingen van een IBC van 1.000 liter?',
@@ -315,22 +341,6 @@ export default [
       {
         h: 'Is een IBC een verpakking of een opslagtank?',
         p: [`Een IBC is volgens de regels altijd een verpakking. Hij telt daarnaast als opslagtank als hij op een vaste plaats staat en door een tankwagen wordt gevuld of geleegd. Dat maakt uit voor de regels en voor de lekbak die eronder hoort. Per situatie staat het in [Wanneer is een lekbak verplicht?](${L.verplicht})`]
-      },
-      {
-        h: "Lekbak voor uw IBC's",
-        p: ["Een IBC van 1.000 liter heeft een grondvlak van 1,20 × 1,00 m. Geldt PGS 15, dan is de opvang minimaal 110% van de grootste verpakking: 1.100 liter voor één volle IBC. Dit zijn de standaardmaten van onze flexibele lekbakken voor IBC's. Klik op een prijs om te bestellen:"],
-        table: {
-          cls: 'kb-table--sizes',
-          head: ["Aantal IBC's", 'Afmetingen lekbak (l × b × h)', 'Opvangcapaciteit', 'Starter (PVC)', 'Plus (EVA)'],
-          rows: [
-            ['[Lekbak voor 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
-            ["[Lekbak voor 2 IBC's](/flexibele-lekbak/opvangbak-2-ibc/)", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
-            ["[Lekbak voor 4 IBC's](/flexibele-lekbak/opvangbak-4-ibc/)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
-            ["[Lekbak voor 10 IBC's](/flexibele-lekbak/opvangbak-10-ibc/)", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
-          ],
-          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel en benzine.'
-        },
-        after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [lekbak voor IBC's](${L.ibc}).`]
       }
     ],
     faq: [

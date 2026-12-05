@@ -466,8 +466,10 @@ function compareBlock(c) {
 
 // Link vanaf de productpagina naar de hoofdpagina van het onderwerp (één hoofdpagina per zoekvraag).
 const WATER_CATS = ['mobiele-watertanks', 'open-zelfdragende-tanks', 'industriele-water-en-buffertanks'];
-function hubLink(c) {
-  if (c.id === 'flexibele-opvangbakken') return `<p>${T('Alle maten, prijzen en de uitleg over de 110%-regel vindt u op de pagina', 'All sizes, prices and the explanation of the 110% rule are on the page')} <a href="/flexibele-lekbak/">${T("lekbak voor IBC's en vaten", 'spill tray for IBCs and drums')}</a>.</p>`;
+function hubLink(c, p) {
+  // Bij lekbakken voor IBC's ook een link naar de maten van een IBC (anker "IBC afmetingen").
+  const ibcMaten = p?.attributes?.ibcCount ? ` ${T('Hoe groot een IBC is, staat bij', 'How big an IBC is can be found under')} <a href="/kennisbank/ibc-afmetingen/">${T('IBC afmetingen', 'IBC dimensions')}</a>.` : '';
+  if (c.id === 'flexibele-opvangbakken') return `<p>${T('Alle maten, prijzen en de uitleg over de 110%-regel vindt u op de pagina', 'All sizes, prices and the explanation of the 110% rule are on the page')} <a href="/flexibele-lekbak/">${T("lekbak voor IBC's en vaten", 'spill tray for IBCs and drums')}</a>.${ibcMaten}</p>`;
   if (c.id === 'drinkwatertanks') return `<p>${T('Uitleg, tips en veelgestelde vragen vindt u op de pagina', 'Explanation, tips and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/drinkwatertanks/">${T('drinkwatertank voor korte projecten', 'drinking water tank for short projects')}</a>. ${T('Alle tanks voor water op locatie vergelijkt u bij', 'All tanks for water on location are compared under')} <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">${T('tijdelijke wateropslag', 'temporary water storage')}</a>.</p>`;
   if (c.id === 'brandwatertanks') return `<p>${T('Uitleg en veelgestelde vragen vindt u op de pagina', 'Explanation and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/brandwatertanks/">${T('flexibele bluswatertank', 'flexible fire water tank')}</a>. ${T('Hoe u een bluswatervoorziening regelt, leest u in', 'How to arrange a fire water supply is explained in')} <a href="/kennisbank/bluswatervoorziening-met-een-flexibele-tank/">${T('bluswatervoorziening regelen', 'arranging a fire water supply')}</a>.</p>`;
   if (c.id === 'mest-en-slurrytanks') return `<p>${T('Alle maten, de regels voor mestopslag (met bron) en veelgestelde vragen vindt u op de pagina', 'All sizes, the rules for manure storage (with source) and frequently asked questions are on the page')} <a href="/producten/flexibele-tanks/mest-en-slurrytanks/">${T('mestzak voor drijfmest en digestaat', 'manure bag for slurry and digestate')}</a>.</p>`;
@@ -528,7 +530,7 @@ export function productPage(p, ctx) {
 
 <section class="section section--tight"><div class="container product-detail">
   <div class="product-detail__main">
-    <section id="toepassing" class="pd-block"><h2>${T('Waarvoor is dit product?', 'What is this product for?')}</h2>${p.purpose.map((x) => `<p>${esc(x)}</p>`).join('')}${hubLink(c)}</section>
+    <section id="toepassing" class="pd-block"><h2>${T('Waarvoor is dit product?', 'What is this product for?')}</h2>${p.purpose.map((x) => `<p>${esc(x)}</p>`).join('')}${hubLink(c, p)}</section>
     <section id="voordelen" class="pd-block"><h2>${T('Belangrijkste voordelen', 'Key benefits')}</h2><ul class="check-list">${p.benefits.slice(0, 4).map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></section>
     <section id="specificaties" class="pd-block"><h2>${T('Specificaties', 'Specifications')}</h2>
       <table class="spec-table"><caption class="sr-only">${T('Specificaties', 'Specifications')} ${esc(p.name)}</caption><tbody>

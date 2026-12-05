@@ -1088,3 +1088,24 @@ a.contact-card:hover span { text-decoration: underline; text-underline-offset: 3
 .kb-summary a:hover { color: var(--accent); }
 .buybox__help a { display: inline-block; padding-block: 3px; } /* tikdoel minimaal 24 px */
 input[type="file"] { min-height: 32px; }
+
+/* Kennisbank: maattekening, keuzeblok lekbakken en downloadknop (bijv. /kennisbank/ibc-afmetingen/) */
+.kb-drawing { margin: 28px 0 8px; }
+.kb-drawing img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.kb-drawing figcaption { margin-top: 8px; font-size: .875rem; color: var(--ink-3); }
+.ibc-pick { margin: 28px 0 8px; padding: 22px; border-radius: var(--r-sm); background: var(--mist); }
+.ibc-pick h2 { margin: 0 0 14px; font-size: 1.25rem; }
+.ibc-pick__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .ibc-pick__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ibc-pick__card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; color: var(--ink); text-decoration: none; transition: border-color 200ms ease; }
+.ibc-pick__card:hover { border-color: var(--deep); }
+.ibc-pick__label { font-weight: 700; font-size: 1.0625rem; color: var(--deep); }
+.ibc-pick__cap { font-size: .875rem; color: var(--ink-2); }
+.ibc-pick__price { font-size: .875rem; color: var(--ink-2); }
+.ibc-pick__price strong { font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ibc-pick__go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; font-weight: 600; color: var(--deep); }
+.ibc-pick__go .ic { width: 14px; height: 14px; }
+.ibc-pick__note { margin: 14px 0 0; font-size: .9375rem; }
+.kb-download { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 24px; }
+.kb-download .btn .ic { width: 18px; height: 18px; margin-right: 6px; }
+.kb-download span { font-size: .875rem; color: var(--ink-3); }

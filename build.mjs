@@ -1,5 +1,6 @@
 // Statische sitegenerator voor EnviroFlow. Gebruik: node build.mjs  (output in ./dist)
 import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync } from 'node:fs';
+import { tablePdf } from './src/lib/pdf-table.mjs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,7 @@ import { legalPages, LEGAL_CHOICES } from './src/content/nl/legal.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
+const PDF_LOGO = readFileSync(join(root, 'src/assets/img/enviroflow-logo-pdf.jpg')); // 1040 × 110 px, wit, voor PDF-downloads
 const readJson = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 const raw = { site: readJson('src/data/site.json'), brands: readJson('src/data/brands.json'), categories: readJson('src/data/categories.json'), products: readJson('src/data/products.json') };
 const rawContent = {
@@ -137,6 +139,12 @@ for (const lang of LANGS) {
   // emit(content.projectTemplatePage(ctx));
   emit(content.knowledgeOverview(ctx));
   articles.forEach((a) => emit(content.articlePage(a, ctx)));
+  // Downloadbare maattabel (PDF, één A4) bij artikelen met `download`: gemaakt uit dezelfde tabellen als op de pagina.
+  for (const a of articles.filter((x) => x.download)) {
+    const tables = a.download.tables.map((h) => { const s = a.sections.find((x) => x.h === h); if (!s?.table) throw new Error(`Tabel "${h}" niet gevonden in ${a.slug}`); return { h, ...s.table }; });
+    mkdirSync(join(dist, 'assets/downloads'), { recursive: true });
+    writeFileSync(join(dist, 'assets/downloads', a.download.file), tablePdf({ title: a.download.title, intro: a.download.intro, tables, footer: a.download.footer, logo: PDF_LOGO, logoW: 1040, logoH: 110 }));
+  }
   guides.forEach((g) => emit(content.articlePage(g, ctx)));
   emit(content.aboutPage(ctx));
   emit(content.partnersPage(ctx));

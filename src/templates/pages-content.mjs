@@ -133,6 +133,20 @@ export function articlePage(a, ctx) {
   const shopCats = (a.categories || []).map((id) => ctx.categoryById[id]).filter((c) => c && c.active !== false).slice(0, 3);
   const fromPrice = (c) => { const pr = ctx.products.filter((p) => p.category === c.id && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price); return pr.length ? ` ${T('Vanaf', 'From')} ${fmtEUR(Math.min(...pr))} ${ctx.t.pricesExcl}.` : ''; };
   const shop = shopCats.length ? `<nav class="kb-shop" aria-label="${T('Producten bij dit onderwerp', 'Products for this topic')}"><p class="kb-shop__title">${T('Direct naar de producten', 'Go straight to the products')}</p><ul class="index-list">${shopCats.map((c) => `<li><a href="${ctx.urls.category(c)}"><span class="index-list__name">${esc(c.name)}</span><span class="index-list__text">${esc(c.short)}${fromPrice(c)}</span>${icon('arrow')}</a></li>`).join('')}</ul></nav>` : '';
+  // Optioneel: maattekening, keuzeblok met lekbakken en een downloadbare tabel (PDF) direct onder "In het kort".
+  const drawing = a.drawing ? `<figure class="kb-drawing"><img src="${esc(a.drawing.src)}" alt="${esc(a.drawing.alt)}" width="${a.drawing.width}" height="${a.drawing.height}" loading="lazy" decoding="async"><figcaption>${esc(a.drawing.caption)}</figcaption></figure>` : '';
+  const picker = a.picker ? (() => {
+    const cards = a.picker.items.map(([label, plusId, starterId]) => {
+      const plus = ctx.products.find((p) => p.id === plusId); const starter = ctx.products.find((p) => p.id === starterId);
+      if (!plus) throw new Error(`Onbekend product ${plusId} in picker van ${a.slug}`);
+      const prices = [plus, starter].filter((p) => p && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price);
+      const from = prices.length ? Math.min(...prices) : null;
+      return `<li><a class="ibc-pick__card" href="${ctx.urls.product(plus)}"><span class="ibc-pick__label">${esc(label)}</span><span class="ibc-pick__cap">${esc(plus.specs.capaciteit)} ${T('opvang', 'containment')}</span>${from ? `<span class="ibc-pick__price">${T('vanaf', 'from')} <strong data-price-excl="${from}">${fmtEUR(from)}</strong> <span data-vat-label>${ctx.t.pricesExcl}</span></span>` : ''}<span class="ibc-pick__go">${T('Bekijk lekbak', 'View spill tray')} ${icon('arrow')}</span></a></li>`;
+    }).join('');
+    return `<section class="ibc-pick" aria-labelledby="h-ibc-pick"><h2 id="h-ibc-pick">${esc(a.picker.title)}</h2><ul class="ibc-pick__grid">${cards}</ul><p class="ibc-pick__note">${inline(a.picker.text)}</p></section>`;
+  })() : '';
+  const dlPath = a.download ? `/assets/downloads/${a.download.file}` : '';
+  const dlBtn = a.download ? `<p class="kb-download"><a class="btn btn--ghost" href="${dlPath}" download>${icon('download')}${esc(a.download.label)}</a> <span>PDF, A4</span></p>` : '';
   const body = fillPrices(`
 <article class="kb-article">
   <header class="kb-hero">
@@ -150,8 +164,9 @@ export function articlePage(a, ctx) {
     <div class="kb-body">
       <details class="kb-toc-mobile"><summary>${T('In dit artikel', 'In this article')}${icon('chevron')}</summary><ol>${toc}</ol></details>
       <div class="kb-summary"><h2>${T('In het kort', 'In short')}</h2><ul class="check-list">${a.takeaways.map((x) => `<li>${icon('check')}<span>${inline(x)}</span></li>`).join('')}</ul></div>
+      ${drawing}${picker}
       ${shop}
-      ${a.sections.map(sectionHtml).join('\n')}
+      ${a.sections.map((s) => sectionHtml(s) + (s.h === a.download?.below ? dlBtn : '')).join('\n')}
       ${sourcesBlock(a.sources)}
     </div>
   </div>
@@ -164,7 +179,7 @@ ${faq.html}
   // Gidspagina's (zoals /waarom-flexibel/) gebruiken dezelfde opbouw, maar met een eigen adres.
   const path = a.path || `/kennisbank/${a.slug}/`;
   const crumbs = a.path ? [H, { name: a.crumb, url: a.path }] : [H, { name: T('Kennisbank', 'Knowledge base'), url: '/kennisbank/' }, { name: a.title, url: path }];
-  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, image: [abs(a.image.src)], inLanguage: T('nl-NL', 'en'), datePublished: a.published || a.updated, dateModified: a.updated, mainEntityOfPage: abs(path), author: { '@type': 'Organization', name: 'EnviroFlow', url: ctx.site.baseUrl }, publisher: { '@type': 'Organization', name: 'EnviroFlow', logo: { '@type': 'ImageObject', url: abs('/assets/img/enviroflow-logo.png') } } };
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, image: [...(a.drawing ? [abs(a.drawing.png)] : []), abs(a.image.src)], inLanguage: T('nl-NL', 'en'), datePublished: a.published || a.updated, dateModified: a.updated, mainEntityOfPage: abs(path), author: { '@type': 'Organization', name: 'EnviroFlow', url: ctx.site.baseUrl }, publisher: { '@type': 'Organization', name: 'EnviroFlow', logo: { '@type': 'ImageObject', url: abs('/assets/img/enviroflow-logo.png') } } };
   return { path, title: a.seoTitle || `${a.title} | EnviroFlow`, description: a.description, ogImage: a.image.src, ogAlt: a.image.alt, ogType: 'article', ogExtra: `<meta property="article:published_time" content="${a.published || a.updated}"><meta property="article:modified_time" content="${a.updated}">`, body, crumbs, jsonld: [ld, faq.ld].filter(Boolean) };
 }
 
