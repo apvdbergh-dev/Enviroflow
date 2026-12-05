@@ -139,9 +139,11 @@ export function articlePage(a, ctx) {
     const cards = a.picker.items.map(([label, plusId, starterId]) => {
       const plus = ctx.products.find((p) => p.id === plusId); const starter = ctx.products.find((p) => p.id === starterId);
       if (!plus) throw new Error(`Onbekend product ${plusId} in picker van ${a.slug}`);
-      const prices = [plus, starter].filter((p) => p && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price);
-      const from = prices.length ? Math.min(...prices) : null;
-      return `<li><a class="ibc-pick__card" href="${ctx.urls.product(plus)}"><span class="ibc-pick__label">${esc(label)}</span><span class="ibc-pick__cap">${esc(plus.specs.capaciteit)} ${T('opvang', 'containment')}</span>${from ? `<span class="ibc-pick__price">${T('vanaf', 'from')} <strong data-price-excl="${from}">${fmtEUR(from)}</strong> <span data-vat-label>${ctx.t.pricesExcl}</span></span>` : ''}<span class="ibc-pick__go">${T('Bekijk lekbak', 'View spill tray')} ${icon('arrow')}</span></a></li>`;
+      // Het kaartje linkt naar de uitvoering waarvan de vanaf-prijs getoond wordt (meestal de Starter); daaronder een link naar de Plus.
+      const priced = [plus, starter].filter((p) => p && hasRealPrice(p) && !p.quoteOnly).sort((x, y) => x.price - y.price);
+      const main = priced[0] || plus;
+      const alt = main !== plus ? `<a class="ibc-pick__alt" href="${ctx.urls.product(plus)}">${T('of bekijk de Plus (EVA)', 'or view the Plus (EVA)')}</a>` : '';
+      return `<li><a class="ibc-pick__card" href="${ctx.urls.product(main)}"><span class="ibc-pick__label">${esc(label)}</span><span class="ibc-pick__cap">${esc(main.specs.capaciteit)} ${T('opvang', 'containment')}</span>${priced.length ? `<span class="ibc-pick__price">${T('vanaf', 'from')} <strong data-price-excl="${main.price}">${fmtEUR(main.price)}</strong> <span data-vat-label>${ctx.t.pricesExcl}</span></span>` : ''}<span class="ibc-pick__go">${main.line === 'Starter' ? 'Starter (PVC)' : T('Bekijk lekbak', 'View spill tray')} ${icon('arrow')}</span></a>${alt}</li>`;
     }).join('');
     return `<section class="ibc-pick" aria-labelledby="h-ibc-pick"><h2 id="h-ibc-pick">${esc(a.picker.title)}</h2><ul class="ibc-pick__grid">${cards}</ul><p class="ibc-pick__note">${inline(a.picker.text)}</p></section>`;
   })() : '';
