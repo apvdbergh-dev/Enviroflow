@@ -554,8 +554,8 @@ mark.placeholder { background: var(--amber-bg); color: var(--amber); padding: 0 
 .gallery__main img { mix-blend-mode: multiply; }
 .gallery__main > * { animation: crossfade 360ms var(--ease-out); }
 @keyframes crossfade { from { opacity: .3; filter: blur(4px); } }
-.gallery__thumbs { list-style: none; display: flex; gap: 10px; padding: 0; margin: 12px 0 0; flex-wrap: wrap; }
-.gallery__thumbs li { width: 84px; }
+.gallery__thumbs { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 84px)); gap: 10px; padding: 0; margin: 12px 0 0; } /* tot 5 miniaturen op één rij, ook op een telefoon */
+.gallery__thumbs li { min-width: 0; }
 .gallery__thumbs button { padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--mist); cursor: pointer; width: 100%; overflow: hidden; transition: border-color 200ms ease, transform 160ms var(--ease-out); }
 .gallery__thumbs button:active { transform: scale(.96); }
 .gallery__thumbs button[aria-current="true"] { border-color: var(--deep); box-shadow: 0 0 0 1px var(--deep); }
