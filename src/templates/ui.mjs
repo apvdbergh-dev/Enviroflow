@@ -53,9 +53,9 @@ export const logoDark = () => `<img class="logo-dark" src="/assets/img/enviroflo
 
 /** Afbeelding of beschrijvende placeholder. img = { src, alt, width, height } */
 /** `sizes` voor foto's in kaarten van een raster (smal op desktop, bijna schermbreed op een telefoon). */
-export const CARD_SIZES = '(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 300px';
+export const CARD_SIZES = '(max-width: 640px) 92vw, (max-width: 1279px) 47vw, 400px'; // gemeten: kaarten zijn op desktop ca. 390 px breed
 
-export function media(img, ratio = '4-3', eager = false, sizes = '(max-width: 700px) 100vw, 600px') {
+export function media(img, ratio = '4-3', eager = false, sizes = '(max-width: 860px) 100vw, 650px') {
   if (img && img.src) {
     const base = img.src.replace(/\.(jpe?g|png|webp)$/i, '');
     // Productfoto's hebben ook versies van 400 en 800 px breed (voor kaarten en telefoons).
@@ -111,7 +111,7 @@ export function sectionHtml(s) {
   ${table}
   ${(s.after || []).map((x) => `<p>${inline(x)}</p>`).join('')}
   ${s.callout ? `<aside class="kb-callout">${icon('info')}<div><strong>${esc(s.callout.t)}</strong><p>${inline(s.callout.d)}</p></div></aside>` : ''}
-  ${s.image ? `<figure class="kb-figure">${media(s.image, '16-9')}<figcaption>${esc(s.image.caption || '')}</figcaption></figure>` : ''}
+  ${s.image ? `<figure class="kb-figure">${media(s.image, '16-9', false, '(max-width: 860px) 100vw, 800px')}<figcaption>${esc(s.image.caption || '')}</figcaption></figure>` : ''}
 </section>`;
 }
 

@@ -12,7 +12,7 @@ const sourcesBlock = (sources) => sources?.length ? `<div class="sources"><h3>${
 
 /* ---------------------------------------------------------------- oplossingen */
 export function solutionsOverview(ctx) {
-  const body = `<section class="page-head"><div class="container"><h1>${T('Oplossingen', 'Solutions')}</h1><p class="lead">${T('Begin bij uw situatie. Per vraagstuk leest u waar u op let en welke oplossingen passen.', 'Start from your situation. For each issue, read what to look out for and which solutions fit.')}</p></div></section>
+  const body = `<section class="page-head"><div class="container page-head__grid"><div><h1>${T('Oplossingen', 'Solutions')}</h1><p class="lead">${T('Begin bij uw situatie. Per vraagstuk leest u waar u op let en welke oplossingen passen.', 'Start from your situation. For each issue, read what to look out for and which solutions fit.')}</p></div>${media({ src: '/assets/img/producten/opvangbak-ibc-gestapeld.jpg', alt: T("Gestapelde IBC's op pallets in een flexibele lekbak in een magazijn", 'Stacked IBCs on pallets in a flexible spill tray in a warehouse') }, '4-3', true)}</div></section>
 <section class="section section--tight"><div class="container problem-grid">${ctx.solutions.map((s) => `<a class="ptile" href="${solutionUrl(s)}"><span>${esc(s.tile)}</span>${icon('arrow')}</a>`).join('')}<a class="ptile ptile--alt" href="/keuzehulp/"><span>${T('Iets anders? Gebruik de keuzehulp', 'Something else? Use the selection guide')}</span>${icon('compass')}</a></div></section>
 <div class="container section--tight">${adviceBlock(ctx.site)}</div>`;
   return { path: '/oplossingen/', title: T('Oplossingen per situatie | EnviroFlow', 'Solutions by situation | EnviroFlow'), description: T("IBC's opslaan, tijdelijke wateropslag, bluswater, brandstof, mest of wateroverlast: bekijk de oplossingen van EnviroFlow per situatie.", 'Storing IBCs, temporary water storage, fire water, fuel, manure or flooding: view the EnviroFlow solutions by situation.'), body, crumbs: [H, { name: T('Oplossingen', 'Solutions'), url: '/oplossingen/' }] };
@@ -64,7 +64,7 @@ export function sectorPage(s, ctx) {
   const body = `
 <section class="sec-hero-wrap"><div class="container">
   <div class="sec-hero">
-    <div class="sec-hero__bg">${media(s.image, '21-9', true)}</div>
+    <div class="sec-hero__bg">${media(s.image, '21-9', true, '(max-width: 1240px) 100vw, 1200px')}</div>
     <div class="sec-hero__inner"><p class="eyebrow">Sector</p><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>
       <div class="btn-row"><a class="btn btn--accent" href="/offerte-aanvragen/?type=advies">${T('Advies aanvragen', 'Request advice')}</a><a class="btn btn--outline-light" href="tel:${ctx.site.phonePrimary.tel}">${icon('phone')}${ctx.site.phonePrimary.display}</a></div></div>
   </div>
@@ -143,7 +143,7 @@ export function articlePage(a, ctx) {
       ${a.cta?.length ? `<div class="btn-row kb-hero__cta">${a.cta.map((b, i) => `<a class="btn ${i ? 'btn--ghost' : 'btn--primary'}" href="${esc(b.href)}">${esc(b.label)}</a>`).join('')}</div>` : ''}
       <p class="kb-meta"><span>${icon('file')}${readLabel(a)}</span><span>${T('Bijgewerkt op', 'Updated on')} ${fmtDate(a.updated)}</span><span>${T('Door', 'By')} EnviroFlow</span></p>
     </div>
-    <div class="container kb-hero__media">${media(a.image, '21-9', true)}</div>
+    <div class="container kb-hero__media">${media(a.image, '21-9', true, '(max-width: 1240px) 100vw, 1200px')}</div>
   </header>
   <div class="container kb-layout">
     <aside class="kb-toc"><nav aria-label="${T('In dit artikel', 'In this article')}"><p class="kb-toc__title">${T('In dit artikel', 'In this article')}</p><ol>${toc}</ol></nav></aside>

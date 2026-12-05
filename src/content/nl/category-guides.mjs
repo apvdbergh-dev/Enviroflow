@@ -136,10 +136,63 @@ export default {
       }
     ]
   },
+  'wasmatten-voertuigen': {
+    sections: [
+      {
+        h: 'Wasmat voor een vrachtwagen, bus of landbouwvoertuig',
+        image: { src: IMG + 'wasmat-met-oprijstroken.jpg', alt: 'Wasmat met rode oprijstroken', caption: 'Standaardwasmat met oprijstroken. Voor grotere voertuigen maakt de fabrikant een wasmat op maat.' },
+        p: [
+          'De wasmatten van 6 × 3 m en 8 × 4 m zijn bedoeld voor auto\'s, bestelbussen en andere kleine voertuigen. Voor motoren is er de wasmat van 2,6 × 1,5 m.',
+          'Wast u vrachtwagens, bussen, trekkers of andere landbouwvoertuigen? Dan laat u een [wasmat op maat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) maken. Geef de afmetingen van het grootste voertuig door; u ontvangt een offerte.'
+        ]
+      }
+    ]
+  },
+  'maatwerk': {
+    sections: [
+      {
+        h: 'Veelgevraagd maatwerk',
+        image: { src: IMG + 'opvangbak-aggregaat.jpg', alt: 'Aggregaat in een flexibele lekbak in zwart EVA', caption: 'Een lekbak onder een aggregaat. Een afwijkende maat rond een machine is op aanvraag mogelijk.' },
+        p: ['Voor deze producten is een uitvoering op maat mogelijk. Op de productpagina vindt u de gegevens en vraagt u direct een offerte aan.'],
+        list: [
+          '[Wasmat op maat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) voor vrachtwagens, bussen en landbouwvoertuigen',
+          '[Dekzeil of hoes op maat](/producten/overige-oplossingen/dekzeilen-en-hoezen/dekzeil-op-maat/) voor machines, installaties en opslag',
+          '[Flexibele lekbak](/flexibele-lekbak/) in een afwijkende maat, bijvoorbeeld rond een machine'
+        ]
+      }
+    ]
+  },
+  'decontaminatiebaden-personen': {
+    sections: [
+      {
+        h: 'Opbouw van het decontaminatiebad',
+        p: ['Het bad heeft opblaasbare randen van 20 cm hoog. U vouwt het uit, blaast de randen op en het bad is klaar voor gebruik. Na de inzet laat u het leeglopen, vouwt u het op en neemt u het mee.'],
+        image: { src: IMG + 'decontaminatiemat-personen-3.jpg', alt: 'Decontaminatiebad voor personen met opblaasbare randen, leeg', caption: 'Het decontaminatiebad, leeg en met opgeblazen randen.' }
+      }
+    ]
+  },
+  'afvalwatertanks': {
+    sections: [
+      {
+        h: 'Afvalwater tijdelijk opslaan',
+        p: ['De Waterbase W is een dichte, verplaatsbare tank voor afvalwater en vuil water. Hij heeft geen vaste verankering nodig en staat volgens de fabrikant in ongeveer 30 minuten. Alle tanks voor water op locatie vergelijkt u bij [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
+        image: { src: IMG + 'waterbase-w-3.jpg', alt: 'Gevulde flexibele tanks voor afvalwater naast elkaar op een terrein', caption: 'Meerdere gevulde Waterbase W-tanks naast elkaar.' }
+      }
+    ]
+  },
+  'geluidsabsorberende-matten': {
+    sections: [
+      {
+        h: 'Zo bouwt u een geluidsscherm',
+        p: ['De Exnoiser-matten bevestigt u aan bouwhekken, steigers of andere constructies. Zo bouwt u een tijdelijk geluidsscherm rond een bouwplaats, boorlocatie of installatie.'],
+        image: { src: IMG + 'exnoiser-3.jpg', alt: 'Monteur hangt een Exnoiser-geluidsmat op aan een scherm', caption: 'Een Exnoiser-mat wordt opgehangen.' }
+      }
+    ]
+  },
   'flexibele-opvangbakken': {
     // Direct onder de kop: de maten per aantal IBC's (de meest gezochte vraag), met links naar de productpagina's.
     top: {
-      h: "Welke maat voor 1, 2, 4 of 10 IBC's?",
+      h: "Welke maat voor 1, 2, 3, 4, 6 of 10 IBC's?",
       p: ["Een IBC bevat meestal 1.000 liter. Volgens PGS 15 moet de opvang minimaal 110% van de grootste verpakking zijn: voor volle IBC's van 1.000 liter is dat 1.100 liter. Alle maten hieronder vangen meer op. Volgens de fabrikant blijft er ook met de IBC's in de bak minimaal 110% van de grootste IBC over. Hoe u rekent, leest u bij [PGS 15 en de 110%-regel](#pgs-15-en-de-110-regel)."],
       cta: true,
       table: {
@@ -148,10 +201,12 @@ export default {
         rows: [
           ['1 IBC', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
           ["2 IBC's", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+          ["3 IBC's", '3,69 × 1,75 × 0,35 m', '2.147 liter', 'Op aanvraag', '[Op aanvraag](/flexibele-lekbak/opvangbak-3-ibc/)'],
           ["4 IBC's (op een rij)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+          ["6 IBC's", '3,69 × 2,95 × 0,35 m', '3.619 liter', 'Op aanvraag', '[Op aanvraag](/flexibele-lekbak/opvangbak-6-ibc/)'],
           ["10 IBC's", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen.'
+        note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen. De maten voor 3 en 6 IBC\'s leveren wij op aanvraag: u ontvangt een offerte.'
       },
       after: [
         '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, ook geschikt voor diesel en benzine, en heeft 7 jaar fabrieksgarantie.',

@@ -83,7 +83,7 @@
         })
         .catch(function (err) {
           status.hidden = false; status.className = 'form-status err';
-          status.textContent = err.message + L(' Probeer het opnieuw, mail naar Info@enviroflow.nl of bel ', ' Please try again, email Info@enviroflow.nl or call ') + EF.phone.display + '.';
+          status.textContent = err.message + L(' Probeer het opnieuw, mail naar info@enviroflow.nl of bel ', ' Please try again, email info@enviroflow.nl or call ') + EF.phone.display + '.';
           btn.disabled = false; btn.textContent = label;
         });
     });

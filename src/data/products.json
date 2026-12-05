@@ -54,6 +54,24 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-vat-detail.jpg",
+        "alt": "Close-up van een vat in een flexibele lekbak: zwart EVA-weefsel met oranje band en EXFLO-label",
+        "width": 1180,
+        "height": 885
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
+        "alt": "Vaten op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -144,6 +162,24 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-vat-detail.jpg",
+        "alt": "Close-up van een vat in een flexibele lekbak: zwart EVA-weefsel met oranje band en EXFLO-label",
+        "width": 1180,
+        "height": 885
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
+        "alt": "Vaten op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -231,6 +267,24 @@
       {
         "src": "/assets/img/producten/opvangbak-leeg.jpg",
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-vat-detail.jpg",
+        "alt": "Close-up van een vat in een flexibele lekbak: zwart EVA-weefsel met oranje band en EXFLO-label",
+        "width": 1180,
+        "height": 885
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
+        "alt": "Vaten op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
         "width": 1200,
         "height": 900
       }
@@ -329,6 +383,18 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-ibc-bovenaanzicht.jpg",
+        "alt": "Bovenaanzicht van een IBC in een flexibele lekbak in zwart EVA",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
       }
     ],
     "specs": {
@@ -425,6 +491,18 @@
         "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -459,6 +537,108 @@
     ],
     "featured": true,
     "source": "https://exflo.eu/product/2-ibc-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-3-ibc",
+    "slug": "opvangbak-3-ibc",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak voor 3 IBC's",
+    "seoTitle": "Lekbak voor 3 IBC's in EVA, 2.147 liter | EnviroFlow",
+    "feedTitle": "Flexibele lekbak voor 3 IBC's",
+    "line": null,
+    "sku": null,
+    "short": "Flexibele IBC opvangbak voor drie IBC's. Opvangcapaciteit 2.147 liter.",
+    "purpose": [
+      "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder drie IBC's van 1.000 liter. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+    ],
+    "benefits": [
+      "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
+      "7 jaar fabrieksgarantie",
+      "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Opslag van drie IBC's",
+      "Magazijnen en werkplaatsen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      },
+      {
+        "label": "Chemische bestendigheidstabel opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-chemische-bestendigheid.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-chemical-resistance.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-leeg.jpg",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/sfeer-opslag-vaten.jpg",
+        "alt": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "3,69 × 1,75 × 0,35 m (l × b × h)",
+      "capaciteit": "2.147 liter",
+      "materiaal": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−40 °C tot +70 °C",
+      "chemischeBestendigheid": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+      "garantie": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
+      "certificering": "Volgens de fabrikant geschikt voor ATEX-zone 2 (categorie 3G, richtlijn 2014/34/EU), ook voor stoffen uit subgroep IIA, IIB en IIC"
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": 3,
+      "drumCount": null,
+      "capacityL": 2147,
+      "dimensions": "3,69 × 1,75 × 0,35 m",
+      "material": "EVA-weefsel",
+      "application": [
+        "IBC's"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-2-ibc",
+      "opvangbak-4-ibc",
+      "opvangbak-6-ibc"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-4-ibc",
@@ -521,6 +701,18 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-4-ibc-hal.jpg",
+        "alt": "Vier IBC's in een smalle flexibele lekbak in zwart EVA in een bedrijfshal",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-opgevouwen.jpg",
+        "alt": "Opgevouwen flexibele lekbak in zwart EVA met de losse steunbeugels erop",
+        "width": 1013,
+        "height": 760
       }
     ],
     "specs": {
@@ -555,6 +747,108 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/4-ibc-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-6-ibc",
+    "slug": "opvangbak-6-ibc",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak voor 6 IBC's",
+    "seoTitle": "Lekbak voor 6 IBC's in EVA, 3.619 liter | EnviroFlow",
+    "feedTitle": "Flexibele lekbak voor 6 IBC's",
+    "line": null,
+    "sku": null,
+    "short": "Flexibele IBC opvangbak voor zes IBC's. Opvangcapaciteit 3.619 liter.",
+    "purpose": [
+      "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder zes IBC's van 1.000 liter. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+    ],
+    "benefits": [
+      "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
+      "7 jaar fabrieksgarantie",
+      "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Opslag van zes IBC's",
+      "Magazijnen en opslaghallen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      },
+      {
+        "label": "Chemische bestendigheidstabel opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-chemische-bestendigheid.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-chemical-resistance.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-leeg.jpg",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-ibc-gestapeld.jpg",
+        "alt": "Gestapelde IBC's op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "3,69 × 2,95 × 0,35 m (l × b × h)",
+      "capaciteit": "3.619 liter",
+      "materiaal": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−40 °C tot +70 °C",
+      "chemischeBestendigheid": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+      "garantie": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
+      "certificering": "Volgens de fabrikant geschikt voor ATEX-zone 2 (categorie 3G, richtlijn 2014/34/EU), ook voor stoffen uit subgroep IIA, IIB en IIC"
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": 6,
+      "drumCount": null,
+      "capacityL": 3619,
+      "dimensions": "3,69 × 2,95 × 0,35 m",
+      "material": "EVA-weefsel",
+      "application": [
+        "IBC's"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-4-ibc",
+      "opvangbak-10-ibc",
+      "opvangbak-3-ibc"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-10-ibc",
@@ -617,6 +911,18 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-ibc-gestapeld.jpg",
+        "alt": "Gestapelde IBC's op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
       }
     ],
     "specs": {
@@ -707,6 +1013,18 @@
         "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-opgevouwen.jpg",
+        "alt": "Opgevouwen flexibele lekbak in zwart EVA met de losse steunbeugels erop",
+        "width": 1013,
+        "height": 760
       }
     ],
     "specs": {
@@ -741,6 +1059,108 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/generator-spill-containment-berm-3-x-15-m/"
+  },
+  {
+    "id": "opvangbak-aggregaat-groot",
+    "slug": "opvangbak-aggregaat-groot",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak voor aggregaat (5,2 × 2 m)",
+    "seoTitle": "Lekbak voor groot aggregaat in EVA, 3.458 liter | EnviroFlow",
+    "feedTitle": "Flexibele lekbak voor aggregaat (5,2 × 2 m)",
+    "line": null,
+    "sku": null,
+    "short": "Grote opvangbak onder een aggregaat, pomp of koelmachine. Opvangcapaciteit 3.458 liter.",
+    "purpose": [
+      "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder een groot aggregaat, een pomp of een koelmachine bij een storing of brandstoflek. Zo komt olie, brandstof of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+    ],
+    "benefits": [
+      "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
+      "7 jaar fabrieksgarantie",
+      "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Grote aggregaten en noodstroom",
+      "Pompen en koelmachines",
+      "Bouw- en evenemententerreinen"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      },
+      {
+        "label": "Chemische bestendigheidstabel opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-chemische-bestendigheid.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-chemical-resistance.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-leeg.jpg",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-aggregaat.jpg",
+        "alt": "Voorbeeld: aggregaat in een flexibele lekbak in zwart EVA (kleinere maat)",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "5,20 × 2,00 × 0,35 m (l × b × h)",
+      "capaciteit": "3.458 liter",
+      "materiaal": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−40 °C tot +70 °C",
+      "chemischeBestendigheid": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+      "garantie": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
+      "certificering": "Volgens de fabrikant geschikt voor ATEX-zone 2 (categorie 3G, richtlijn 2014/34/EU), ook voor stoffen uit subgroep IIA, IIB en IIC"
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 3458,
+      "dimensions": "5,20 × 2,00 × 0,35 m",
+      "material": "EVA-weefsel",
+      "application": [
+        "Machines"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-aggregaat",
+      "fuelbase-brandstoftank",
+      "opvangbak-voertuigen-tankwagen"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-voertuigen-tankwagen",
@@ -787,10 +1207,22 @@
     "liquids": null,
     "images": [
       {
-        "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Voorbeeld van een lege flexibele lekbak in zwart EVA; de lekbak voor een tankwagen is groter",
+        "src": "/assets/img/producten/opvangbak-lang-leeg.jpg",
+        "alt": "Lange, lege flexibele lekbak in zwart EVA met oranje banden",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-opgevouwen.jpg",
+        "alt": "Opgevouwen flexibele lekbak in zwart EVA met de losse steunbeugels erop",
+        "width": 1013,
+        "height": 760
       }
     ],
     "specs": {
@@ -825,6 +1257,102 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/tanker-truck-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-voertuigen-lange-tankwagen",
+    "slug": "opvangbak-voertuigen-lange-tankwagen",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak voor lange tankwagen",
+    "seoTitle": "Lekbak voor lange tankwagen in EVA, 18.649 liter | EnviroFlow",
+    "feedTitle": "Flexibele lekbak voor lange tankwagen",
+    "line": null,
+    "sku": null,
+    "short": "Inrijdbare opvangbak voor een lange tankwagen. 15,20 × 3,69 m, opvangcapaciteit 18.649 liter.",
+    "purpose": [
+      "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder een lange tankwagen bij een storing, lek of bij het reinigen van het voertuig. Zo komt olie, brandstof of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+    ],
+    "benefits": [
+      "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
+      "7 jaar fabrieksgarantie",
+      "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Lange tankwagens en opleggers",
+      "Laad- en losplaatsen",
+      "Calamiteiten"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      },
+      {
+        "label": "Chemische bestendigheidstabel opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-chemische-bestendigheid.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-chemical-resistance.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-lang-leeg.jpg",
+        "alt": "Lange, lege flexibele lekbak in zwart EVA met oranje banden",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-opgevouwen.jpg",
+        "alt": "Opgevouwen flexibele lekbak in zwart EVA met de losse steunbeugels erop",
+        "width": 1013,
+        "height": 760
+      }
+    ],
+    "specs": {
+      "afmetingen": "15,20 × 3,69 × 0,35 m (l × b × h)",
+      "capaciteit": "18.649 liter",
+      "materiaal": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−40 °C tot +70 °C",
+      "chemischeBestendigheid": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+      "garantie": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
+      "certificering": "Volgens de fabrikant geschikt voor ATEX-zone 2 (categorie 3G, richtlijn 2014/34/EU), ook voor stoffen uit subgroep IIA, IIB en IIC"
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 18649,
+      "dimensions": "15,20 × 3,69 × 0,35 m",
+      "material": "EVA-weefsel",
+      "application": [
+        "Voertuigen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-voertuigen-tankwagen",
+      "opvangbak-voertuigen-vrachtwagen",
+      "opvangbak-aggregaat-groot"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-voertuigen-vrachtwagen",
@@ -871,10 +1399,22 @@
     "liquids": null,
     "images": [
       {
-        "src": "/assets/img/producten/opvangbak-leeg.jpg",
-        "alt": "Voorbeeld van een lege flexibele lekbak in zwart EVA; de lekbak voor een vrachtwagen is groter",
+        "src": "/assets/img/producten/opvangbak-lang-leeg.jpg",
+        "alt": "Lange, lege flexibele lekbak in zwart EVA met oranje banden",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-opgevouwen.jpg",
+        "alt": "Opgevouwen flexibele lekbak in zwart EVA met de losse steunbeugels erop",
+        "width": 1013,
+        "height": 760
       }
     ],
     "specs": {
@@ -909,6 +1449,72 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/truck-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-efb-mini",
+    "slug": "opvangbak-efb-mini",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Lage lekbak EFB Mini voor kleine verpakkingen",
+    "seoTitle": "Lage lekbak EFB Mini voor kleine verpakkingen | EnviroFlow",
+    "feedTitle": "Lage lekbak EFB Mini voor kleine verpakkingen",
+    "line": null,
+    "sku": null,
+    "short": "Lage flexibele lekbak voor kleine verpakkingen zoals jerrycans en flessen, om op een stelling of plank te zetten.",
+    "purpose": [
+      "De EFB Mini is een lage flexibele lekbak voor kleine verpakkingen. U zet hem op een stelling of een plank, zodat lekkages en druppels uit jerrycans en flessen in de bak blijven.",
+      "Afmetingen, inhoud en uitvoering stemmen wij met u af. Geef in uw aanvraag door welke verpakkingen u wilt opvangen en hoeveel ruimte er is."
+    ],
+    "benefits": [
+      "Laag model voor op een stelling of plank",
+      "Voor kleine verpakkingen zoals jerrycans en flessen",
+      "Afmetingen en inhoud in overleg",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Magazijnstellingen",
+      "Werkplaatsen",
+      "Kleine verpakkingen met olie of chemicaliën"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [],
+    "liquids": null,
+    "images": [],
+    "specs": {
+      "afmetingen": "Op aanvraag",
+      "capaciteit": "Op aanvraag",
+      "materiaal": null,
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": null,
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": null,
+      "dimensions": null,
+      "material": null,
+      "application": [
+        "Kleine verpakkingen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-1-vat",
+      "opvangbak-starter-1-vat",
+      "opvangbak-2-vaten"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-starter-1-vat",
@@ -960,6 +1566,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1071,6 +1683,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1181,6 +1799,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1292,6 +1916,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1403,6 +2033,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1514,6 +2150,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1625,6 +2267,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1736,6 +2384,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1847,6 +2501,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -1958,6 +2618,12 @@
         "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
         "width": 1200,
         "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -2439,6 +3105,12 @@
         "alt": "Motor op een wasmat",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/wasmat-motor-3.jpg",
+        "alt": "Achterwiel van een motor op een wasmat, met de opblaasbare rand en het ventiel",
+        "width": 1003,
+        "height": 752
       }
     ],
     "specs": {
@@ -2471,6 +3143,91 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/motorbike-wash-mat/"
+  },
+  {
+    "id": "wasmat-op-maat",
+    "slug": "wasmat-op-maat",
+    "category": "wasmatten-voertuigen",
+    "brand": "exflo",
+    "name": "Wasmat op maat (vrachtwagen, bus, landbouw)",
+    "seoTitle": "Wasmat op maat voor vrachtwagen, bus en landbouw | EnviroFlow",
+    "feedTitle": "Wasmat op maat",
+    "line": null,
+    "sku": null,
+    "short": "Wasmat op maat voor vrachtwagens, bussen en landbouwvoertuigen die niet op een standaardmat passen.",
+    "purpose": [
+      "De standaardwasmatten van 6 × 3 m en 8 × 4 m zijn bedoeld voor auto's, bestelbussen en andere kleine voertuigen. Voor een vrachtwagen, bus, trekker of ander landbouwvoertuig laat u een wasmat op maat maken.",
+      "De fabrikant maakt wasmatten op de afmetingen die u nodig heeft. Geef in uw aanvraag de lengte en breedte van het grootste voertuig door, en de ruimte die u op uw terrein heeft. U ontvangt dan een offerte."
+    ],
+    "benefits": [
+      "Gemaakt op de afmetingen van uw voertuigen",
+      "Opblaasbare randen: waswater blijft op de mat",
+      "Opgevouwen op te bergen als de mat niet in gebruik is",
+      "Prijs en levertijd op aanvraag"
+    ],
+    "suitableFor": [
+      "Vrachtwagens en opleggers",
+      "Bussen en touringcars",
+      "Trekkers en landbouwmachines"
+    ],
+    "price": null,
+    "quoteOnly": true,
+    "leadTime": "Op aanvraag",
+    "stock": null,
+    "downloads": [],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/wasmat.jpg",
+        "alt": "Lege wasmat in zwart PVC met opblaasbare randen (standaardmodel)",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/wasmat-met-oprijstroken.jpg",
+        "alt": "Wasmat met rode oprijstroken (standaardmodel)",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/wasmat-detail.jpg",
+        "alt": "Detail van de opblaasbare rand van een wasmat",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "Op maat, in overleg",
+      "capaciteit": null,
+      "materiaal": "Driedubbellaags PVC-gecoat technisch weefsel, gelakt, 900 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−30 °C tot +70 °C",
+      "chemischeBestendigheid": null,
+      "garantie": "2 jaar op lekdichtheid (fabrieksgarantie)",
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": null,
+      "dimensions": null,
+      "material": "PVC-weefsel",
+      "application": [
+        "Voertuigen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "wasmat-8x4",
+      "wasmat-8x4-oprijstroken",
+      "decontaminatiemat-voertuigen"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/car-wash-mats/"
   },
   {
     "id": "decontaminatiemat-voertuigen",
@@ -2525,6 +3282,18 @@
         "alt": "Voertuig op een decontaminatiemat",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/decontaminatiemat-voertuigen-rand.jpg",
+        "alt": "Detail van de opblaasbare rand van een decontaminatiemat voor voertuigen, zwart met rode banen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/decontaminatiemat-voertuigen-opgevouwen.jpg",
+        "alt": "Opgevouwen decontaminatiemat voor voertuigen met spanband",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -2535,7 +3304,7 @@
       "aansluitingen": null,
       "temperatuurbereik": "−30 °C tot +70 °C",
       "chemischeBestendigheid": null,
-      "garantie": "2 jaar op lekdichtheid (fabrieksgarantie)",
+      "garantie": "3 jaar op lekdichtheid (fabrieksgarantie)",
       "certificering": null
     },
     "sizes": null,
@@ -2613,6 +3382,18 @@
         "alt": "Voertuig op een decontaminatiemat",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/decontaminatiemat-voertuigen-rand.jpg",
+        "alt": "Detail van de opblaasbare rand van een decontaminatiemat voor voertuigen, zwart met rode banen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/decontaminatiemat-voertuigen-opgevouwen.jpg",
+        "alt": "Opgevouwen decontaminatiemat voor voertuigen met spanband",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -2623,7 +3404,7 @@
       "aansluitingen": null,
       "temperatuurbereik": "−30 °C tot +70 °C",
       "chemischeBestendigheid": null,
-      "garantie": "2 jaar op lekdichtheid (fabrieksgarantie)",
+      "garantie": "3 jaar op lekdichtheid (fabrieksgarantie)",
       "certificering": null
     },
     "sizes": null,
@@ -2687,6 +3468,12 @@
       {
         "src": "/assets/img/producten/decontaminatiemat-personen-2.jpg",
         "alt": "Decontaminatiemat voor personen in gebruik",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/decontaminatiemat-personen-3.jpg",
+        "alt": "Decontaminatiebad voor personen met opblaasbare randen, leeg",
         "width": 1200,
         "height": 900
       }
@@ -3060,6 +3847,18 @@
         "alt": "Waterbase R retentietank",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/waterbase-r-30000.jpg",
+        "alt": "Gevulde Waterbase R-tank van 30.000 liter op een parkeerterrein",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/waterbase-r-30000-2.jpg",
+        "alt": "Waterbase R-tank, vrijstaand",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -3209,6 +4008,12 @@
         "alt": "Flexibele watertank gevuld op locatie",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/waterbase-r.jpg",
+        "alt": "Gevulde Waterbase R-tank op een binnenplaats",
+        "width": 1200,
+        "height": 900
       }
     ],
     "specs": {
@@ -3292,6 +4097,12 @@
       {
         "src": "/assets/img/producten/waterbase-w-2.jpg",
         "alt": "Afvalwatertank op locatie",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/waterbase-w-3.jpg",
+        "alt": "Gevulde flexibele tanks voor afvalwater naast elkaar op een terrein",
         "width": 1200,
         "height": 900
       }
@@ -3550,6 +4361,12 @@
         "alt": "UAN-tank in een opvangmembraan als tweede tankwand",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/farmer-u-3.jpg",
+        "alt": "Gevulde flexibele UAN-tank op een opvangzeil naast een bedrijfshal",
+        "width": 1080,
+        "height": 810
       }
     ],
     "specs": {
@@ -3806,6 +4623,12 @@
         "alt": "Mobiele watertank",
         "width": 1200,
         "height": 900
+      },
+      {
+        "src": "/assets/img/producten/flextanker-3.jpg",
+        "alt": "Gevulde flexibele watertank op een aanhangwagen",
+        "width": 800,
+        "height": 600
       }
     ],
     "specs": {

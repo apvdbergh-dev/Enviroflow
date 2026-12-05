@@ -180,7 +180,7 @@ ${ctaBand({ title: T('Weet u niet welke oplossing u nodig heeft?', "Not sure whi
     '@context': 'https://schema.org', '@type': 'OnlineStore', name: 'EnviroFlow', url: site.baseUrl,
     logo: site.baseUrl + '/assets/img/enviroflow-logo.png', email: site.email,
     telephone: site.phonePrimary.tel,
-    address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressCountry: site.address.country },
+    // Bewust geen (straat)adres in de gestructureerde data; het adres staat alleen in de footer en op de contactpagina.
     areaServed: { '@type': 'Country', name: site.address.countryName },
     identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk },
     iso6523Code: `0106:${site.kvk}`,
@@ -333,13 +333,14 @@ function sizeTableBlock(c, list, ctx) {
   const rows = new Map();
   for (const p of list) {
     const key = p.specs?.afmetingen;
-    if (!key || !hasRealPrice(p) || p.quoteOnly) continue;
+    // Offertematen (zonder prijs) staan er ook in, met "Op aanvraag" als link naar het product.
+    if (!key || !/\d/.test(key) || (!p.quoteOnly && !hasRealPrice(p))) continue;
     if (!rows.has(key)) rows.set(key, {});
     rows.get(key)[p.line === 'Starter' ? 'starter' : 'plus'] = p;
   }
   if (!rows.size) return '';
   const label = (p) => { const x = p.name.split(/ voor | for /).pop(); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const price = (p) => (p ? `<a href="${ctx.urls.product(p)}" aria-label="${esc(p.name)}: ${fmtEUR(p.price)}"><span data-price-excl="${p.price}">${fmtEUR(p.price)}</span></a>` : '–');
+  const price = (p) => (!p ? '–' : p.quoteOnly ? `<a href="${ctx.urls.product(p)}" aria-label="${esc(p.name)}: ${T('prijs op aanvraag', 'price on request')}">${T('Op aanvraag', 'On request')}</a>` : `<a href="${ctx.urls.product(p)}" aria-label="${esc(p.name)}: ${fmtEUR(p.price)}"><span data-price-excl="${p.price}">${fmtEUR(p.price)}</span></a>`);
   const body = [...rows.values()].map((r) => {
     const p = r.plus || r.starter;
     return `<tr><th scope="row">${esc(label(p))}</th><td>${esc(p.specs.afmetingen.replace(/\s*\([^)]*\)\s*$/, ''))}</td><td>${esc(p.specs.capaciteit || '')}</td><td data-label="Starter (PVC)">${price(r.starter)}</td><td data-label="Plus (EVA)">${price(r.plus)}</td></tr>`;
@@ -390,7 +391,7 @@ export function categoryPage(c, ctx) {
   const canOrder = sizesHtml && list.some((p) => isOrderable(p));
   const quoteHref = `/offerte-aanvragen/?categorie=${encodeURIComponent(c.name)}`;
   const buttons = c.isCustom
-    ? `<a class="btn btn--primary" href="#h-listing">${T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="/offerte-aanvragen/?type=advies&amp;categorie=${encodeURIComponent(c.name)}">${T('Advies aanvragen', 'Request advice')}</a>`
+    ? `<a class="btn btn--primary" href="#h-maatwerk-form">${T('Maatwerk aanvragen', 'Request a custom solution')}</a><a class="btn btn--ghost" href="/offerte-aanvragen/?type=advies&amp;categorie=${encodeURIComponent(c.name)}">${T('Advies aanvragen', 'Request advice')}</a>`
     : `<a class="btn btn--primary" href="${canOrder ? '#h-maten' : '#h-listing'}">${canOrder ? T('Direct bestellen', 'Order directly') : T('Bekijk producten', 'View products')}</a><a class="btn btn--ghost" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a>`;
   // Optioneel blok direct onder de kop (category-guides: `top`), bijvoorbeeld de maten per aantal IBC's.
   // Prijzen in dit blok schakelen mee met de knop excl./incl. btw ({btw} wordt het label daarvan).
@@ -707,7 +708,7 @@ export function customForm() {
   return `<form class="form" action="/api/custom" method="post" enctype="multipart/form-data" data-form="custom" novalidate>
   ${honeypot()}
   ${langField()}
-  <h2 class="form-title">${T('Maatwerk aanvragen', 'Request a custom solution')}</h2>
+  <h2 class="form-title" id="h-maatwerk-form">${T('Maatwerk aanvragen', 'Request a custom solution')}</h2>
   <fieldset class="form-section"><legend>${T('Uw gegevens', 'Your details')}</legend><div class="form-grid">${contactFields()}</div></fieldset>
   <fieldset class="form-section"><legend>${T('Uw situatie', 'Your situation')}</legend><div class="form-grid">
     ${field({ name: 'liquid', label: T('Type vloeistof', 'Type of liquid') })}

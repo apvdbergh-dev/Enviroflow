@@ -100,6 +100,8 @@ for (const lang of LANGS) {
     // Pagina-paden blijven Nederlands in de templates; voor Engels komt er /en voor en worden links omgezet.
     const localized = { ...page, path: localPath(page.path), altPath: page.path };
     let html = layout(ctx, localized);
+    // Geen grote kopfoto op de pagina? Dan staan de eerste kaartfoto's boven de vouw: die niet 'lazy' laden.
+    if (!html.includes('fetchpriority="high"')) { let n = 0; html = html.replace(/<main[\s\S]*$/, (m) => m.replace(/ loading="lazy"/g, (x) => (n++ < 3 ? '' : x))); }
     if (lang === 'en') html = localizeHtml(html);
     const file = page.file ? join(out, page.file) : join(out, page.path, 'index.html');
     mkdirSync(dirname(file), { recursive: true });

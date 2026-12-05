@@ -132,9 +132,62 @@ export default {
       }
     ]
   },
+  'wasmatten-voertuigen': {
+    sections: [
+      {
+        h: 'Wash mat for a lorry, bus or agricultural vehicle',
+        image: { src: IMG + 'wasmat-met-oprijstroken.jpg', alt: 'Wash mat with red drive-on strips', caption: 'Standard wash mat with drive-on strips. For larger vehicles the manufacturer makes a custom wash mat.' },
+        p: [
+          'The 6 × 3 m and 8 × 4 m wash mats are intended for cars, vans and other small vehicles. For motorcycles there is the 2.6 × 1.5 m wash mat.',
+          'Do you wash lorries, buses, tractors or other agricultural vehicles? Then have a [custom-made wash mat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) made. Send us the dimensions of the largest vehicle and you will receive a quote.'
+        ]
+      }
+    ]
+  },
+  'maatwerk': {
+    sections: [
+      {
+        h: 'Frequently requested custom work',
+        image: { src: IMG + 'opvangbak-aggregaat.jpg', alt: 'Generator in a flexible spill tray in black EVA', caption: 'A spill tray under a generator. A non-standard size around a machine is available on request.' },
+        p: ['A custom version is possible for these products. The product page has the details and lets you request a quote directly.'],
+        list: [
+          '[Custom-made wash mat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) for lorries, buses and agricultural vehicles',
+          '[Custom tarpaulin or cover](/producten/overige-oplossingen/dekzeilen-en-hoezen/dekzeil-op-maat/) for machines, installations and storage',
+          '[Flexible spill tray](/flexibele-lekbak/) in a non-standard size, for example around a machine'
+        ]
+      }
+    ]
+  },
+  'decontaminatiebaden-personen': {
+    sections: [
+      {
+        h: 'How the decontamination bath is set up',
+        p: ['The bath has inflatable edges 20 cm high. You unfold it, inflate the edges and the bath is ready for use. After deployment you deflate it, fold it up and take it with you.'],
+        image: { src: IMG + 'decontaminatiemat-personen-3.jpg', alt: 'Personnel decontamination bath with inflatable edges, empty', caption: 'The decontamination bath, empty and with inflated edges.' }
+      }
+    ]
+  },
+  'afvalwatertanks': {
+    sections: [
+      {
+        h: 'Storing waste water temporarily',
+        p: ['The Waterbase W is a closed, portable tank for waste water and dirty water. It needs no fixed anchoring and, according to the manufacturer, can be set up in about 30 minutes. Compare all tanks for water on site under [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
+        image: { src: IMG + 'waterbase-w-3.jpg', alt: 'Filled flexible waste water tanks side by side on a site', caption: 'Several filled Waterbase W tanks side by side.' }
+      }
+    ]
+  },
+  'geluidsabsorberende-matten': {
+    sections: [
+      {
+        h: 'How to build a noise barrier',
+        p: ['You attach the Exnoiser mats to construction fences, scaffolding or other structures. This creates a temporary noise barrier around a construction site, drilling site or installation.'],
+        image: { src: IMG + 'exnoiser-3.jpg', alt: 'Technician hanging an Exnoiser sound mat on a screen', caption: 'An Exnoiser mat being hung up.' }
+      }
+    ]
+  },
   'flexibele-opvangbakken': {
     top: {
-      h: 'Which size for 1, 2, 4 or 10 IBCs?',
+      h: 'Which size for 1, 2, 3, 4, 6 or 10 IBCs?',
       p: ['An IBC usually holds 1,000 litres. Under PGS 15, containment must be at least 110% of the largest container: for full 1,000-litre IBCs that is 1,100 litres. All sizes below hold more. According to the manufacturer, at least 110% of the largest IBC remains, even with the IBCs in the tray. How to calculate it is explained under [PGS 15 and the 110% rule](#pgs-15-and-the-110-rule).'],
       cta: true,
       table: {
@@ -143,10 +196,12 @@ export default {
         rows: [
           ['1 IBC', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
           ['2 IBCs', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+          ['3 IBCs', '3.69 × 1.75 × 0.35 m', '2,147 litres', 'On request', '[On request](/flexibele-lekbak/opvangbak-3-ibc/)'],
           ['4 IBCs (in a row)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+          ['6 IBCs', '3.69 × 2.95 × 0.35 m', '3,619 litres', 'On request', '[On request](/flexibele-lekbak/opvangbak-6-ibc/)'],
           ['10 IBCs', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prices per unit, {btw}, excluding transport. Click a price to order.'
+        note: 'Prices per unit, {btw}, excluding transport. Click a price to order. The sizes for 3 and 6 IBCs are supplied on request: you will receive a quote.'
       },
       after: [
         '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, also suitable for diesel and petrol, and has a 7-year factory warranty.',
