@@ -186,7 +186,7 @@ export default [
         h: 'Which spill tray suits your storage?',
         p: [
           `A [flexible spill tray](${L.opvang}) is available in standard sizes for 1, 2, 4 or 10 IBCs, for drums, for a generator and for vehicles. The spill tray for one IBC has a containment capacity of 1,149 litres. According to the manufacturer, with the IBC in place at least 110% of the contents of the IBC remains available.`,
-          `If you store diesel, petrol or aggressive chemicals, choose the EVA version. The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
+          `If you store diesel, petrol or aggressive chemicals, choose the EVA version (for petrol: up to 6 months of contact). The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
         ]
       }
     ],
@@ -252,10 +252,12 @@ export default [
           rows: [
             ['[Spill tray for 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
             ['[Spill tray for 2 IBCs](/flexibele-lekbak/opvangbak-2-ibc/)', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ['[Spill tray for 3 IBCs](/flexibele-lekbak/opvangbak-3-ibc/)', '3.69 × 1.75 × 0.35 m', '2,147 litres', '[{prijs:opvangbak-starter-3-ibc}](/flexibele-lekbak/opvangbak-starter-3-ibc/)', '[{prijs:opvangbak-3-ibc}](/flexibele-lekbak/opvangbak-3-ibc/)'],
             ['[Spill tray for 4 IBCs](/flexibele-lekbak/opvangbak-4-ibc/)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ['[Spill tray for 6 IBCs](/flexibele-lekbak/opvangbak-6-ibc/)', '3.69 × 2.95 × 0.35 m', '3,619 litres', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
             ['[Spill tray for 10 IBCs](/flexibele-lekbak/opvangbak-10-ibc/)', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and also resistant to diesel and petrol.'
+          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and suitable for diesel (petrol: up to 6 months of contact).'
         },
         after: [`The worked example (110% rule) and help with choosing are on the page [spill tray for IBCs](${L.ibc}).`]
       },
@@ -448,7 +450,7 @@ export default [
           head: ['Situation', 'Advice', 'Why'],
           rows: [
             ['Storage of engine oil, antifreeze or battery acid', 'PVC or EVA', 'Both are suitable according to the manufacturer'],
-            ['Diesel, petrol or other fuel', 'EVA', 'PVC is not suitable for this'],
+            ['Diesel, petrol or other fuel', 'EVA', 'PVC is not suitable for this; EVA and petrol: up to 6 months of contact'],
             ['Solvents, glycol 100% or isopropanol', 'EVA', 'PVC is not suitable for this'],
             ['Short project or one-off use', 'PVC', 'Economical and light, if the liquid is suitable'],
             ['Permanent storage that lasts for years', 'EVA', 'Stronger fabric and 7-year manufacturer’s warranty'],

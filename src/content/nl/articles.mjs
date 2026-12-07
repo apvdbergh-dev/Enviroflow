@@ -194,7 +194,7 @@ export default [
         h: 'Welke lekbak past bij uw opslag?',
         p: [
           `Een [flexibele lekbak](${L.opvang}) is er in standaardmaten voor 1, 2, 4 of 10 IBC's, voor vaten, voor een aggregaat en voor voertuigen. De lekbak voor één IBC heeft een opvangcapaciteit van 1.149 liter. Volgens de fabrikant blijft met de IBC erin minimaal 110% van de inhoud van de IBC over.`,
-          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA. Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
+          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA (voor benzine: tot 6 maanden contact). Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
         ]
       }
     ],
@@ -263,10 +263,12 @@ export default [
           rows: [
             ['[Lekbak voor 1 IBC](/flexibele-lekbak/opvangbak-1-ibc/)', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
             ["[Lekbak voor 2 IBC's](/flexibele-lekbak/opvangbak-2-ibc/)", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
+            ["[Lekbak voor 3 IBC's](/flexibele-lekbak/opvangbak-3-ibc/)", '3,69 × 1,75 × 0,35 m', '2.147 liter', '[{prijs:opvangbak-starter-3-ibc}](/flexibele-lekbak/opvangbak-starter-3-ibc/)', '[{prijs:opvangbak-3-ibc}](/flexibele-lekbak/opvangbak-3-ibc/)'],
             ["[Lekbak voor 4 IBC's](/flexibele-lekbak/opvangbak-4-ibc/)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
+            ["[Lekbak voor 6 IBC's](/flexibele-lekbak/opvangbak-6-ibc/)", '3,69 × 2,95 × 0,35 m', '3.619 liter', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
             ["[Lekbak voor 10 IBC's](/flexibele-lekbak/opvangbak-10-ibc/)", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en ook bestand tegen diesel en benzine.'
+          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en geschikt voor diesel (benzine: tot 6 maanden contact).'
         },
         after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [lekbak voor IBC's](${L.ibc}).`]
       },
@@ -459,7 +461,7 @@ export default [
           head: ['Situatie', 'Advies', 'Waarom'],
           rows: [
             ['Opslag van motorolie, antivries of accuzuur', 'PVC of EVA', 'Beide zijn volgens de fabrikant geschikt'],
-            ['Diesel, benzine of andere brandstof', 'EVA', 'PVC is hiervoor niet geschikt'],
+            ['Diesel, benzine of andere brandstof', 'EVA', 'PVC is hiervoor niet geschikt; EVA en benzine: tot 6 maanden contact'],
             ['Oplosmiddelen, glycol 100% of isopropanol', 'EVA', 'PVC is hiervoor niet geschikt'],
             ['Kort project of eenmalige inzet', 'PVC', 'Voordelig en licht, als de vloeistof past'],
             ['Vaste opslag die jaren meegaat', 'EVA', 'Sterker weefsel en 7 jaar fabrieksgarantie'],

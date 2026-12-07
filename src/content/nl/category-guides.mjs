@@ -201,15 +201,15 @@ export default {
         rows: [
           ['1 IBC', '2,16 × 1,60 × 0,35 m', '1.149 liter', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
           ["2 IBC's", '2,50 × 2,16 × 0,35 m', '1.795 liter', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
-          ["3 IBC's", '3,69 × 1,75 × 0,35 m', '2.147 liter', 'Op aanvraag', '[Op aanvraag](/flexibele-lekbak/opvangbak-3-ibc/)'],
+          ["3 IBC's", '3,69 × 1,75 × 0,35 m', '2.147 liter', '[{prijs:opvangbak-starter-3-ibc}](/flexibele-lekbak/opvangbak-starter-3-ibc/)', '[{prijs:opvangbak-3-ibc}](/flexibele-lekbak/opvangbak-3-ibc/)'],
           ["4 IBC's (op een rij)", '5,20 × 1,40 × 0,35 m', '2.420 liter', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
-          ["6 IBC's", '3,69 × 2,95 × 0,35 m', '3.619 liter', 'Op aanvraag', '[Op aanvraag](/flexibele-lekbak/opvangbak-6-ibc/)'],
+          ["6 IBC's", '3,69 × 2,95 × 0,35 m', '3.619 liter', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
           ["10 IBC's", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen. De maten voor 3 en 6 IBC\'s leveren wij op aanvraag: u ontvangt een offerte.'
+        note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen.'
       },
       after: [
-        '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, ook geschikt voor diesel en benzine, en heeft 7 jaar fabrieksgarantie.',
+        '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, geschikt voor diesel (benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie.',
         "Staan de IBC's buiten? Regenwater in de bak gaat af van de opvangcapaciteit. Kies dan een ruimere maat of zet de opslag onder een overkapping. Meer IBC's of een andere maat nodig? [Vraag een offerte aan](/offerte-aanvragen/) of [vraag maatwerk aan](/maatwerk-aanvragen/)."
       ]
     },

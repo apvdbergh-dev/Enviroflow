@@ -196,15 +196,15 @@ export default {
         rows: [
           ['1 IBC', '2.16 × 1.60 × 0.35 m', '1,149 litres', '[{prijs:opvangbak-starter-1-ibc}](/flexibele-lekbak/opvangbak-starter-1-ibc/)', '[{prijs:opvangbak-1-ibc}](/flexibele-lekbak/opvangbak-1-ibc/)'],
           ['2 IBCs', '2.50 × 2.16 × 0.35 m', '1,795 litres', '[{prijs:opvangbak-starter-2-ibc}](/flexibele-lekbak/opvangbak-starter-2-ibc/)', '[{prijs:opvangbak-2-ibc}](/flexibele-lekbak/opvangbak-2-ibc/)'],
-          ['3 IBCs', '3.69 × 1.75 × 0.35 m', '2,147 litres', 'On request', '[On request](/flexibele-lekbak/opvangbak-3-ibc/)'],
+          ['3 IBCs', '3.69 × 1.75 × 0.35 m', '2,147 litres', '[{prijs:opvangbak-starter-3-ibc}](/flexibele-lekbak/opvangbak-starter-3-ibc/)', '[{prijs:opvangbak-3-ibc}](/flexibele-lekbak/opvangbak-3-ibc/)'],
           ['4 IBCs (in a row)', '5.20 × 1.40 × 0.35 m', '2,420 litres', '[{prijs:opvangbak-starter-4-ibc}](/flexibele-lekbak/opvangbak-starter-4-ibc/)', '[{prijs:opvangbak-4-ibc}](/flexibele-lekbak/opvangbak-4-ibc/)'],
-          ['6 IBCs', '3.69 × 2.95 × 0.35 m', '3,619 litres', 'On request', '[On request](/flexibele-lekbak/opvangbak-6-ibc/)'],
+          ['6 IBCs', '3.69 × 2.95 × 0.35 m', '3,619 litres', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
           ['10 IBCs', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
         ],
-        note: 'Prices per unit, {btw}, excluding transport. Click a price to order. The sizes for 3 and 6 IBCs are supplied on request: you will receive a quote.'
+        note: 'Prices per unit, {btw}, excluding transport. Click a price to order.'
       },
       after: [
-        '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, also suitable for diesel and petrol, and has a 7-year factory warranty.',
+        '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, suitable for diesel (petrol: up to 6 months of contact) and has a 7-year factory warranty.',
         'Are the IBCs outdoors? Rainwater in the tray reduces the containment capacity. Choose a larger size or place the storage under a roof. Need more IBCs or a different size? [Request a quote](/offerte-aanvragen/) or [request a custom size](/maatwerk-aanvragen/).'
       ]
     },

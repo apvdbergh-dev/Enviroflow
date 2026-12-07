@@ -551,22 +551,22 @@
     "short": "Flexibele IBC opvangbak voor drie IBC's. Opvangcapaciteit 2.147 liter.",
     "purpose": [
       "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder drie IBC's van 1.000 liter. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
-      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel."
     ],
     "benefits": [
       "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
       "7 jaar fabrieksgarantie",
       "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
-      "Prijs en levertijd op aanvraag"
+      "Ook op maat leverbaar"
     ],
     "suitableFor": [
       "Opslag van drie IBC's",
       "Magazijnen en werkplaatsen",
       "Tijdelijke opslag op locatie"
     ],
-    "price": null,
-    "quoteOnly": true,
-    "leadTime": "Op aanvraag",
+    "price": 1121,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
     "stock": null,
     "downloads": [
       {
@@ -633,9 +633,9 @@
       "duration": null
     },
     "related": [
+      "opvangbak-starter-3-ibc",
       "opvangbak-2-ibc",
-      "opvangbak-4-ibc",
-      "opvangbak-6-ibc"
+      "opvangbak-4-ibc"
     ],
     "featured": false,
     "source": "https://exflo.eu/products/spill-containment-berm/"
@@ -761,22 +761,22 @@
     "short": "Flexibele IBC opvangbak voor zes IBC's. Opvangcapaciteit 3.619 liter.",
     "purpose": [
       "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder zes IBC's van 1.000 liter. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
-      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel."
     ],
     "benefits": [
       "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
       "7 jaar fabrieksgarantie",
       "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
-      "Prijs en levertijd op aanvraag"
+      "Ook op maat leverbaar"
     ],
     "suitableFor": [
       "Opslag van zes IBC's",
       "Magazijnen en opslaghallen",
       "Tijdelijke opslag op locatie"
     ],
-    "price": null,
-    "quoteOnly": true,
-    "leadTime": "Op aanvraag",
+    "price": 1397,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
     "stock": null,
     "downloads": [
       {
@@ -843,9 +843,9 @@
       "duration": null
     },
     "related": [
+      "opvangbak-starter-6-ibc",
       "opvangbak-4-ibc",
-      "opvangbak-10-ibc",
-      "opvangbak-3-ibc"
+      "opvangbak-10-ibc"
     ],
     "featured": false,
     "source": "https://exflo.eu/products/spill-containment-berm/"
@@ -957,6 +957,108 @@
     ],
     "featured": false,
     "source": "https://exflo.eu/product/10-ibc-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-stellingkast",
+    "slug": "opvangbak-stellingkast",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak voor stellingkast",
+    "seoTitle": "Lekbak voor stellingkast in EVA, 1.141 liter | EnviroFlow",
+    "feedTitle": "Flexibele lekbak voor stellingkast (2,60 × 1,32 m)",
+    "line": null,
+    "sku": null,
+    "short": "Voor onder stellingen en magazijnrekken. Opvangcapaciteit 1.141 liter.",
+    "purpose": [
+      "Deze flexibele opvangbak (lekbak) is bedoeld voor onder stellingen en magazijnrekken. Hij vangt lekkages en morsingen op uit de verpakkingen op de stelling. Zo komt olie, zuur of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel."
+    ],
+    "benefits": [
+      "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
+      "7 jaar fabrieksgarantie",
+      "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
+      "Ook op maat leverbaar"
+    ],
+    "suitableFor": [
+      "Stellingen en magazijnrekken",
+      "Magazijnen en werkplaatsen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": 876,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      },
+      {
+        "label": "Chemische bestendigheidstabel opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-chemische-bestendigheid.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-chemical-resistance.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-leeg.jpg",
+        "alt": "Lege flexibele lekbak in zwart EVA met opstaande randen",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-praktijk.jpg",
+        "alt": "Vaten op pallets in een flexibele lekbak in een magazijn",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-detail-label.jpg",
+        "alt": "Detail van de rand van een flexibele lekbak in zwart EVA met oranje banden en EXFLO-label",
+        "width": 1000,
+        "height": 750
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een flexibele lekbak geschoven",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "2,60 × 1,32 × 0,35 m (l × b × h)",
+      "capaciteit": "1.141 liter",
+      "materiaal": "Technisch weefsel met EVA-coating (poly(ethyleen-co-vinylacetaat)), 1.365 g/m²",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": "−40 °C tot +70 °C",
+      "chemischeBestendigheid": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+      "garantie": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
+      "certificering": "Volgens de fabrikant geschikt voor ATEX-zone 2 (categorie 3G, richtlijn 2014/34/EU), ook voor stoffen uit subgroep IIA, IIB en IIC"
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 1141,
+      "dimensions": "2,60 × 1,32 × 0,35 m",
+      "material": "EVA-weefsel",
+      "application": [
+        "Stellingen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-starter-stellingkast",
+      "opvangbak-1-ibc",
+      "opvangbak-4-vaten"
+    ],
+    "featured": false,
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-aggregaat",
@@ -1073,22 +1175,22 @@
     "short": "Grote opvangbak onder een aggregaat, pomp of koelmachine. Opvangcapaciteit 3.458 liter.",
     "purpose": [
       "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder een groot aggregaat, een pomp of een koelmachine bij een storing of brandstoflek. Zo komt olie, brandstof of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
-      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel."
     ],
     "benefits": [
       "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
       "7 jaar fabrieksgarantie",
       "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
-      "Prijs en levertijd op aanvraag"
+      "Ook op maat leverbaar"
     ],
     "suitableFor": [
       "Grote aggregaten en noodstroom",
       "Pompen en koelmachines",
       "Bouw- en evenemententerreinen"
     ],
-    "price": null,
-    "quoteOnly": true,
-    "leadTime": "Op aanvraag",
+    "price": 1417,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
     "stock": null,
     "downloads": [
       {
@@ -1155,9 +1257,9 @@
       "duration": null
     },
     "related": [
+      "opvangbak-starter-aggregaat-groot",
       "opvangbak-aggregaat",
-      "fuelbase-brandstoftank",
-      "opvangbak-voertuigen-tankwagen"
+      "fuelbase-brandstoftank"
     ],
     "featured": false,
     "source": "https://exflo.eu/products/spill-containment-berm/"
@@ -1271,22 +1373,22 @@
     "short": "Inrijdbare opvangbak voor een lange tankwagen. 15,20 × 3,69 m, opvangcapaciteit 18.649 liter.",
     "purpose": [
       "Deze flexibele opvangbak (lekbak) vangt lekkages en morsingen op onder een lange tankwagen bij een storing, lek of bij het reinigen van het voertuig. Zo komt olie, brandstof of een andere vloeistof niet op de vloer, in de bodem of in het riool terecht.",
-      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel. De fabrikant levert deze maat ook als Starter in PVC; vraag ernaar in uw offerte."
+      "De opvangbak is gemaakt van technisch weefsel met een EVA-coating. Dat materiaal is volgens de fabrikant sterker en chemisch beter bestand dan standaard PVC-weefsel."
     ],
     "benefits": [
       "Zwaar EVA-weefsel (1.365 g/m²): sterk en breed chemisch bestendig",
       "7 jaar fabrieksgarantie",
       "In enkele minuten geplaatst; opgevouwen past hij op een magazijnstelling",
-      "Prijs en levertijd op aanvraag"
+      "Ook op maat leverbaar"
     ],
     "suitableFor": [
       "Lange tankwagens en opleggers",
       "Laad- en losplaatsen",
       "Calamiteiten"
     ],
-    "price": null,
-    "quoteOnly": true,
-    "leadTime": "Op aanvraag",
+    "price": 4404,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
     "stock": null,
     "downloads": [
       {
@@ -1347,9 +1449,9 @@
       "duration": null
     },
     "related": [
+      "opvangbak-starter-voertuigen-lange-tankwagen",
       "opvangbak-voertuigen-tankwagen",
-      "opvangbak-voertuigen-vrachtwagen",
-      "opvangbak-aggregaat-groot"
+      "opvangbak-voertuigen-vrachtwagen"
     ],
     "featured": false,
     "source": "https://exflo.eu/products/spill-containment-berm/"
@@ -2101,6 +2203,123 @@
     "source": "https://exflo.eu/product/2-ibc-spill-containment-berm/"
   },
   {
+    "id": "opvangbak-starter-3-ibc",
+    "slug": "opvangbak-starter-3-ibc",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak Starter (PVC) voor 3 IBC's",
+    "seoTitle": "PVC lekbak voor 3 IBC's (Starter), 2.147 liter | EnviroFlow",
+    "feedTitle": "PVC lekbak voor 3 IBC's (Starter)",
+    "line": "Starter",
+    "sku": null,
+    "short": "Voordelige PVC-opvangbak voor 3 IBC's. Opvangcapaciteit 2.147 liter.",
+    "purpose": [
+      "De Starter is de voordelige uitvoering van de flexibele opvangbak voor 3 IBC's. Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
+      "De Starter is licht en bedoeld voor kortdurend contact met chemicaliën. Voor brandstoffen en agressieve stoffen, of voor langdurig gebruik, adviseren wij de Plus-uitvoering in EVA."
+    ],
+    "benefits": [
+      "Voordeliger dan de Plus-uitvoering in EVA",
+      "Licht PVC-weefsel (900 g/m²), makkelijk te verplaatsen",
+      "In enkele minuten geplaatst, zonder gereedschap",
+      "Opgevouwen klein op te bergen"
+    ],
+    "suitableFor": [
+      "Opslag van drie IBC's",
+      "Magazijnen en werkplaatsen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": 839,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-starter-2-ibc.jpg",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met twee IBC's",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "3,69 × 1,75 × 0,35 m (l × b × h)",
+      "capaciteit": "2.147 liter",
+      "materiaal": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": 3,
+      "drumCount": null,
+      "capacityL": 2147,
+      "dimensions": "3,69 × 1,75 × 0,35 m",
+      "material": "PVC-weefsel",
+      "application": [
+        "IBC's"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-3-ibc",
+      "opvangbak-starter-2-ibc",
+      "opvangbak-starter-4-ibc"
+    ],
+    "featured": false,
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de Starter (PVC) en de Plus (EVA)?",
+        "a": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie."
+      },
+      {
+        "q": "Voor welke vloeistoffen is de Starter geschikt?",
+        "a": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA."
+      },
+      {
+        "q": "Wanneer kies ik beter de Plus-uitvoering?",
+        "a": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof."
+      },
+      {
+        "q": "Hoe snel staat de opvangbak klaar?",
+        "a": "Vouw de opvangbak uit en schuif de steunen in de opstaande wand. Er is geen gereedschap en geen extra constructie nodig."
+      },
+      {
+        "q": "Telt de opgegeven capaciteit met de vaten of IBC's erin?",
+        "a": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over."
+      },
+      {
+        "q": "Hoe maak ik de opvangbak schoon na een lekkage?",
+        "a": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan."
+      }
+    ],
+    "source": "https://exflo.eu/products/spill-containment-berm/"
+  },
+  {
     "id": "opvangbak-starter-4-ibc",
     "slug": "opvangbak-starter-4-ibc",
     "category": "flexibele-opvangbakken",
@@ -2216,6 +2435,123 @@
       }
     ],
     "source": "https://exflo.eu/product/4-ibc-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-starter-6-ibc",
+    "slug": "opvangbak-starter-6-ibc",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak Starter (PVC) voor 6 IBC's",
+    "seoTitle": "PVC lekbak voor 6 IBC's (Starter), 3.619 liter | EnviroFlow",
+    "feedTitle": "PVC lekbak voor 6 IBC's (Starter)",
+    "line": "Starter",
+    "sku": null,
+    "short": "Voordelige PVC-opvangbak voor 6 IBC's. Opvangcapaciteit 3.619 liter.",
+    "purpose": [
+      "De Starter is de voordelige uitvoering van de flexibele opvangbak voor 6 IBC's. Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
+      "De Starter is licht en bedoeld voor kortdurend contact met chemicaliën. Voor brandstoffen en agressieve stoffen, of voor langdurig gebruik, adviseren wij de Plus-uitvoering in EVA."
+    ],
+    "benefits": [
+      "Voordeliger dan de Plus-uitvoering in EVA",
+      "Licht PVC-weefsel (900 g/m²), makkelijk te verplaatsen",
+      "In enkele minuten geplaatst, zonder gereedschap",
+      "Opgevouwen klein op te bergen"
+    ],
+    "suitableFor": [
+      "Opslag van zes IBC's",
+      "Magazijnen en opslaghallen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": 1180,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "3,69 × 2,95 × 0,35 m (l × b × h)",
+      "capaciteit": "3.619 liter",
+      "materiaal": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": 6,
+      "drumCount": null,
+      "capacityL": 3619,
+      "dimensions": "3,69 × 2,95 × 0,35 m",
+      "material": "PVC-weefsel",
+      "application": [
+        "IBC's"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-6-ibc",
+      "opvangbak-starter-4-ibc",
+      "opvangbak-starter-10-ibc"
+    ],
+    "featured": false,
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de Starter (PVC) en de Plus (EVA)?",
+        "a": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie."
+      },
+      {
+        "q": "Voor welke vloeistoffen is de Starter geschikt?",
+        "a": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA."
+      },
+      {
+        "q": "Wanneer kies ik beter de Plus-uitvoering?",
+        "a": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof."
+      },
+      {
+        "q": "Hoe snel staat de opvangbak klaar?",
+        "a": "Vouw de opvangbak uit en schuif de steunen in de opstaande wand. Er is geen gereedschap en geen extra constructie nodig."
+      },
+      {
+        "q": "Telt de opgegeven capaciteit met de vaten of IBC's erin?",
+        "a": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over."
+      },
+      {
+        "q": "Hoe maak ik de opvangbak schoon na een lekkage?",
+        "a": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan."
+      }
+    ],
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-starter-10-ibc",
@@ -2335,6 +2671,123 @@
     "source": "https://exflo.eu/product/10-ibc-spill-containment-berm/"
   },
   {
+    "id": "opvangbak-starter-stellingkast",
+    "slug": "opvangbak-starter-stellingkast",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak Starter (PVC) voor stellingkast",
+    "seoTitle": "PVC lekbak voor stellingkast (Starter), 1.141 liter | EnviroFlow",
+    "feedTitle": "PVC lekbak voor stellingkast (Starter)",
+    "line": "Starter",
+    "sku": null,
+    "short": "Voor onder stellingen en magazijnrekken. Voordelige PVC-uitvoering, opvangcapaciteit 1.141 liter.",
+    "purpose": [
+      "De Starter is de voordelige uitvoering van de flexibele opvangbak voor onder stellingen en magazijnrekken. Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
+      "De Starter is licht en bedoeld voor kortdurend contact met chemicaliën. Voor brandstoffen en agressieve stoffen, of voor langdurig gebruik, adviseren wij de Plus-uitvoering in EVA."
+    ],
+    "benefits": [
+      "Voordeliger dan de Plus-uitvoering in EVA",
+      "Licht PVC-weefsel (900 g/m²), makkelijk te verplaatsen",
+      "In enkele minuten geplaatst, zonder gereedschap",
+      "Opgevouwen klein op te bergen"
+    ],
+    "suitableFor": [
+      "Stellingen en magazijnrekken",
+      "Magazijnen en werkplaatsen",
+      "Tijdelijke opslag op locatie"
+    ],
+    "price": 603,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met één IBC",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "2,60 × 1,32 × 0,35 m (l × b × h)",
+      "capaciteit": "1.141 liter",
+      "materiaal": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 1141,
+      "dimensions": "2,60 × 1,32 × 0,35 m",
+      "material": "PVC-weefsel",
+      "application": [
+        "Stellingen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-stellingkast",
+      "opvangbak-starter-1-ibc",
+      "opvangbak-starter-4-vaten"
+    ],
+    "featured": false,
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de Starter (PVC) en de Plus (EVA)?",
+        "a": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie."
+      },
+      {
+        "q": "Voor welke vloeistoffen is de Starter geschikt?",
+        "a": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA."
+      },
+      {
+        "q": "Wanneer kies ik beter de Plus-uitvoering?",
+        "a": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof."
+      },
+      {
+        "q": "Hoe snel staat de opvangbak klaar?",
+        "a": "Vouw de opvangbak uit en schuif de steunen in de opstaande wand. Er is geen gereedschap en geen extra constructie nodig."
+      },
+      {
+        "q": "Telt de opgegeven capaciteit met de vaten of IBC's erin?",
+        "a": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over."
+      },
+      {
+        "q": "Hoe maak ik de opvangbak schoon na een lekkage?",
+        "a": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan."
+      }
+    ],
+    "source": "https://exflo.eu/products/spill-containment-berm/"
+  },
+  {
     "id": "opvangbak-starter-aggregaat",
     "slug": "opvangbak-starter-aggregaat",
     "category": "flexibele-opvangbakken",
@@ -2452,6 +2905,123 @@
     "source": "https://exflo.eu/product/generator-spill-containment-berm-3-x-15-m/"
   },
   {
+    "id": "opvangbak-starter-aggregaat-groot",
+    "slug": "opvangbak-starter-aggregaat-groot",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak Starter (PVC) voor aggregaat (5,2 × 2 m)",
+    "seoTitle": "PVC lekbak voor groot aggregaat (Starter), 3.458 liter | EnviroFlow",
+    "feedTitle": "PVC lekbak voor aggregaat 5,2 × 2 m (Starter)",
+    "line": "Starter",
+    "sku": null,
+    "short": "Voordelige PVC-opvangbak onder een groot aggregaat, pomp of koelmachine. Opvangcapaciteit 3.458 liter.",
+    "purpose": [
+      "De Starter is de voordelige uitvoering van de flexibele opvangbak voor een groot aggregaat (5,2 × 2 m). Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
+      "De Starter is licht en bedoeld voor kortdurend contact met chemicaliën. Voor brandstoffen en agressieve stoffen, of voor langdurig gebruik, adviseren wij de Plus-uitvoering in EVA."
+    ],
+    "benefits": [
+      "Voordeliger dan de Plus-uitvoering in EVA",
+      "Licht PVC-weefsel (900 g/m²), makkelijk te verplaatsen",
+      "In enkele minuten geplaatst, zonder gereedschap",
+      "Opgevouwen klein op te bergen"
+    ],
+    "suitableFor": [
+      "Grote aggregaten en noodstroom",
+      "Pompen en koelmachines",
+      "Bouw- en evenemententerreinen"
+    ],
+    "price": 1124,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-starter-1-ibc.jpg",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met één IBC",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "5,20 × 2,00 × 0,35 m (l × b × h)",
+      "capaciteit": "3.458 liter",
+      "materiaal": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 3458,
+      "dimensions": "5,20 × 2,00 × 0,35 m",
+      "material": "PVC-weefsel",
+      "application": [
+        "Machines"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-aggregaat-groot",
+      "opvangbak-starter-aggregaat",
+      "fuelbase-brandstoftank"
+    ],
+    "featured": false,
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de Starter (PVC) en de Plus (EVA)?",
+        "a": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie."
+      },
+      {
+        "q": "Voor welke vloeistoffen is de Starter geschikt?",
+        "a": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA."
+      },
+      {
+        "q": "Wanneer kies ik beter de Plus-uitvoering?",
+        "a": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof."
+      },
+      {
+        "q": "Hoe snel staat de opvangbak klaar?",
+        "a": "Vouw de opvangbak uit en schuif de steunen in de opstaande wand. Er is geen gereedschap en geen extra constructie nodig."
+      },
+      {
+        "q": "Telt de opgegeven capaciteit met de vaten of IBC's erin?",
+        "a": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over."
+      },
+      {
+        "q": "Hoe maak ik de opvangbak schoon na een lekkage?",
+        "a": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan."
+      }
+    ],
+    "source": "https://exflo.eu/products/spill-containment-berm/"
+  },
+  {
     "id": "opvangbak-starter-voertuigen-tankwagen",
     "slug": "opvangbak-starter-voertuigen-tankwagen",
     "category": "flexibele-opvangbakken",
@@ -2567,6 +3137,123 @@
       }
     ],
     "source": "https://exflo.eu/product/tanker-truck-spill-containment-berm/"
+  },
+  {
+    "id": "opvangbak-starter-voertuigen-lange-tankwagen",
+    "slug": "opvangbak-starter-voertuigen-lange-tankwagen",
+    "category": "flexibele-opvangbakken",
+    "brand": "exflo",
+    "name": "Flexibele lekbak Starter (PVC) voor lange tankwagen",
+    "seoTitle": "PVC lekbak voor lange tankwagen (Starter), 18.649 liter | EnviroFlow",
+    "feedTitle": "PVC lekbak voor lange tankwagen (Starter)",
+    "line": "Starter",
+    "sku": null,
+    "short": "Voordelige, inrijdbare PVC-opvangbak voor een lange tankwagen. 15,20 × 3,69 m, opvangcapaciteit 18.649 liter.",
+    "purpose": [
+      "De Starter is de voordelige uitvoering van de flexibele opvangbak voor een lange tankwagen. Hij heeft dezelfde maten en opbouw als de Plus-uitvoering, maar is gemaakt van oranje polyesterweefsel met een PVC-coating van 900 g/m².",
+      "De Starter is licht en bedoeld voor kortdurend contact met chemicaliën. Voor brandstoffen en agressieve stoffen, of voor langdurig gebruik, adviseren wij de Plus-uitvoering in EVA."
+    ],
+    "benefits": [
+      "Voordeliger dan de Plus-uitvoering in EVA",
+      "Licht PVC-weefsel (900 g/m²), makkelijk te verplaatsen",
+      "In enkele minuten geplaatst, zonder gereedschap",
+      "Opgevouwen klein op te bergen"
+    ],
+    "suitableFor": [
+      "Lange tankwagens en opleggers",
+      "Laad- en losplaatsen",
+      "Calamiteiten"
+    ],
+    "price": 3379,
+    "quoteOnly": false,
+    "leadTime": "Ca. 4 weken; vraag naar sneller leverbare maten",
+    "stock": null,
+    "downloads": [
+      {
+        "label": "Montagehandleiding opvangbakken (PDF)",
+        "href": "/assets/datasheets/opvangbak-montagehandleiding.pdf",
+        "hrefEn": "/assets/datasheets/opvangbak-assembly-instructions.pdf"
+      }
+    ],
+    "liquids": null,
+    "images": [
+      {
+        "src": "/assets/img/producten/opvangbak-starter-4-ibc.jpg",
+        "alt": "Voorbeeld: flexibele lekbak Starter in oranje PVC, hier met vier IBC's op een rij",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-pvc-vs-eva.jpg",
+        "alt": "Vergelijking: lekbak Starter in oranje PVC (900 g/m²) en Plus in zwart EVA (1.365 g/m²), elk met een IBC",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/assets/img/producten/opvangbak-steunbeugel.jpg",
+        "alt": "Een steunbeugel wordt in de rand van een lekbak geschoven; de Starter heeft hetzelfde systeem met losse steunbeugels",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "specs": {
+      "afmetingen": "15,20 × 3,69 × 0,35 m (l × b × h)",
+      "capaciteit": "18.649 liter",
+      "materiaal": "Polyesterweefsel met PVC-coating, 900 g/m² (oranje)",
+      "gewicht": null,
+      "aansluitingen": null,
+      "temperatuurbereik": null,
+      "chemischeBestendigheid": "Bedoeld voor kortdurend contact met chemicaliën. Volgens de fabrikant geschikt voor onder meer motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet geschikt voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Twijfelt u? Kies de Plus-uitvoering in EVA of neem contact met ons op.",
+      "garantie": null,
+      "certificering": null
+    },
+    "sizes": null,
+    "attributes": {
+      "ibcCount": null,
+      "drumCount": null,
+      "capacityL": 18649,
+      "dimensions": "15,20 × 3,69 × 0,35 m",
+      "material": "PVC-weefsel",
+      "application": [
+        "Voertuigen"
+      ],
+      "liquids": [],
+      "location": null,
+      "duration": null
+    },
+    "related": [
+      "opvangbak-voertuigen-lange-tankwagen",
+      "opvangbak-starter-voertuigen-tankwagen",
+      "opvangbak-starter-voertuigen-vrachtwagen"
+    ],
+    "featured": false,
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de Starter (PVC) en de Plus (EVA)?",
+        "a": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie."
+      },
+      {
+        "q": "Voor welke vloeistoffen is de Starter geschikt?",
+        "a": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA."
+      },
+      {
+        "q": "Wanneer kies ik beter de Plus-uitvoering?",
+        "a": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof."
+      },
+      {
+        "q": "Hoe snel staat de opvangbak klaar?",
+        "a": "Vouw de opvangbak uit en schuif de steunen in de opstaande wand. Er is geen gereedschap en geen extra constructie nodig."
+      },
+      {
+        "q": "Telt de opgegeven capaciteit met de vaten of IBC's erin?",
+        "a": "Nee. De opgegeven opvangcapaciteit geldt voor een lege opvangbak. Het volume dat de verpakkingen zelf innemen, gaat ervan af. Bij de standaardmodellen heeft de fabrikant hier al rekening mee gehouden: er blijft minimaal 110% van de grootste verpakking over."
+      },
+      {
+        "q": "Hoe maak ik de opvangbak schoon na een lekkage?",
+        "a": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan."
+      }
+    ],
+    "source": "https://exflo.eu/products/spill-containment-berm/"
   },
   {
     "id": "opvangbak-starter-voertuigen-vrachtwagen",

@@ -68,7 +68,7 @@
         { "q": "Hoeveel liter moet een IBC lekbak kunnen opvangen?", "a": "Voor één volle IBC van 1.000 liter minimaal 1.100 liter: 110% van de grootste verpakking, volgens PGS 15. De lekbak voor 1 IBC vangt 1.149 liter op." },
         { "q": "Mag ik meerdere IBC's in één lekbak zetten?", "a": "Ja, als de bak groot genoeg is: minimaal 110% van de grootste IBC, of 10% van de totale inhoud als dat meer is. Voor 2 tot 11 volle IBC's van 1.000 liter is dat 1.100 liter. Zet alleen stoffen bij elkaar die niet met elkaar reageren." },
         { "q": "Wat kost een lekbak voor een IBC?", "a": "Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} excl. btw in PVC en {prijs:opvangbak-1-ibc} excl. btw in EVA. Voor vaten begint het bij {prijs:opvangbak-starter-1-vat} excl. btw. Voor grotere aantallen of maatwerk maken wij graag een offerte." },
-        { "q": "Is een PVC of een EVA lekbak beter?", "a": "EVA is sterker, tegen veel meer stoffen bestand (ook diesel en benzine) en heeft 7 jaar fabrieksgarantie. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies." },
+        { "q": "Is een PVC of een EVA lekbak beter?", "a": "EVA is sterker, tegen veel meer stoffen bestand (geschikt voor diesel; benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies." },
         { "q": "Wat is de levertijd van een flexibele lekbak?", "a": "De levertijd is ongeveer 4 weken. Heeft u haast? Vraag dan naar maten die sneller leverbaar zijn." }
       ],
       "imageSrc": "/assets/img/producten/sfeer-opslag-vaten.jpg",
@@ -119,7 +119,7 @@
           },
           {
             "h": "2. PVC of EVA",
-            "p": "Een flexibele lekbak in **PVC** (Starter, 900 g/m²) is voordelig en bedoeld voor kortdurend contact met chemicaliën. Een lekbak in **EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar fabrieksgarantie. Voor diesel en benzine kiest u EVA. Lees meer over het [verschil tussen een PVC en een EVA lekbak](/kennisbank/verschil-pvc-en-eva-lekbak/)."
+            "p": "Een flexibele lekbak in **PVC** (Starter, 900 g/m²) is voordelig en bedoeld voor kortdurend contact met chemicaliën. Een lekbak in **EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar fabrieksgarantie. Voor diesel kiest u EVA; met benzine mag EVA tot 6 maanden in contact zijn. Lees meer over het [verschil tussen een PVC en een EVA lekbak](/kennisbank/verschil-pvc-en-eva-lekbak/)."
           },
           {
             "h": "3. Binnen of buiten",
@@ -137,7 +137,7 @@
       },
       "sizeTable": {
         "title": "Flexibele lekbak: alle maten en prijzen",
-        "intro": "De meeste maten zijn er in twee uitvoeringen: de Starter in PVC en de Plus in EVA. De afmetingen en de opvangcapaciteit zijn gelijk; alleen het weefsel verschilt. Maten met \"Op aanvraag\" leveren wij op offerte.",
+        "intro": "Elke maat is er in twee uitvoeringen: de Starter in PVC en de Plus in EVA. De afmetingen en de opvangcapaciteit zijn gelijk; alleen het weefsel verschilt.",
         "note": "Opvangcapaciteit van de lege bak. Prijzen per stuk, exclusief transport. Klik op een prijs om het product te bekijken."
       }
     },
