@@ -131,8 +131,10 @@ export function articlePage(a, ctx) {
   const faq = faqBlock(faqWithPrices(a.faq, ctx));
   // Direct naar de producten: de categorieën waar het artikel over gaat, met de vanafprijs uit de webshop.
   const shopCats = (a.categories || []).map((id) => ctx.categoryById[id]).filter((c) => c && c.active !== false).slice(0, 3);
-  const fromPrice = (c) => { const pr = ctx.products.filter((p) => p.category === c.id && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price); return pr.length ? ` ${T('Vanaf', 'From')} ${fmtEUR(Math.min(...pr))} ${ctx.t.pricesExcl}.` : ''; };
-  const shop = shopCats.length ? `<nav class="kb-shop" aria-label="${T('Producten bij dit onderwerp', 'Products for this topic')}"><p class="kb-shop__title">${T('Direct naar de producten', 'Go straight to the products')}</p><ul class="index-list">${shopCats.map((c) => `<li><a href="${ctx.urls.category(c)}"><span class="index-list__name">${esc(c.name)}</span><span class="index-list__text">${esc(c.short)}${fromPrice(c)}</span>${icon('arrow')}</a></li>`).join('')}</ul></nav>` : '';
+  // De vanaf-prijs hoort bij één product: die prijs (uit de productgegevens, met de btw-knop) linkt naar dat product zelf.
+  const cheapest = (c) => ctx.products.filter((p) => p.category === c.id && hasRealPrice(p) && !p.quoteOnly).sort((x, y) => x.price - y.price)[0];
+  const fromLink = (c) => { const p = cheapest(c); return p ? `<a class="kb-shop__from" href="${ctx.urls.product(p)}">${T('Vanaf', 'From')} <span data-price-excl="${p.price}">${fmtEUR(p.price)}</span> <span data-vat-label>${ctx.t.pricesExcl}</span>: ${esc(p.name)}</a>` : ''; };
+  const shop = shopCats.length ? `<nav class="kb-shop" aria-label="${T('Producten bij dit onderwerp', 'Products for this topic')}"><p class="kb-shop__title">${T('Direct naar de producten', 'Go straight to the products')}</p><ul class="index-list">${shopCats.map((c) => `<li><a href="${ctx.urls.category(c)}"><span class="index-list__name">${esc(c.name)}</span><span class="index-list__text">${esc(c.short)}</span>${icon('arrow')}</a>${fromLink(c)}</li>`).join('')}</ul></nav>` : '';
   // Optioneel: maattekening, keuzeblok met lekbakken en een downloadbare tabel (PDF) direct onder "In het kort".
   const drawing = a.drawing ? `<figure class="kb-drawing"><img src="${esc(a.drawing.src)}" alt="${esc(a.drawing.alt)}" width="${a.drawing.width}" height="${a.drawing.height}" loading="lazy" decoding="async"><figcaption>${esc(a.drawing.caption)}</figcaption></figure>` : '';
   const picker = a.picker ? (() => {

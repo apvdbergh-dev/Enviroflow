@@ -1111,3 +1111,4 @@ input[type="file"] { min-height: 32px; }
 .kb-download .btn .ic { width: 18px; height: 18px; margin-right: 6px; }
 .kb-download span { font-size: .875rem; color: var(--ink-3); }
 .ibc-pick__alt { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 4px 2px; font-size: .8125rem; color: var(--link); text-underline-offset: 3px; }
+.kb-shop .index-list a.kb-shop__from { display: inline-block; padding: 0 0 16px; margin-top: -8px; font-size: .875rem; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
