@@ -11,6 +11,8 @@ import { translateDeep } from './src/lib/i18n-data.mjs';
 import { layout, solutionUrl } from './src/templates/ui.mjs';
 import * as shop from './src/templates/pages-shop.mjs';
 import * as content from './src/templates/pages-content.mjs';
+import { calculatorPage } from './src/templates/pages-tools.mjs';
+import { bermSpec } from './src/lib/scene-spec.mjs';
 import { legalPages, LEGAL_CHOICES } from './src/content/nl/legal.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -35,7 +37,7 @@ const version = Date.now().toString(36);
 // Standaard als apart bestand met de inhoud in de naam (main.<hash>.css): de browser bewaart het een jaar en
 // haalt het alleen opnieuw op als de stylesheet echt verandert. De pagina's zelf blijven daardoor klein.
 // Met CSS_MODE=inline gaat de hele stylesheet in elke pagina (geen apart verzoek, maar ruim 90 KB per pagina).
-const minCss = readFileSync(join(root, 'src/assets/css/main.css'), 'utf8')
+const minCss = ['main.css', 'pages.css'].map((f) => readFileSync(join(root, 'src/assets/css', f), 'utf8')).join('\n')
   .replace(/url\("\.\.\//g, 'url("/assets/')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/\s+/g, ' ')
@@ -70,6 +72,19 @@ const stamp = (path, page) => {
   return lastmod[path].d;
 };
 let siteForRobots;
+function fitData(ctx, lang) {
+  const en = lang === 'en'; const nf = new Intl.NumberFormat(en ? 'en-IE' : 'nl-NL');
+  const uses = [{ id: 'ibc', label: en ? 'IBCs' : "IBC's" }, { id: 'drum', label: en ? 'Drums' : 'Vaten' }, { id: 'gen', label: en ? 'Generator' : 'Aggregaat' }, { id: 'rack', label: en ? 'Racking' : 'Stelling' }, { id: 'veh', label: en ? 'Vehicle' : 'Voertuig' }];
+  const items = ctx.products.filter((p) => p.category === 'flexibele-opvangbakken' && isOrderable(p) && hasRealPrice(p)).map((p) => {
+    const s = bermSpec(p); const use = s.load === 'tank' || s.load === 'truck' ? 'veh' : s.load; const n = p.attributes.ibcCount || p.attributes.drumCount || 0;
+    const one = use === 'ibc' ? 1000 : 200; const need = n ? Math.max(one * 1.1, n * one * .1) : 0;
+    const what = use === 'ibc' ? (n === 1 ? (en ? 'one IBC' : 'één IBC') : `${n} IBC${en ? 's' : "'s"}`) : (n === 1 ? (en ? 'one drum' : 'één vat') : (en ? `${n} drums` : `${n} vaten`));
+    const rule = n ? (en ? `For ${what} the 110% rule (PGS 15) asks for at least ${nf.format(need)} litres. This tray holds ${nf.format(s.cap)} litres.` : `Voor ${what} vraagt de 110%-regel (PGS 15) minimaal ${nf.format(need)} liter. Deze bak vangt ${nf.format(s.cap)} liter op.`) : p.short;
+    const short = n ? String(n) : s.l >= 6 || use !== 'rack' ? `${nf.format(s.l)} × ${nf.format(s.w)} m` : `${nf.format(s.l)} × ${nf.format(s.w)} m`;
+    return { id: p.id, key: p.id.replace('opvangbak-starter-', '').replace('opvangbak-', ''), name: p.name, url: localPath(ctx.urls.product(p)), price: p.price, use, n, mat: s.mat, l: s.l, w: s.w, h: s.h, cap: s.cap, load: s.load, dim: `${nf.format(s.l)} × ${nf.format(s.w)} × ${nf.format(s.h)} m`, rule, short, label: s.label };
+  });
+  return { items, uses: uses.filter((u) => items.some((x) => x.use === u.id)) };
+}
 
 for (const lang of LANGS) {
   setLang(lang);
@@ -95,6 +110,9 @@ for (const lang of LANGS) {
       product: (p) => productUrl(p, categoryById, groupById)
     }
   };
+  // Maatkiezer: alle lekbakken met prijs, met maat en lading uit de productgegevens.
+  ctx.money = (n) => new Intl.NumberFormat(lang === 'en' ? 'en-IE' : 'nl-NL', { style: 'currency', currency: 'EUR' }).format(n);
+  ctx.fit = fitData(ctx, lang);
   const out = lang === 'en' ? join(dist, 'en') : dist;
   if (lang === 'nl') siteForRobots = catalog.site;
 
@@ -128,6 +146,7 @@ for (const lang of LANGS) {
   emit(shop.customPage(ctx));
   emit(shop.thanksPage(ctx));
   emit(shop.keuzehulpPage(ctx));
+  emit(calculatorPage(ctx));
 
   // Content
   emit(content.solutionsOverview(ctx));

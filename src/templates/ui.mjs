@@ -167,7 +167,7 @@ export function adviceBlock(site, { title = T('Twijfelt u welke oplossing past?'
 }
 
 export function ctaBand({ title, text, buttons }) {
-  return `<section class="cta-band"><div class="container cta-band__inner"><div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div><div class="btn-row">${buttons.map((b) => `<a class="btn ${b.cls || 'btn--light'}" href="${b.href}">${b.icon ? icon(b.icon) : ''}${esc(b.label)}</a>`).join('')}</div></div></section>`;
+  return `<section class="cta-band strapped on-dark"><div class="container cta-band__inner"><div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div><div class="btn-row">${buttons.map((b) => `<a class="btn ${b.cls || 'btn--outline-light'}" href="${b.href}">${b.icon ? icon(b.icon) : ''}${esc(b.label)}</a>`).join('')}</div></div></section>`;
 }
 
 export function productCard(p, ctx) {
@@ -201,7 +201,7 @@ export function productCard(p, ctx) {
       ${priceBlock(p, t, '', ctx.site.vatRate)}
       <div class="pcard__actions">
         ${orderable ? `<button class="btn btn--primary btn--sm" type="button" data-add-to-cart="${esc(p.id)}">${icon('cart')}${T('In winkelwagen', 'Add to cart')}</button>` : `<a class="btn btn--primary btn--sm" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>`}
-        ${orderable ? `<a class="pcard__quote" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>` : `<a class="pcard__quote" href="${url}">${T('Bekijk details', 'View details')}</a>`}
+        <a class="pcard__quote" href="${url}">${T('Bekijk details', 'View details')}</a>
       </div>
     </div>
   </div>
@@ -244,97 +244,91 @@ export const formStatus = () => `<div class="form-status" role="status" aria-liv
 function megaMenu(ctx) {
   const { groups, categories, urls } = ctx;
   const groupIcons = { opvang: 'tray', tanks: 'tank', mobiel: 'wave', overig: 'grid' };
-  return `<div class="mega" id="mega-producten" hidden>
-  <div class="container mega__inner">
-    ${groups.map((g) => `<div class="mega__col">
-      <a class="mega__group" href="${urls.group(g)}">${icon(groupIcons[g.id] || 'grid')}<span>${esc(g.name)}</span></a>
-      <ul>${categories.filter((c) => c.group === g.id).map((c) => `<li><a href="${urls.category(c)}">${esc(c.menuName || c.name)}</a></li>`).join('')}</ul>
-    </div>`).join('')}
-    <div class="mega__aside">
-      <p class="eyebrow">${T('Hulp bij kiezen', 'Help choosing')}</p>
-      <p class="mega__aside-title">${T('Welke oplossing heeft u nodig?', 'Which solution do you need?')}</p>
-      <p>${T('Beantwoord zes korte vragen en zie welke oplossingen passen.', 'Answer six short questions and see which solutions fit.')}</p>
-      <a class="btn btn--primary btn--sm" href="/keuzehulp/">${T('Start de keuzehulp', 'Start the selection guide')}</a>
-    </div>
-  </div>
-</div>`;
+  const thumb = (src) => esc(String(src || '').replace(/\.(jpe?g|png|webp)$/i, '-400.webp'));
+  return `<ul class="mega" data-mega>
+      ${groups.map((g, gi) => { const cats = categories.filter((c) => c.group === g.id); return `<li class="mega__g${gi === 0 ? ' is-on' : ''}" data-img="${thumb(g.imageSrc)}" data-label="${esc(g.name)}">
+        <a class="mega__gl" href="${urls.group(g)}">${icon(groupIcons[g.id] || 'grid')}<span>${esc(g.name)}</span></a>
+        <button class="mega__x" type="button" aria-expanded="${gi === 0}" aria-controls="mg-${g.id}" aria-label="${esc(g.name)}: ${T('categorieën tonen', 'show categories')}">${icon('chevron')}</button>
+        <div class="mega__cats" id="mg-${g.id}"><ul>${cats.map((c, i) => `<li style="--i:${i}"><a href="${urls.category(c)}"${c.imageSrc ? ` data-img="${thumb(c.imageSrc)}"` : ''} data-label="${esc(c.menuName || c.name)}"><span>${esc(c.menuName || c.name)}</span>${icon('arrow')}</a></li>`).join('')}<li class="mega__all"><a href="${urls.group(g)}"><span>${T('Alles bekijken', 'View all')}<span class="sr-only">: ${esc(g.name)}</span></span>${icon('arrow')}</a></li></ul></div>
+      </li>`; }).join('')}
+      <li class="mega__view" data-mega-view aria-hidden="true"></li>
+    </ul>
+    <div class="mega__help"><a href="/lekbak-berekenen/">${icon('ruler')}${T('Lekbak berekenen', 'Calculate your spill tray')}</a><a href="/keuzehulp/">${icon('compass')}${T('Start de keuzehulp', 'Start the selection guide')}</a><a href="/maatwerk-aanvragen/">${icon('clipboard')}${T('Maatwerk aanvragen', 'Request a custom size')}</a></div>`;
 }
 
-function dropdown(id, items) {
-  return `<div class="dropdown" id="${id}" hidden><ul>${items.map((i) => `<li><a href="${i.url}">${esc(i.name)}</a></li>`).join('')}</ul></div>`;
-}
+const dropdown = (items) => `<ul class="dd">${items.map((i, n) => `<li style="--i:${n}"${i.all ? ' class="is-all"' : ''}><a href="${i.url}"><span>${esc(i.name)}</span>${icon('arrow')}</a></li>`).join('')}</ul>`;
 
 /** Taalschakelaar NL | EN. altPath is het Nederlandse pad van de huidige pagina. */
 function langSwitch(altPath, cls = '') {
   const en = isEn();
   const target = altPath === '/404.html' ? '/' : altPath; // vanaf de 404 naar de homepage van de andere taal
-  const nlHref = target, enHref = localPath(target, 'en');
-  return `<div class="lang-switch ${cls}" data-lang-switch data-active="${en ? 'en' : 'nl'}" role="group" aria-label="${T('Taal', 'Language')}">
-  ${icon('globe', 'lang-switch__icon')}
-  <a href="${nlHref}" hreflang="nl" lang="nl" data-keep-href data-lang="nl"${en ? '' : ' aria-current="true"'}><span class="sr-only">Nederlands </span>NL</a>
-  <a href="${enHref}" hreflang="en" lang="en" data-keep-href data-lang="en"${en ? ' aria-current="true"' : ''}><span class="sr-only">English </span>EN</a>
+  return `<div class="sw sw--lang lang-switch ${cls}" data-lang-switch data-active="${en ? 'en' : 'nl'}" role="group" aria-label="${T('Taal', 'Language')}">
+  <a href="${target}" hreflang="nl" lang="nl" data-keep-href data-lang="nl"${en ? '' : ' aria-current="true"'}><span class="sr-only">Nederlands </span>NL</a>
+  <a href="${localPath(target, 'en')}" hreflang="en" lang="en" data-keep-href data-lang="en"${en ? ' aria-current="true"' : ''}><span class="sr-only">English </span>EN</a>
 </div>`;
 }
+const vatSwitch = () => `<div class="sw sw--vat vat-toggle" role="group" aria-label="${T('Prijsweergave', 'Price display')}"><button type="button" data-vat="excl" aria-pressed="true">${T('excl. btw', 'excl. VAT')}</button><button type="button" data-vat="incl" aria-pressed="false">${T('incl. btw', 'incl. VAT')}</button></div>`;
 
 function header(ctx, path, altPath) {
   const { site, t } = ctx;
   const navItems = [
-    { key: 'producten', label: t.products, url: '/producten/', panel: megaMenu(ctx) },
-    { key: 'oplossingen', label: t.solutions, url: '/oplossingen/', panel: dropdown('dd-oplossingen', ctx.solutions.map((s) => ({ name: s.title, url: solutionUrl(s) })).concat([{ name: T('Alle oplossingen', 'All solutions'), url: '/oplossingen/' }])) },
-    { key: 'sectoren', label: t.sectors, url: '/sectoren/', panel: dropdown('dd-sectoren', ctx.sectors.map((s) => ({ name: s.name, url: `/sectoren/${s.slug}/` })).concat([{ name: T('Alle sectoren', 'All sectors'), url: '/sectoren/' }])) },
-    { key: 'projecten', label: t.projects, url: '/projecten/' },
+    { key: 'producten', label: t.products, url: '/producten/', all: T('Alle producten', 'All products'), panel: megaMenu(ctx) },
+    { key: 'oplossingen', label: t.solutions, url: '/oplossingen/', all: T('Alle oplossingen', 'All solutions'), panel: dropdown(ctx.solutions.map((s) => ({ name: s.title, url: solutionUrl(s) })).concat([{ name: T('Alle oplossingen', 'All solutions'), url: '/oplossingen/', all: true }])) },
+    { key: 'sectoren', label: t.sectors, url: '/sectoren/', all: T('Alle sectoren', 'All sectors'), panel: dropdown(ctx.sectors.map((s) => ({ name: s.name, url: `/sectoren/${s.slug}/` })).concat([{ name: T('Alle sectoren', 'All sectors'), url: '/sectoren/', all: true }])) },
     { key: 'kennisbank', label: t.knowledge, url: '/kennisbank/' },
     { key: 'over-ons', label: t.about, url: '/over-ons/' },
     { key: 'contact', label: t.contact, url: '/contact/' }
   ];
-  const isActive = (u) => (u !== '/' && altPath.startsWith(u)) ? ' aria-current="page"' : '';
+  const isActive = (n) => (altPath.startsWith(n.url) || (n.key === 'producten' && altPath.startsWith('/flexibele-lekbak/')) ? ' aria-current="page"' : '');
   return `<header class="site-header" data-header>
-  <div class="header-main">
-    <div class="container header-main__inner">
-      <a class="logo" href="/" aria-label="${T('EnviroFlow – naar de homepage', 'EnviroFlow – to the homepage')}"><img src="/assets/img/enviroflow-logo-400.webp" width="400" height="42" alt="EnviroFlow"></a>
-      <form class="search" role="search" action="/zoeken/" method="get" data-search>
-        <label class="sr-only" for="q-header">${t.search}</label>
-        <input id="q-header" name="q" type="search" role="combobox" placeholder="${t.searchPlaceholder}" autocomplete="off" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
-        <button type="submit" class="search__btn" aria-label="${t.search}">${icon('search')}</button>
-        <div class="search__results" id="search-results" role="listbox" aria-label="${T('Zoekresultaten', 'Search results')}" hidden></div>
-      </form>
-      <div class="header-actions">
-        <button class="icon-btn search-toggle" type="button" aria-label="${T('Zoeken openen', 'Open search')}" aria-expanded="false" data-search-toggle>${icon('search')}</button>
-        <a class="header-phone" href="tel:${site.phonePrimary.tel}">${icon('phone')}<span><small>${T('Bel ons', 'Call us')}</small>${site.phonePrimary.display}</span></a>
-        ${langSwitch(altPath, 'lang-switch--header')}
-        <a class="icon-btn cart-link" href="/winkelwagen/" aria-label="${t.cart}">${icon('cart')}<span class="cart-count" data-cart-count hidden>0</span></a>
-        <a class="btn btn--primary header-cta" href="/offerte-aanvragen/">${t.quote}</a>
-        <button class="icon-btn menu-toggle" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>${icon('menu')}</button>
-      </div>
-    </div>
-  </div>
-  <nav class="site-nav" id="site-nav" aria-label="${T('Hoofdmenu', 'Main menu')}" data-nav>
-    <div class="container site-nav__inner">
-      <ul class="nav-list">
-        ${navItems.map((n) => n.panel ? `<li class="nav-item has-panel">
-          <a class="nav-link" href="${n.url}"${isActive(n.url)}>${esc(n.label)}</a><button class="nav-expand" type="button" aria-expanded="false" aria-controls="${n.key === 'producten' ? 'mega-producten' : `dd-${n.key}`}" aria-label="${esc(n.label)}: ${T('submenu openen', 'open submenu')}">${icon('chevron')}</button>
+  <div class="util"><div class="container util__in">
+    <a href="tel:${site.phonePrimary.tel}">${icon('phone')}${site.phonePrimary.display}</a><a href="mailto:${site.email}">${icon('mail')}${site.email}</a>
+    <a class="util__push" href="/lekbak-berekenen/">${icon('ruler')}${T('Lekbak berekenen', 'Calculate your spill tray')}</a><a href="/projecten/">${t.projects}</a>
+    ${vatSwitch()}${langSwitch(altPath)}
+  </div></div>
+  <div class="bar"><div class="container bar__in">
+    <a class="logo" href="/" aria-label="${T('EnviroFlow – naar de homepage', 'EnviroFlow – to the homepage')}"><img src="/assets/img/enviroflow-logo-wit-400.webp" width="400" height="42" alt="EnviroFlow"></a>
+    <nav class="nav" id="site-nav" aria-label="${T('Hoofdmenu', 'Main menu')}" data-nav><div class="nav__scroll">
+      <ul class="nav__list">
+        ${navItems.map((n, i) => n.panel ? `<li class="nav__item has-panel" style="--n:${i}">
+          <a class="nav__link" href="${n.url}"${isActive(n)}>${esc(n.label)}</a><button class="nav__exp" type="button" aria-expanded="false" aria-controls="p-${n.key}" aria-label="${esc(n.label)}: ${T('submenu openen', 'open submenu')}">${icon('chevron')}</button>
+          <div class="panel" id="p-${n.key}" data-panel><div class="container panel__in"><button class="panel__back" type="button" data-panel-back>${icon('chevron')}${T('Terug naar menu', 'Back to menu')}</button><a class="panel__all" href="${n.url}">${n.all}${icon('arrow')}</a>
           ${n.panel}
-        </li>` : `<li class="nav-item"><a class="nav-link" href="${n.url}"${isActive(n.url)}>${esc(n.label)}</a></li>`).join('')}
+          </div></div>
+        </li>` : `<li class="nav__item" style="--n:${i}"><a class="nav__link" href="${n.url}"${isActive(n)}>${esc(n.label)}</a></li>`).join('')}
+        <li class="nav__ind" aria-hidden="true"></li>
       </ul>
-      <div class="vat-toggle" role="group" aria-label="${T('Prijsweergave', 'Price display')}">
-        <span class="vat-toggle__label">${T('Prijzen', 'Prices')}</span>
-        <button type="button" data-vat="excl" aria-pressed="true">${T('excl. btw', 'excl. VAT')}</button>
-        <button type="button" data-vat="incl" aria-pressed="false">${T('incl. btw', 'incl. VAT')}</button>
+      <div class="nav__foot">
+        <a class="btn btn--primary" href="/offerte-aanvragen/">${t.quote}</a>
+        <a class="nav__tel" href="tel:${site.phonePrimary.tel}">${icon('phone')}${site.phonePrimary.display}</a>
+        <div class="nav__sw">${langSwitch(altPath)}${vatSwitch()}</div>
       </div>
-      ${langSwitch(altPath, 'lang-switch--menu')}
-      <div class="nav-mobile-contact">
-        <a href="tel:${site.phonePrimary.tel}">${icon('phone')} ${site.phonePrimary.display}</a>
-        <a href="mailto:${site.email}">${icon('mail')} ${site.email}</a>
-      </div>
+    </div></nav>
+    <div class="tools">
+      <button class="icon-btn search-toggle" type="button" aria-label="${T('Zoeken', 'Search')}" aria-expanded="false" aria-controls="finder" data-search-toggle>${icon('search')}<span class="icon-btn__label" aria-hidden="true">${T('Zoeken', 'Search')}</span></button>
+      <a class="icon-btn cart-link" href="/winkelwagen/" aria-label="${t.cart}">${icon('cart')}<span class="cart-count" data-cart-count hidden>0</span></a>
+      <a class="btn btn--primary btn--sm header-cta" href="/offerte-aanvragen/">${t.quote}</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
-  </nav>
-</header>`;
+  </div></div>
+  <div class="finder" id="finder"><div class="container finder__in">
+    <form class="search" role="search" action="/zoeken/" method="get" data-search>
+      <label class="sr-only" for="q-header">${t.search}</label>
+      <input id="q-header" name="q" type="search" role="combobox" placeholder="${t.searchPlaceholder}" autocomplete="off" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
+      <button type="submit" class="search__btn" aria-label="${t.search}">${icon('search')}</button>
+      <div class="search__results" id="search-results" role="listbox" aria-label="${T('Zoekresultaten', 'Search results')}" hidden></div>
+    </form>
+    <ul class="finder__pop"><li>${T('Vaak bekeken:', 'Often viewed:')}</li>${ctx.categories.filter((c) => c.popular).slice(0, 4).map((c) => `<li><a href="${ctx.urls.category(c)}">${esc(c.menuName || c.name)}</a></li>`).join('')}</ul>
+  </div></div>
+</header>
+<div class="veil" data-veil></div>`;
 }
 
 function footer(ctx) {
   const { site, groups, urls } = ctx;
   const a = site.address;
-  return `<footer class="site-footer">
+  return `<div class="strap" aria-hidden="true"></div>
+<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a href="/" class="footer-logo" aria-label="${T('EnviroFlow – naar de homepage', 'EnviroFlow – to the homepage')}">${logoDark()}</a>
@@ -363,7 +357,7 @@ function footer(ctx) {
     <div>
       <h2 class="footer-title">${T('Klantenservice', 'Customer service')}</h2>
       <ul class="footer-list">
-        <li><a href="/offerte-aanvragen/">${T('Offerte aanvragen', 'Request a quote')}</a></li><li><a href="/keuzehulp/">${T('Keuzehulp', 'Selection guide')}</a></li>
+        <li><a href="/offerte-aanvragen/">${T('Offerte aanvragen', 'Request a quote')}</a></li><li><a href="/keuzehulp/">${T('Keuzehulp', 'Selection guide')}</a></li><li><a href="/lekbak-berekenen/">${T('Lekbak berekenen', 'Calculate your spill tray')}</a></li><li><a href="/maatwerk-aanvragen/">${T('Maatwerk aanvragen', 'Request a custom size')}</a></li>
         <li><a href="/levering-en-verzending/">${T('Levering &amp; verzending', 'Delivery &amp; shipping')}</a></li><li><a href="/retourneren/">${T('Retourneren', 'Returns')}</a></li>
       </ul>
     </div>
@@ -414,6 +408,7 @@ export function layout(ctx, { path, altPath = path, title, description, body, cr
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
+<script>/* js: script aan. v3d: 3D mogelijk en geen voorkeur voor minder beweging. */(function(d){var c='js';try{if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]no3d/.test(location.search))c+=' v3d'}catch(e){}d.className=c})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -432,8 +427,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="manifest" href="/site.webmanifest">
 ${ctx.inlineCss ? '' : `<link rel="stylesheet" href="${ctx.cssHref}">`}
 ${preload}
-<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 ${ctx.inlineCss ? `<style>${ctx.inlineCss}</style>` : ''}
 ${ldOut.map((l) => `<script type="application/ld+json">${JSON.stringify(l).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -446,7 +440,7 @@ ${breadcrumbs(crumbs)}
 ${body}
 </main>
 ${footer(ctx)}
-<script>window.EF=${JSON.stringify({ lang, base: isEn() ? '/en' : '', vatRate: site.vatRate, t: ctx.t, shipping: site.shipping.flatRate, phone: site.phonePrimary })};</script>
+<script>window.EF=${JSON.stringify({ lang, base: isEn() ? '/en' : '', vatRate: site.vatRate, t: ctx.t, v: ctx.version, shipping: site.shipping.flatRate, phone: site.phonePrimary })};</script>
 <script src="/assets/js/main.js?v=${ctx.version}" defer></script>
 ${scripts.map((s) => `<script src="${s}?v=${ctx.version}" defer></script>`).join('\n')}
 ${site.cfAnalyticsToken ? `<script>/* Bezoekersstatistieken pas laden als de pagina klaar is (telt niet mee in de laadtijd). */addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','${JSON.stringify({ token: site.cfAnalyticsToken })}');document.body.appendChild(s)},3000)})</script>` : ''}

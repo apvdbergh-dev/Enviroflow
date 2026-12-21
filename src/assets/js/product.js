@@ -13,6 +13,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       EF.cart.add(form.getAttribute('data-add-form'), qty.value);
+      EF.fly(form.querySelector('[type="submit"]'));
       EF.addedToast(document.querySelector('h1').textContent);
     });
   }

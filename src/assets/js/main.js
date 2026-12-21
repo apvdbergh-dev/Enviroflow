@@ -1,7 +1,7 @@
 /* EnviroFlow – algemene interactie: menu, zoeken, btw-schakelaar, winkelwagen-teller, cookies. */
 (function () {
   'use strict';
-  document.documentElement.classList.add('js');
+  var root = document.documentElement; root.classList.add('js');
   var EF = window.EF || {};
 
   /* ---------- taal: EF.L('Nederlands', 'English') en interne links met /en ervoor ---------- */
@@ -69,7 +69,8 @@
     if (!btn) return;
     Cart.add(btn.getAttribute('data-add-to-cart'), 1);
     var card = btn.closest('.pcard');
-    EF.addedToast(card ? card.getAttribute('data-name') : '');
+    EF.fly(btn);
+    EF.addedToast(btn.getAttribute('data-name') || (card ? card.getAttribute('data-name') : ''));
   });
 
   /* ---------- taalschakelaar: zoekopdracht/ordernummer meenemen en het knopje eerst laten schuiven ---------- */
@@ -111,64 +112,126 @@
     b.addEventListener('click', function () { store.set('ef-vat', b.getAttribute('data-vat')); EF.applyVat(); document.dispatchEvent(new CustomEvent('ef:vat')); });
   });
 
-  /* ---------- navigatie ---------- */
+  /* ---------- navigatie: één menu dat op desktop openklapt en op een telefoon in lagen schuift ---------- */
   var header = document.querySelector('[data-header]');
   var nav = document.querySelector('[data-nav]');
+  var navScroll = nav && nav.querySelector('.nav__scroll');
   var menuBtn = document.querySelector('[data-menu-toggle]');
-  var desktop = window.matchMedia('(min-width: 960px)');
-  var hoverable = window.matchMedia('(hover: hover)');
+  var veil = document.querySelector('[data-veil]');
+  var ind = document.querySelector('.nav__ind');
+  var desktop = window.matchMedia('(min-width: 1080px)');
+  var items = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav__item')) : [];
+  var lastFocus = null;
+  var panelOf = function (btn) { return document.getElementById(btn.getAttribute('aria-controls')); };
+  var openBtn = function () { return nav ? nav.querySelector('.nav__exp[aria-expanded="true"]') : null; };
 
-  function closePanels(except) {
-    document.querySelectorAll('.nav-expand[aria-expanded="true"]').forEach(function (b) {
-      if (b === except) return;
-      b.setAttribute('aria-expanded', 'false');
-      var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = true;
+  // oranje band onder het menu: volgt de muis en keert terug naar de huidige pagina
+  function mark(item) {
+    if (!ind || !desktop.matches) return;
+    var link = item && item.querySelector('.nav__link');
+    if (!link) { ind.style.setProperty('--w', 0); return; }
+    ind.style.setProperty('--x', (item.offsetLeft + 14) + 'px'); ind.style.setProperty('--w', (item.offsetWidth - 28) / 100);
+  }
+  function markRest() { var b = openBtn(); mark(b ? b.closest('.nav__item') : items.filter(function (i) { return i.querySelector('.nav__link[aria-current]'); })[0]); }
+
+  function setPanel(btn, open) {
+    var panel = panelOf(btn); var cur = openBtn();
+    if (open && cur && cur !== btn) { // wisselen tussen twee panelen: zonder dichtklappen
+      var cp = panelOf(cur); cp.classList.add('is-swap'); panel.classList.add('is-swap');
+      cur.setAttribute('aria-expanded', 'false'); cp.classList.remove('is-open');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { cp.classList.remove('is-swap'); panel.classList.remove('is-swap'); }); });
+    }
+    btn.setAttribute('aria-expanded', String(open)); panel.classList.toggle('is-open', open);
+    if (veil) veil.classList.toggle('is-on', !!openBtn() && desktop.matches);
+    if (!desktop.matches && navScroll) { panel.scrollTop = 0; }
+    markRest();
+  }
+  function closePanels() { var b = openBtn(); if (b) setPanel(b, false); }
+
+  items.forEach(function (item) {
+    var btn = item.querySelector('.nav__exp'); var link = item.querySelector('.nav__link'); var tIn, tOut;
+    item.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      clearTimeout(tOut); mark(item);
+      if (btn) tIn = setTimeout(function () { closeSearch(); setPanel(btn, true); }, openBtn() ? 90 : 130); // korte pauze: niet openklappen als u er alleen langs beweegt
+      else tIn = setTimeout(closePanels, 140);
     });
-  }
-  function togglePanel(btn, open) {
-    var panel = document.getElementById(btn.getAttribute('aria-controls'));
-    if (open === undefined) open = btn.getAttribute('aria-expanded') !== 'true';
-    if (open) closePanels(btn);
-    btn.setAttribute('aria-expanded', String(open));
-    if (panel) panel.hidden = !open;
-  }
-  document.querySelectorAll('.nav-expand').forEach(function (btn) {
-    btn.addEventListener('click', function () { togglePanel(btn); });
-    var item = btn.closest('.nav-item'); var timer;
-    item.addEventListener('mouseenter', function () { if (desktop.matches && hoverable.matches) { clearTimeout(timer); togglePanel(btn, true); } });
-    item.addEventListener('mouseleave', function () { if (desktop.matches && hoverable.matches) { timer = setTimeout(function () { togglePanel(btn, false); }, 150); } });
+    item.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      clearTimeout(tIn);
+      tOut = setTimeout(function () { if (btn && btn.getAttribute('aria-expanded') === 'true' && !item.matches(':hover')) setPanel(btn, false); else markRest(); }, 260);
+    });
+    if (!btn) return;
+    btn.addEventListener('click', function () { clearTimeout(tIn); var open = btn.getAttribute('aria-expanded') !== 'true'; closeSearch(); setPanel(btn, open); if (open && !desktop.matches) setTimeout(function () { panelOf(btn).querySelector('[data-panel-back]').focus({ preventScroll: true }); }, 60); });
+    // telefoon en tablet: de hele regel opent de volgende laag; op een groot aanraakscherm opent de eerste tik het paneel
+    var touch = false; link.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (!desktop.matches || (touch && btn.getAttribute('aria-expanded') !== 'true')) { e.preventDefault(); btn.click(); }
+    });
+    item.addEventListener('keydown', function (e) {
+      if (!desktop.matches || e.key !== 'ArrowDown' || !(e.target === link || e.target === btn)) return;
+      e.preventDefault(); setPanel(btn, true); var f = panelOf(btn).querySelector('.mega a, .dd a'); setTimeout(function () { if (f) f.focus(); }, 30);
+    });
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    var open = document.querySelector('.nav-expand[aria-expanded="true"]');
-    if (open) { togglePanel(open, false); open.focus(); return; }
-    if (nav && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-    closeSearch();
+  document.querySelectorAll('[data-panel-back]').forEach(function (b) { b.addEventListener('click', function () { var o = openBtn(); closePanels(); if (o) o.focus({ preventScroll: true }); }); });
+
+  // producten: groep links, categorieën in het midden, foto rechts
+  document.querySelectorAll('[data-mega]').forEach(function (mega) {
+    var groups = Array.prototype.slice.call(mega.querySelectorAll('.mega__g')); var view = mega.querySelector('[data-mega-view]'); var shown = ''; var t;
+    function show(src, label) { if (!view || !src || src === shown || !desktop.matches) return; shown = src; var im = new Image(); im.alt = ''; im.src = src; var old = view.querySelectorAll('img'); view.appendChild(im); if (old.length > 1) old[0].remove(); var p = view.querySelector('p') || view.appendChild(document.createElement('p')); p.textContent = label; view.appendChild(p); }
+    function on(g) { groups.forEach(function (x) { var is = x === g; x.classList.toggle('is-on', is); x.querySelector('.mega__x').setAttribute('aria-expanded', String(is)); }); if (g) show(g.getAttribute('data-img'), g.getAttribute('data-label')); }
+    groups.forEach(function (g) {
+      var gl = g.querySelector('.mega__gl');
+      gl.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || !desktop.matches) return; clearTimeout(t); t = setTimeout(function () { on(g); }, 80); });
+      gl.addEventListener('pointerleave', function () { clearTimeout(t); });
+      gl.addEventListener('focus', function () { if (desktop.matches) on(g); });
+      gl.addEventListener('click', function (e) { if (!desktop.matches && !e.metaKey && !e.ctrlKey) { e.preventDefault(); on(g.classList.contains('is-on') ? null : g); } });
+      g.querySelector('.mega__x').addEventListener('click', function () { on(g.classList.contains('is-on') ? null : g); });
+    });
+    var over = function (e) { var a = e.target.closest('a[data-img]'); if (a) show(a.getAttribute('data-img'), a.getAttribute('data-label')); };
+    mega.addEventListener('pointerover', over); mega.addEventListener('focusin', over);
+    var prod = mega.closest('.nav__item'); prod.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && desktop.matches) on(groups.filter(function (g) { return g.classList.contains('is-on'); })[0] || groups[0]); });
+    mega.closest('.panel').addEventListener('transitionstart', function () { if (desktop.matches && !shown) on(groups.filter(function (g) { return g.classList.contains('is-on'); })[0] || groups[0]); });
+    // begin bij de groep van de pagina waar u bent
+    var here = mega.querySelector('a[href="' + location.pathname + '"]') || mega.querySelector('a[href="' + location.pathname.replace(/[^/]+\/$/, '') + '"]');
+    if (here) { var hg = here.closest('.mega__g'); groups.forEach(function (x) { x.classList.toggle('is-on', x === hg); x.querySelector('.mega__x').setAttribute('aria-expanded', String(x === hg)); }); }
+    if (!desktop.matches) groups.forEach(function (x) { if (!here) { x.classList.remove('is-on'); x.querySelector('.mega__x').setAttribute('aria-expanded', 'false'); } });
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closePanels(); });
-  // focus die het menu verlaat sluit het paneel
-  document.addEventListener('focusin', function (e) { if (desktop.matches && !e.target.closest('.nav-item')) closePanels(); });
 
   function setMenu(open) {
-    if (!nav) return;
+    if (!nav || !menuBtn || nav.classList.contains('open') === open) return;
     nav.classList.toggle('open', open);
-    if (header) header.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? EF.L('Menu sluiten', 'Close menu') : 'Menu');
-    menuBtn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-' + (open ? 'close' : 'menu') + '"/></svg>';
-    document.body.style.overflow = open && !desktop.matches ? 'hidden' : '';
+    document.body.classList.toggle('menu-lock', open);
+    ['main', '.site-footer', '.mobile-bar', '.cookie', '.buybar'].forEach(function (s) { var el = document.querySelector(s); if (el) el.inert = open; });
+    if (open) closeSearch(); else closePanels();
   }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  desktop.addEventListener('change', function () { setMenu(false); closePanels(); });
+  desktop.addEventListener('change', function () { setMenu(false); closePanels(); markRest(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var o = openBtn();
+    if (o) { setPanel(o, false); o.focus({ preventScroll: true }); return; }
+    if (nav && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); return; }
+    if (header && header.classList.contains('search-open')) { closeSearch(); if (searchToggle) searchToggle.focus(); }
+  });
+  document.addEventListener('pointerdown', function (e) { if (desktop.matches && !e.target.closest('.nav__item')) closePanels(); if (!e.target.closest('.site-header')) closeSearch(); });
+  document.addEventListener('focusin', function (e) { if (desktop.matches && openBtn() && !e.target.closest('.nav__item')) closePanels(); });
+  requestAnimationFrame(markRest); if (document.fonts && document.fonts.ready) document.fonts.ready.then(markRest);
+  window.addEventListener('resize', markRest);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { setMenu(false); closePanels(); } });
 
   /* ---------- zoeken ---------- */
   var searchToggle = document.querySelector('[data-search-toggle]');
-  function closeSearch() { if (header && header.classList.contains('search-open')) { header.classList.remove('search-open'); searchToggle && searchToggle.setAttribute('aria-expanded', 'false'); } }
+  function closeSearch() { if (header && header.classList.contains('search-open')) { header.classList.remove('search-open'); if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false'); if (veil) veil.classList.remove('is-on'); } }
   if (searchToggle) searchToggle.addEventListener('click', function () {
     var open = !header.classList.contains('search-open');
-    header.classList.toggle('search-open', open);
+    if (open) { setMenu(false); closePanels(); }
+    header.classList.toggle('search-open', open); if (veil) veil.classList.toggle('is-on', open);
     searchToggle.setAttribute('aria-expanded', String(open));
-    if (open) document.getElementById('q-header').focus();
+    if (open) document.getElementById('q-header').focus({ preventScroll: true });
   });
 
   var indexPromise;
@@ -283,47 +346,90 @@
 
   /* ---------- beweging ---------- */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Een oliedruppel valt van de knop in de winkelwagen. */
+  EF.fly = function (from) {
+    var to = document.querySelector('.cart-link'); if (reduceMotion || !to || !from || !from.animate) return;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(); var d = document.createElement('i'); d.className = 'fly'; document.body.appendChild(d);
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2; var top = Math.min(y0, y1) - 90; var fr = [];
+    for (var i = 0; i <= 14; i++) { var k = i / 14; var y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * top + k * k * y1; fr.push({ left: (x0 + (x1 - x0) * k) + 'px', top: y + 'px', scale: String(1.2 - .6 * k) }); }
+    d.animate(fr, { duration: 760, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = function () { d.remove(); };
+  };
 
-  // Header krijgt schaduw zodra de pagina scrolt.
-  if (header) {
-    var scrolled = false;
-    var onScroll = function () { var now = window.scrollY > 4; if (now !== scrolled) { scrolled = now; header.classList.toggle('is-scrolled', now); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    requestAnimationFrame(onScroll); // na de eerste weergave, zodat de browser niet extra hoeft te rekenen
+  /* 3D-scènes: het scrollen bepaalt de voortgang (0..1). Alleen wat in beeld is wordt getekend. */
+  var three; EF.load3d = function () { if (!three) three = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/assets/js/scene.js?v=' + EF.v; s.onload = function () { ok(window.EFScene); }; s.onerror = no; document.head.appendChild(s); }); return three; };
+  EF.no3d = function () { if (!root.classList.contains('v3d')) return; var y = document.elementFromPoint(innerWidth / 2, innerHeight / 2); root.classList.remove('v3d'); if (y && y.closest('.scene')) y.closest('.scene').scrollIntoView(); };
+  var headerH = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64; };
+  var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var actors = [];
+  document.querySelectorAll('[data-scene]').forEach(function (el) {
+    var cfg = JSON.parse(el.getAttribute('data-scene'));
+    var a = { el: el, cfg: cfg, cv: el.querySelector('canvas'), box: el.querySelector('.scene__pin'), first: el.hasAttribute('data-first'), cur: 0, seen: false, near: false, api: null,
+      steps: Array.prototype.map.call(el.querySelectorAll('[data-from]'), function (s) { return { el: s, a: parseFloat(s.getAttribute('data-from')), b: parseFloat(s.getAttribute('data-to')) }; }),
+      pins: Array.prototype.slice.call(el.querySelectorAll('[data-pin]')), rail: el.querySelector('.scene__steps'), read: el.querySelector('[data-readout]') };
+    a.goal = function () {
+      if (cfg.head !== undefined) return cfg.head + (1 - cfg.head) * clamp01(window.scrollY / Math.max(320, innerHeight * .7));
+      var r = el.getBoundingClientRect(); var h = a.box.offsetHeight; return clamp01((headerH() - r.top) / Math.max(1, r.height - h));
+    };
+    actors.push(a);
+  });
+  function paintText(a, p) {
+    a.steps.forEach(function (s) { var on = p >= s.a && p <= s.b; if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (s.el.classList.contains('film__word')) s.el.style.setProperty('--t', ((p - s.a) / (s.b - s.a)).toFixed(4)); });
+    if (a.rail && a.steps.length) { a.rail.style.setProperty('--p', p.toFixed(3)); if (!a.steps.some(function (s) { return s.on; })) { var best = a.steps.filter(function (s) { return p > s.b; }).pop() || a.steps[0]; best.on = true; best.el.classList.add('is-on'); best.el.classList.remove('is-past'); best.past = undefined; } }
+  }
+  var running = false, last = 0;
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000 || .016), gap = now - last; last = now; var any = false;
+    actors.forEach(function (a) {
+      if (!a.seen) return; any = true;
+      var g = a.goal(); a.cur += (g - a.cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - a.cur) < .0004) a.cur = g;
+      if (!a.head) paintText(a, a.cur);
+      if (!a.api) return;
+      a.api.resize(); var r = a.api.draw(a.cur, now / 1000); a.api.pace(gap);
+      if (r && a.read && r.row !== undefined && r.row !== a.row && a.cfg.readout) { a.row = r.row; a.read.firstElementChild.textContent = a.cfg.readout[r.row][0]; a.read.lastElementChild.textContent = a.cfg.readout[r.row][1]; }
+      if (a.pins.length && a.cur > .22 && a.cur < .36) a.pins.forEach(function (li) { var q = a.api.pin(+li.getAttribute('data-pin')); if (q) li.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; if (q) li.classList.toggle('is-flip', q[0] > a.cv.clientWidth - 150); });
+    });
+    if (any && !document.hidden) requestAnimationFrame(frame); else running = false;
+  }
+  function run() { if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function mountActor(a) {
+    if (a.api || a.busy || !root.classList.contains('v3d')) return; a.busy = true;
+    EF.load3d().then(function (E) {
+      a.api = E && E.mount(a.cv, a.cfg.kind, a.cfg.spec, { onlost: function () { a.api = null; a.el.classList.remove('is-live'); } });
+      if (!a.api) { EF.no3d(); return; }
+      a.cur = a.goal(); a.api.resize(); a.api.warm(a.first ? [a.cur, .3, .5, .72, 1] : [a.cur, .6, 1]); a.api.draw(a.cur, performance.now() / 1000);
+      requestAnimationFrame(function () { a.el.classList.add('is-live'); }); run();
+    }).catch(function () { EF.no3d(); });
+  }
+  if (actors.length && root.classList.contains('v3d') && 'IntersectionObserver' in window) {
+    var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.seen = e.isIntersecting; if (a.seen) { run(); if (a.ready) mountActor(a); } }); });
+    var nearIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.near = true; if (a.ready) mountActor(a); }); }, { rootMargin: '120% 0px' });
+    actors.forEach(function (a) { seeIO.observe(a.el); nearIO.observe(a.el); });
+    // De pagina eerst: 3D begint na het laden, of meteen zodra de bezoeker iets doet.
+    var go = function () { if (go.done) return; go.done = true; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, go); }); actors.forEach(function (a) { a.ready = true; if (a.near || a.seen) mountActor(a); }); };
+    ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, go, { passive: true }); });
+    var later = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else go(); }, 1800); };
+    if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    if (window.scrollY > 10) go();
+    document.addEventListener('visibilitychange', run);
+  } else if (!root.classList.contains('v3d')) { document.querySelectorAll('.scene .is-on').forEach(function (e) { e.classList.remove('is-on'); }); }
+
+  /* Assortiment schuift zijwaarts terwijl u omlaag scrolt (alleen op grote schermen met een muis). */
+  var reel = document.querySelector('[data-reel]');
+  if (reel) {
+    var pin = reel.querySelector('.reel__pin'), track = reel.querySelector('.reel__track'); var travel = 0; var wide = window.matchMedia('(min-width: 960px) and (min-height: 620px) and (hover: hover)');
+    if (reduceMotion) reel.classList.remove('reel--pin');
+    var measure = function () { travel = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0; reel.style.setProperty('--travel', travel + 'px'); slide(); };
+    var slide = function () { if (!travel || reduceMotion) return; var r = reel.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; reel.style.setProperty('--p', clamp01((headerH() - r.top) / travel).toFixed(5)); };
+    measure(); addEventListener('resize', measure); addEventListener('load', measure); addEventListener('scroll', slide, { passive: true });
+    // met de tab-toets: scroll zo dat de kaart in beeld is
+    track.addEventListener('focusin', function (e) { if (!travel || reduceMotion || !e.target.matches(':focus-visible')) return; var li = e.target.closest('li'); pin.scrollLeft = 0; var want = clamp01((li.offsetLeft - innerWidth / 2 + li.offsetWidth / 2) / travel) * travel; window.scrollTo({ top: reel.getBoundingClientRect().top + scrollY - headerH() + want, behavior: 'instant' }); });
   }
 
-  // Elementen onder de vouw komen rustig in beeld; wat al zichtbaar is, blijft direct staan.
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var groups = [
-      '.section-head', '.group-grid > *', '.index-list > li', '.product-grid > *', '.cat-grid > *', '.problem-list > li', '.problems__head',
-      '.steps > *', '.sector-grid > li', '.article-grid > *', '.keuze-teaser', '.feature__text', '.partner-block > *', '.advice',
-      '.cta-band__inner > *', '.pd-block', '.faq', '.custom-hint', '.sector-cards > *', '.link-list > li', '.check-list--cols', '.scard'
-    ];
-    var revealEls = [];
-    // De observer meldt eerst de beginpositie van elk element (zonder dat de browser extra moet rekenen).
-    // Wat dan al in beeld staat, blijft gewoon staan; de rest krijgt de inschuif-animatie.
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var el = e.target;
-        if (!el._efSeen) {
-          el._efSeen = true;
-          if (e.boundingClientRect.top < window.innerHeight * 0.92) { io.unobserve(el); return; }
-          el.classList.add(el._efImg ? 'reveal-img' : 'reveal'); revealEls.push(el);
-          return;
-        }
-        if (e.isIntersecting) { el.classList.add('is-visible'); io.unobserve(el); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll(groups.join(',')).forEach(function (el) {
-      if (el.closest('.hero')) return;
-      var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty('--rd', Math.min(siblings, 6) * 60 + 'ms');
-      io.observe(el);
-    });
-    document.querySelectorAll('.feature__media, .page-head__grid > .media').forEach(function (el) { el._efImg = true; io.observe(el); });
-    // Vangnet: nooit iets onzichtbaar laten (bijv. bij printen of een sprong naar een anker).
-    window.addEventListener('beforeprint', function () { revealEls.forEach(function (el) { el.classList.add('is-visible'); }); });
-    setTimeout(function () { revealEls.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible'); }); }, 1200);
+  /* Bestelbalk zodra het bestelblok uit beeld is. */
+  var buybar = document.querySelector('[data-buybar]'), buybox = document.querySelector('[data-buybox]');
+  if (buybar && buybox && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-buybar');
+    new IntersectionObserver(function (es) { es.forEach(function (e) { buybar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0); }); }, { rootMargin: '-80px 0px 0px 0px' }).observe(buybox);
   }
 
   // Winkelwagenteller springt kort op bij toevoegen.

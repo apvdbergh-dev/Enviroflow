@@ -3,6 +3,8 @@ import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPri
 import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
 import { leadDays, isoDateIn } from '../lib/catalog-core.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
+import { sceneBlock, headScene, headAttr, fitTool, poster } from './scenes.mjs';
+import { sceneFor, bermSpec, CATEGORY_SCENE, POSE } from '../lib/scene-spec.mjs';
 
 
 /* ================================================================ HOME */
@@ -42,121 +44,101 @@ export function home(ctx) {
       a: T('Bel of mail ons met uw situatie, of gebruik de keuzehulp: zes korte vragen over uw vloeistof, de hoeveelheid en de locatie. U ziet direct welke oplossingen kunnen passen, en een specialist kijkt op verzoek mee.', 'Call or email us about your situation, or use the selection guide: six short questions about your liquid, the quantity and the location. You immediately see which solutions may fit, and a specialist can review it on request.') }
   ];
   const faq = faqBlock(homeFaq, T('Veelgestelde vragen over EnviroFlow', 'Frequently asked questions about EnviroFlow'));
-  // Hero: laagste online prijs van de flexibele lekbakken (uit de productdata, volgt de btw-schakelaar).
+  // Laagste online prijs van de flexibele lekbakken (uit de productdata, volgt de btw-schakelaar).
   const lekbakFrom = Math.min(...products.filter((p) => p.category === 'flexibele-opvangbakken' && hasRealPrice(p) && !p.quoteOnly).map((p) => p.price));
-  const HERO_IMG = '/assets/img/hero/enviroflow-lekbak-ibc-werkplaats';
-  const heroSet = (ext) => [480, 800, 1200].map((w) => `${HERO_IMG}-${w}.${ext} ${w}w`).join(', ');
-  const HERO_SIZES = '(min-width: 1280px) 584px, (min-width: 960px) 46vw, calc(100vw - 40px)';
-  const catCount = (g) => categories.filter((c) => c.group === g.id).length;
+  const genTray = products.find((p) => p.id === 'opvangbak-aggregaat');
+  const genDim = genTray.specs.afmetingen.replace(/\s*\(.*$/, '');
+  const water = products.find((p) => p.slug === 'exflo-waterbase-d-plus');
+  const tank = sceneFor(water);
+  const lekbakUrl = catUrl('flexibele-opvangbakken');
+  const cap = (from, to, cls, html) => `<div class="film__cap film__cap--${cls}" data-from="${from}" data-to="${to}">${html}</div>`;
+  const reel = categories.filter((c) => c.imageSrc);
 
   const body = `
-<section class="hero" aria-labelledby="h-hero">
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <p class="kicker kicker--light">${T('Zakelijke specialist in vloeistofopslag en opvang', 'Business specialist in liquid storage and containment')}</p>
-      <h1 id="h-hero" class="hero__title">${T('Flexibele lekbakken en tanks voor veilige vloeistofopslag', 'Flexible spill trays and tanks for safe liquid storage')}</h1>
-      <p class="hero__lead">${T(`Van een <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">lekbak voor IBC's</a> tot <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">tijdelijke wateropslag</a> en brandwater-, brandstof- en mesttanks. EnviroFlow helpt bedrijven vloeistoffen veilig en praktisch op te slaan, op te vangen en te verplaatsen.`, `From a <a href="${catUrl('flexibele-opvangbakken')}" class="link-inherit">spill tray for IBCs</a> to <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/" class="link-inherit">temporary water storage</a> and fire water, fuel and manure tanks. EnviroFlow helps businesses store, contain and move liquids safely and practically.`)}</p>
-      <div class="btn-row"><a class="btn btn--accent btn--lg" href="/producten/">${T('Bekijk producten', 'View products')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="/offerte-aanvragen/?type=advies">${T('Vraag advies aan', 'Request advice')}</a></div>
-      <ul class="hero__checks">${(isEn() ? ['Delivery throughout the Netherlands', '7-year factory warranty on EVA', 'Personal advice'] : ['Levering in heel Nederland', '7 jaar fabrieksgarantie op EVA', 'Persoonlijk advies']).map((x) => `<li>${icon('check')}${x}</li>`).join('')}</ul>
+<section class="scene scene--pin film on-dark" aria-labelledby="h-hero" data-scene="${esc(JSON.stringify({ kind: 'home', spec: { label: [genTray.specs.capaciteit, genDim] } }))}" data-first style="--len:620">
+  <div class="scene__pin">
+    <picture class="scene__poster"><source media="(max-width: 959px)" srcset="${poster('home-m')}" width="780" height="1400"><img src="${poster('home')}" alt="${T('Aggregaat waaruit een druppel olie valt, boven een flexibele lekbak', 'Generator leaking a drop of oil, above a flexible spill tray')}" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+    <canvas class="scene__cv" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="film__intro is-on" data-from="-1" data-to="0.07">
+        <h1 id="h-hero">${T('Flexibele lekbakken en tanks voor veilige vloeistofopslag', 'Flexible spill trays and tanks for safe liquid storage')}</h1>
+        <p class="lead">${T(`Van een <a href="${lekbakUrl}">lekbak voor IBC's</a> tot <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">tijdelijke wateropslag</a> en brandwater-, brandstof- en mesttanks. Direct online te bestellen of met advies van een specialist.`, `From a <a href="${lekbakUrl}">spill tray for IBCs</a> to <a href="/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/">temporary water storage</a> and fire water, fuel and manure tanks. Order directly online or with advice from a specialist.`)}</p>
+        <div class="btn-row"><a class="btn btn--accent btn--lg" href="#maatkiezer">${T('Vind uw lekbak', 'Find your spill tray')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="/offerte-aanvragen/?type=advies">${T('Vraag advies aan', 'Request advice')}</a></div>
+        <a class="film__from" href="${lekbakUrl}">${T('Lekbakken vanaf', 'Spill trays from')} <b data-price-excl="${lekbakFrom}">${fmtEUR(lekbakFrom)}</b> <span data-vat-label>${ctx.t.pricesExcl}</span></a>
+      </div>
+      ${cap(.13, .34, 'open', `<h2>${T('Binnenin zit meer vloeistof dan u denkt', 'There is more liquid inside than you think')}</h2><p>${T('Diesel, motorolie en koelvloeistof. Eén losse slang of versleten pakking is genoeg.', 'Diesel, engine oil and coolant. One loose hose or worn gasket is enough.')}</p>`)}
+      ${cap(.365, .445, 'drop', `<h2>${T('Het begint met één druppel', 'It starts with a single drop')}</h2>`)}
+      ${cap(.672, .765, 'plop', `<h2>${T('Ploep.', 'Plop.')}</h2>`)}
+      ${cap(.86, 2, 'end', `<h2>${T('Alles lekt een keer. Wij vangen het op.', 'Everything leaks someday. We catch it.')}</h2><p>${T(`In beeld: de lekbak voor een aggregaat, ${genDim}, met ruimte voor ${genTray.specs.capaciteit}.`, `Shown here: the spill tray for a generator, ${genDim}, with room for ${genTray.specs.capaciteit}.`)}</p><div class="btn-row"><a class="btn btn--accent btn--lg" href="${lekbakUrl}">${T('Alle lekbakken en prijzen', 'All spill trays and prices')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="${urls.product(genTray)}">${T('Bekijk deze lekbak', 'View this spill tray')}</a></div>`)}
     </div>
-    <div class="hero__visual">
-      <picture class="hero__photo">
-        <source type="image/avif" srcset="${heroSet('avif')}" sizes="${HERO_SIZES}">
-        <source type="image/webp" srcset="${heroSet('webp')}" sizes="${HERO_SIZES}">
-        <img src="${HERO_IMG}.jpg" alt="${T("Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast", 'Four IBCs with liquid in a flexible spill tray in a work area, with a pallet truck next to them')}" width="1200" height="900" fetchpriority="high" decoding="async">
-      </picture>
-      <a class="hero__price" href="${catUrl('flexibele-opvangbakken')}">
-        <span class="hero__price-top">${T('vanaf', 'from')} <span data-price-excl="${lekbakFrom}">${fmtEUR(lekbakFrom)}</span> <span data-vat-label>${ctx.t.pricesExcl}</span></span>
-        <span class="hero__price-sub">${T('online bestellen', 'order online')}</span>
-      </a>
-    </div>
+    <p class="film__word" data-from="0.455" data-to="0.55">${T('Op de vloer?', 'On the floor?')}</p>
+    <p class="film__word" data-from="0.52" data-to="0.615">${T('In de bodem?', 'In the soil?')}</p>
+    <p class="film__word" data-from="0.585" data-to="0.68">${T('In het riool?', 'In the sewer?')}</p>
+    <ul class="film__pins" data-from="0.24" data-to="0.35" aria-hidden="true"><li data-pin="0"><span>${T('Brandstoftank', 'Fuel tank')}<small>${T('diesel', 'diesel')}</small></span></li><li data-pin="2"><span>${T('Oliefilter', 'Oil filter')}<small>${T('motorolie', 'engine oil')}</small></span></li><li data-pin="3"><span>${T('Radiateur', 'Radiator')}<small>${T('koelvloeistof', 'coolant')}</small></span></li></ul>
+    <p class="film__hint is-on" data-from="-1" data-to="0.04" aria-hidden="true">${T('Scroll en volg de druppel', 'Scroll and follow the drop')}<i></i></p>
+    <a class="scene__skip" href="#maatkiezer">${T('Direct naar de lekbakken', 'Straight to the spill trays')}</a>
   </div>
 </section>
+<div class="strap" aria-hidden="true"></div>
 
-<section class="usp" aria-label="${T('Waarom EnviroFlow', 'Why EnviroFlow')}">
-  <ul class="container usp__list">
-    ${(isEn() ? ['Business specialist', 'Practical advice', 'Custom-made possible', 'Personal contact', 'Order online'] : ['Zakelijke specialist', 'Praktisch advies', 'Maatwerk mogelijk', 'Persoonlijk contact', 'Online bestellen']).map((u) => `<li>${u}</li>`).join('')}
-  </ul>
-</section>
+${fitTool(ctx, { title: T('Welke lekbak past onder uw opslag?', 'Which spill tray fits under your storage?'), intro: T(`Kies wat u erin zet. U ziet de bak op ware schaal, met de prijs erbij. Meer weten over de 110%-regel? <a href="/lekbak-berekenen/">Bereken uw lekbak</a>.`, `Choose what you will put in it. You see the tray to scale, with its price. Want to know more about the 110% rule? <a href="/lekbak-berekenen/">Calculate your spill tray</a>.`) })}
 
-<section class="section" aria-labelledby="h-groups">
-  <div class="container">
-    <div class="section-head section-head--row"><div><p class="kicker">${T('Assortiment', 'Range')}</p><h2 id="h-groups">${T('Oplossingen voor opvang, opslag en bescherming', 'Solutions for containment, storage and protection')}</h2></div><p class="section-head__aside">${T('Vier productgroepen, één aanspreekpunt. Online te bestellen of op aanvraag, altijd met advies.', 'Four product groups, one point of contact. Order online or on request, always with advice.')}</p></div>
-    <div class="group-grid">
-      ${groups.map((g) => `<a class="gtile" href="${urls.group(g)}">
-        ${media({ src: g.imageSrc, alt: g.image }, '3-4', false, CARD_SIZES)}
-        <span class="gtile__shade" aria-hidden="true"></span>
-        <span class="gtile__body">
-          <span class="gtile__count">${catCount(g)} ${T('categorieën', 'categories')}</span>
-          <span class="gtile__title">${esc(g.name)}</span>
-          <span class="gtile__text">${esc(g.short)}</span>
-          <span class="gtile__go">${T('Bekijk', 'View')} ${icon('arrow')}</span>
-        </span>
-      </a>`).join('')}
-    </div>
-    <div class="index">
-      <h3 class="index__title">${T('Populaire categorieën', 'Popular categories')}</h3>
-      <ul class="index-list">${popular.map((c) => `<li><a href="${urls.category(c)}"><span class="index-list__name">${esc(c.name)}</span><span class="index-list__text">${esc(c.short)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--dark" aria-labelledby="h-problems">
-  <div class="container problems">
-    <div class="problems__head">
-      <p class="kicker kicker--light">${T('Vanuit uw situatie', 'Based on your situation')}</p>
-      <h2 id="h-problems">${T('Waar loopt u tegenaan?', 'What challenge are you facing?')}</h2>
-      <p>${T('Kies de situatie die het best bij u past. Wij laten zien waar u op let en welke oplossingen passen.', 'Choose the situation that best matches yours. We show you what to look out for and which solutions fit.')}</p>
-      <a class="btn btn--outline-light" href="/keuzehulp/">${icon('compass')}${T('Iets anders? Start de keuzehulp', 'Something else? Start the selection guide')}</a>
-    </div>
-    <ul class="problem-list">
-      ${solutions.map((s) => `<li><a href="${solutionUrl(s)}"><span>${esc(s.tile)}</span>${icon('arrow')}</a></li>`).join('')}
+<section class="reel reel--pin on-dark" aria-labelledby="h-groups" data-reel>
+  <div class="reel__pin">
+    <div class="container reel__head"><h2 id="h-groups">${T('Opvangen, opslaan, beschermen', 'Contain, store, protect')}</h2><p>${T('Het hele assortiment. Online te bestellen of op aanvraag, altijd met advies.', 'The full range. Order online or on request, always with advice.')}</p></div>
+    <ul class="reel__track">
+      ${groups.map((g) => `<li class="reel__item"><a class="reel__intro" href="${urls.group(g)}">${icon({ opvang: 'tray', tanks: 'tank', mobiel: 'wave', overig: 'grid' }[g.id] || 'grid')}<strong>${esc(g.name)}</strong><span>${esc(g.short)}</span></a></li>${reel.filter((c) => c.group === g.id).map((c) => `<li class="reel__item"><a class="reel__card" href="${urls.category(c)}">${media({ src: c.imageSrc, alt: c.image }, '4-3', false, CARD_SIZES)}<span class="reel__body"><strong>${esc(c.name)}</strong><span>${esc(c.short)}</span>${icon('arrow')}</span></a></li>`).join('')}`).join('')}
     </ul>
   </div>
 </section>
 
-${featured.length ? `<section class="section" aria-labelledby="h-featured">
+<section class="section" aria-labelledby="h-problems">
   <div class="container">
-    <div class="section-head section-head--row"><div><p class="kicker">${T('Direct online te bestellen', 'Order directly online')}</p><h2 id="h-featured">${T('Uitgelichte producten', 'Featured products')}</h2></div><a class="link-arrow" href="${catUrl('flexibele-opvangbakken')}">${T('Alle flexibele lekbakken', 'All flexible spill trays')} ${icon('arrow')}</a></div>
-    <div class="product-grid">${featured.map((p) => productCard(p, ctx)).join('')}</div>
+    <div class="section-head"><h2 id="h-problems">${T('Waar loopt u tegenaan?', 'What challenge are you facing?')}</h2><p>${T('Kies de situatie die het best bij u past. Wij laten zien waar u op let en welke oplossingen passen.', 'Choose the situation that best matches yours. We show you what to look out for and which solutions fit.')}</p></div>
+    <ul class="cases">${solutions.map((s) => `<li><a href="${solutionUrl(s)}"><span>${esc(s.tile)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
+  </div>
+</section>
+
+${sceneBlock({ ...tank, steps: [
+    { from: 0, to: .4, h: T('Eén rol wordt een watertank', 'One roll becomes a water tank'), p: T('Uitrollen, slang eraan en vullen. Een frame is niet nodig.', 'Roll out, connect the hose and fill. No frame needed.') },
+    { from: .42, to: .93, h: T(`Van ${tank.readout[0][0]} tot ${tank.readout.at(-1)[0]}`, `From ${tank.readout[0][0]} to ${tank.readout.at(-1)[0]}`), p: T('In beeld: de drinkwatertank Waterbase D Plus, elke maat op ware schaal naast een persoon van 1,80 meter.', 'Shown: the Waterbase D Plus drinking water tank, every size to scale next to a person of 1.80 metres.') },
+    { from: .94, to: 2, h: T('Ook voor bluswater, brandstof, mest en afvalwater', 'Also for fire water, fuel, manure and waste water'), p: T('Elke vloeistof heeft een eigen uitvoering.', 'Each liquid has its own version.') }] }, { id: 'tanks', title: T('Flexibele tanks groeien mee', 'Flexible tanks grow with you'), name: water.slug, alt: T('Flexibele drinkwatertank op ware schaal naast een persoon', 'Flexible drinking water tank to scale next to a person'), len: 380, next: '#uitgelicht' })}
+<section class="section section--tight on-dark" style="background:var(--deep-900)"><div class="container btn-row"><a class="btn btn--accent btn--lg" href="${urls.group(groups.find((g) => g.id === 'tanks'))}">${T('Bekijk alle flexibele tanks', 'View all flexible tanks')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="${urls.product(water)}">${T('Naar de drinkwatertank', 'To the drinking water tank')}</a></div></section>
+
+${featured.length ? `<section class="section" id="uitgelicht" aria-labelledby="h-featured">
+  <div class="container">
+    <div class="section-head section-head--row"><h2 id="h-featured">${T('Direct online te bestellen', 'Order directly online')}</h2><a class="link-arrow" href="${lekbakUrl}">${T('Alle flexibele lekbakken', 'All flexible spill trays')} ${icon('arrow')}</a></div>
+    <div class="product-grid slide">${featured.map((p) => productCard(p, ctx)).join('')}</div>
   </div>
 </section>` : ''}
 
-<section class="section section--tight" aria-labelledby="h-keuze">
-  <div class="container">
-    <div class="keuze-teaser">
-      <div class="keuze-teaser__text">
-        <p class="kicker kicker--light">${T('Keuzehulp', 'Selection guide')}</p>
-        <h2 id="h-keuze">${T('Welke oplossing heeft u nodig?', 'Which solution do you need?')}</h2>
-        <p>${T('Zes korte vragen over uw vloeistof, de hoeveelheid en de locatie. U ziet direct welke oplossingen geschikt kunnen zijn. Een specialist kijkt op verzoek mee.', 'Six short questions about your liquid, the quantity and the location. You immediately see which solutions may be suitable. A specialist can review it on request.')}</p>
-        <a class="btn btn--accent btn--lg" href="/keuzehulp/">${T('Start de keuzehulp', 'Start the selection guide')} ${icon('arrow')}</a>
-      </div>
-      <ol class="keuze-teaser__steps">
-        ${(isEn() ? ['What do you want to do?', 'Which liquid?', 'How much?', 'Indoors or outdoors?', 'Temporary or permanent?', 'Available space'] : ['Wat wilt u doen?', 'Welke vloeistof?', 'Hoeveel?', 'Binnen of buiten?', 'Tijdelijk of permanent?', 'Beschikbare ruimte']).map((q, i) => `<li><span>${i + 1}</span>${q}</li>`).join('')}
-      </ol>
-    </div>
+<section class="section guide-cta" aria-labelledby="h-keuze">
+  <div class="container guide-cta__grid">
+    <div><h2 id="h-keuze">${T('Welke oplossing heeft u nodig?', 'Which solution do you need?')}</h2>
+      <p class="lead" style="color:inherit">${T('Zes korte vragen over uw vloeistof, de hoeveelheid en de locatie. U ziet direct welke oplossingen geschikt kunnen zijn. Een specialist kijkt op verzoek mee.', 'Six short questions about your liquid, the quantity and the location. You immediately see which solutions may be suitable. A specialist can review it on request.')}</p>
+      <a class="btn btn--lg" href="/keuzehulp/">${T('Start de keuzehulp', 'Start the selection guide')} ${icon('arrow')}</a></div>
+    <ol class="slide">${(isEn() ? ['What do you want to do?', 'Which liquid?', 'How much?', 'Indoors or outdoors?', 'Temporary or permanent?', 'Available space'] : ['Wat wilt u doen?', 'Welke vloeistof?', 'Hoeveel?', 'Binnen of buiten?', 'Tijdelijk of permanent?', 'Beschikbare ruimte']).map((q) => `<li>${q}</li>`).join('')}</ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="h-sectors">
+<section class="section" aria-labelledby="h-werkwijze">
   <div class="container">
-    <div class="section-head section-head--row"><div><p class="kicker">${T('Sectoren', 'Sectors')}</p><h2 id="h-sectors">${T('Voor bedrijven die met vloeistoffen werken', 'For businesses that work with liquids')}</h2></div><a class="link-arrow" href="/sectoren/">${T('Alle sectoren', 'All sectors')} ${icon('arrow')}</a></div>
-    <ul class="sector-grid">${sectors.map((s) => `<li><a href="/sectoren/${s.slug}/"><span>${esc(s.name)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
-  </div>
-</section>
-
-<section class="section section--mist" aria-labelledby="h-werkwijze">
-  <div class="container">
-    <div class="section-head"><p class="kicker">${T('Werkwijze', 'Approach')}</p><h2 id="h-werkwijze">${T('Hoe wij werken', 'How we work')}</h2></div>
+    <div class="section-head"><h2 id="h-werkwijze">${T('Hoe wij werken', 'How we work')}</h2></div>
     ${stepsList()}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="h-sectors">
+  <div class="container">
+    <div class="section-head section-head--row"><h2 id="h-sectors">${T('Voor bedrijven die met vloeistoffen werken', 'For businesses that work with liquids')}</h2><a class="link-arrow" href="/sectoren/">${T('Alle sectoren', 'All sectors')} ${icon('arrow')}</a></div>
+    <ul class="sector-grid">${sectors.map((s) => `<li><a href="/sectoren/${s.slug}/"><span>${esc(s.name)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
   </div>
 </section>
 
 <section class="section" aria-labelledby="h-maatwerk">
   <div class="container feature">
-    <div class="feature__media">${media({ src: '/assets/img/producten/sfeer-hal-ibc.jpg', alt: T("IBC's in een flexibele opvangbak", 'IBCs in a flexible spill tray') }, '4-3')}</div>
+    <div class="feature__media">${media({ src: categories.find((c) => c.id === 'flexibele-opvangbakken').imageSrc, alt: categories.find((c) => c.id === 'flexibele-opvangbakken').image }, '4-3')}</div>
     <div class="feature__text">
-      <p class="kicker">${T('Maatwerk', 'Custom-made')}</p>
       <h2 id="h-maatwerk">${T('Past een standaardmaat niet?', "Standard size doesn't fit?")}</h2>
       <p>${T('Een opvangbak rond een specifieke machine, een tank voor een ruimte met beperkte hoogte of een afwijkende aansluiting. Vertel ons wat u nodig heeft. Wij bekijken samen met de fabrikant wat mogelijk is.', 'A spill tray around a specific machine, a tank for a space with limited height or a non-standard connection. Tell us what you need. Together with the manufacturer we look at what is possible.')}</p>
       <div class="btn-row"><a class="btn btn--primary" href="/maatwerk-aanvragen/">${T('Vraag maatwerk aan', 'Request custom-made')}</a><a class="btn btn--ghost" href="/contact/">${T('Neem contact op', 'Contact us')}</a></div>
@@ -166,8 +148,8 @@ ${featured.length ? `<section class="section" aria-labelledby="h-featured">
 
 ${kbArticles.length ? `<section class="section section--mist" aria-labelledby="h-kennis">
   <div class="container">
-    <div class="section-head section-head--row"><div><p class="kicker">${T('Kennisbank', 'Knowledge base')}</p><h2 id="h-kennis">${T("Kennis over lekbakken, IBC's en opslag", 'Knowledge about spill trays, IBCs and storage')}</h2></div><p class="section-head__aside">${T('Praktische artikelen met rekenvoorbeelden, maten en de regels die gelden. Bij regels verwijzen wij naar de officiële bron, zoals <a href="https://iplo.nl/" target="_blank" rel="noopener">IPLO</a> en de <a href="https://publicatiereeksgevaarlijkestoffen.nl/" target="_blank" rel="noopener">Publicatiereeks Gevaarlijke Stoffen (PGS)</a>.', 'Practical articles with worked examples, sizes and the rules that apply. For rules we refer to the official source, such as <a href="https://iplo.nl/" target="_blank" rel="noopener">IPLO</a> and the <a href="https://publicatiereeksgevaarlijkestoffen.nl/" target="_blank" rel="noopener">Dutch Hazardous Substances Publication Series (PGS)</a>.')}</p></div>
-    <div class="kb-grid kb-grid--3">${kbArticles.map((a) => articleCard(a, '', 'h3')).join('')}</div>
+    <div class="section-head section-head--row"><h2 id="h-kennis">${T("Kennis over lekbakken, IBC's en opslag", 'Knowledge about spill trays, IBCs and storage')}</h2><p class="section-head__aside">${T('Praktische artikelen met rekenvoorbeelden, maten en de regels die gelden. Bij regels verwijzen wij naar de officiële bron, zoals <a href="https://iplo.nl/" target="_blank" rel="noopener">IPLO</a> en de <a href="https://publicatiereeksgevaarlijkestoffen.nl/" target="_blank" rel="noopener">Publicatiereeks Gevaarlijke Stoffen (PGS)</a>.', 'Practical articles with worked examples, sizes and the rules that apply. For rules we refer to the official source, such as <a href="https://iplo.nl/" target="_blank" rel="noopener">IPLO</a> and the <a href="https://publicatiereeksgevaarlijkestoffen.nl/" target="_blank" rel="noopener">Dutch Hazardous Substances Publication Series (PGS)</a>.')}</p></div>
+    <div class="kb-grid kb-grid--3 slide">${kbArticles.map((a) => articleCard(a, '', 'h3')).join('')}</div>
     <p class="section-foot"><a class="link-arrow" href="/kennisbank/">${T('Alle artikelen in de kennisbank', 'All articles in the knowledge base')} ${icon('arrow')}</a></p>
   </div>
 </section>` : ''}
@@ -201,8 +183,9 @@ ${ctaBand({ title: T('Weet u niet welke oplossing u nodig heeft?', "Not sure whi
     title: T('Flexibele lekbakken, wasmatten en flexibele tanks | EnviroFlow', 'Flexible spill trays, wash mats and flexible tanks | EnviroFlow'),
     description: T("Flexibele lekbakken voor IBC's en vaten, wasmatten en flexibele tanks voor water, brandstof en mest. Online bestellen of persoonlijk advies van EnviroFlow.", 'Flexible spill trays for IBCs and drums, wash mats and flexible tanks for water, fuel and manure. Order online or get personal advice from EnviroFlow.'),
     body, jsonld: [org, website, faq.ld], bodyClass: 'page-home',
-    // De eerste hero-foto is het grootste element: direct laten starten, vóór lettertypes en scripts.
-    preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroSet('avif')}" imagesizes="${HERO_SIZES}" fetchpriority="high">`
+    scripts: ['/assets/js/fit.js'],
+    // Het openingsbeeld is het grootste element: direct laten starten, vóór lettertypes en scripts.
+    preload: `<link rel="preload" as="image" href="${poster('home-m')}" media="(max-width: 959px)" fetchpriority="high"><link rel="preload" as="image" href="${poster('home')}" media="(min-width: 960px)" fetchpriority="high">`
   };
 }
 
@@ -213,7 +196,7 @@ export function stepsList() {
     [T('U ontvangt een voorstel', 'You receive a proposal'), T('Een concreet voorstel met product, uitvoering en prijs.', 'A concrete proposal with product, design and price.'), 'clipboard'],
     [T('Wij leveren', 'We deliver'), T('Wij stemmen de levering af op uw locatie en planning.', 'We coordinate the delivery with your location and schedule.'), 'truck']
   ];
-  return `<ol class="steps">${steps.map(([h, p, ic], i) => `<li class="step"><span class="step__num">0${i + 1}</span><span class="step__icon">${icon(ic)}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
+  return `<ol class="flow">${steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
 }
 
 /* ================================================================ LISTINGS */
@@ -401,12 +384,21 @@ export function categoryPage(c, ctx) {
     return `<span data-price-excl="${p.price}">${fmtEUR(p.price)}</span>`;
   }).replace(/\{btw\}/g, `<span data-vat-label>${ctx.t.pricesExcl}</span>`);
   const top = guide?.top ? `<section class="section section--tight" aria-label="${esc(guide.top.h)}"><div class="container container--narrow kb-body">${livePrices(sectionHtml(guide.top))}${guide.top.cta ? `<div class="btn-row"><a class="btn btn--primary" href="${quoteHref}">${T('Offerte aanvragen', 'Request a quote')}</a>${guide.top.cta === 'offerte' ? '' : `<a class="btn btn--ghost" href="#h-maten">${T('Alle maten en prijzen', 'All sizes and prices')}</a>`}</div>` : ''}</div></section>` : '';
-  const head = `<section class="page-head"><div class="container page-head__grid"><div>
-    <p class="eyebrow">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
-    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(fillPrices(p, ctx))}</p>${i === 0 ? `<div class="btn-row">${buttons}</div>` : ''}`).join('')}
-  </div>${media({ src: c.imageSrc, alt: c.image }, '4-3', true)}</div></section>
+  // Kop met een levend beeld van een product uit deze categorie; de foto staat bij de toepassingen.
+  const scProduct = ctx.products.find((p) => p.slug === CATEGORY_SCENE[c.id]);
+  const sc = scProduct && sceneFor(scProduct);
+  const pose = sc ? POSE[sc.kind] : 0;
+  const photo = media({ src: c.imageSrc, alt: c.image }, '4-3', !sc);
+  const headText = `<p class="eyebrow${sc ? ' eyebrow--light' : ''}">${esc(g.name)}</p><h1>${esc(c.h1 || c.name)}</h1>
+    ${c.intro.map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(fillPrices(p, ctx))}</p>${i === 0 ? `<div class="btn-row">${sc ? buttons.replace(/btn--ghost/g, 'btn--outline-light') : buttons}</div>` : ''}`).join('')}`;
+  const apps = c.applications?.length ? `<h2 id="h-toep">${T('Toepassingen', 'Applications')}</h2><ul class="check-list${sc && c.imageSrc ? '' : ' check-list--cols'}">${c.applications.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul>` : '';
+  const head = (sc
+    ? `<section class="lead-scene lead-scene--${sc.kind} on-dark" ${headAttr(sc, pose)}><div class="container lead-scene__grid"><div class="lead-scene__txt">${headText}</div>${headScene(sc, scProduct.slug)}</div></section><div class="strap" aria-hidden="true"></div>`
+    : `<section class="page-head"><div class="container page-head__grid"><div>${headText}</div>${photo}</div></section>`)
+  + `
   ${top}
-  ${c.applications?.length ? `<section class="section section--tight section--grey" aria-labelledby="h-toep"><div class="container"><h2 id="h-toep" class="subhead">${T('Toepassingen', 'Applications')}</h2><ul class="check-list check-list--cols">${c.applications.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul></div></section>` : ''}`;
+  ${apps ? `<section class="section section--tight section--grey" aria-labelledby="h-toep"><div class="container uses${sc && c.imageSrc ? ' uses--photo' : ''}"><div>${apps}</div>${sc && c.imageSrc ? `<div class="drift">${photo}</div>` : ''}</div></section>` : ''}`;
+  const fit = c.id === 'flexibele-opvangbakken' ? fitTool(ctx, { title: T('Bekijk uw lekbak op ware schaal', 'See your spill tray to scale'), intro: T('Kies wat u erin zet en in welk materiaal. Maat, inhoud en prijs veranderen mee.', 'Choose what you will put in it and which material. Size, capacity and price change with it.') }) : '';
 
   let main;
   if (c.isCustom) {
@@ -418,9 +410,9 @@ export function categoryPage(c, ctx) {
   // Uit de kennisbank: artikelen over deze categorie (interne links helpen bezoekers en zoekmachines).
   const reads = (ctx.articles || []).filter((a) => (a.categories || []).includes(c.id)).slice(0, 6);
   const kb = reads.length ? `<section class="section section--tight" aria-labelledby="h-kb"><div class="container"><h2 id="h-kb" class="subhead">${T('Uit de kennisbank', 'From the knowledge base')}</h2><ul class="link-list">${c.productPage?.compare ? `<li><a href="/waarom-flexibel/">${T('Waarom flexibel? Flexibele, stalen en kunststof lekbakken vergeleken', 'Why flexible? Flexible, steel and plastic spill trays compared')}</a></li>` : ''}${reads.map((a) => `<li><a href="/kennisbank/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul></div></section>` : '';
-  const body = `${head}${main}${sizesHtml}${fillPrices(guideBlock(c.guide), ctx)}${fillPrices(explain, ctx)}${faq.html}${kb}<div class="container section--tight">${adviceBlock(site)}</div>`;
+  const body = `${head}${fit}${main}${sizesHtml}${fillPrices(guideBlock(c.guide), ctx)}${fillPrices(explain, ctx)}${faq.html}${kb}<div class="container section--tight">${adviceBlock(site)}</div>`;
   const itemList = list.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site.baseUrl + localPath(urls.product(p)), name: p.name })) } : null;
-  return { path: urls.category(c), title: c.seoTitle || `${c.name} | EnviroFlow`, description: fill(c.seoDescription || c.short), ogImage: c.imageSrc || undefined, ogAlt: c.imageSrc ? c.image : undefined, body, crumbs, jsonld: [faq.ld, itemList].filter(Boolean), scripts: c.isCustom ? ['/assets/js/forms.js'] : ['/assets/js/listing.js'] };
+  return { path: urls.category(c), title: c.seoTitle || `${c.name} | EnviroFlow`, description: fill(c.seoDescription || c.short), ogImage: c.imageSrc || undefined, ogAlt: c.imageSrc ? c.image : undefined, body, crumbs, jsonld: [faq.ld, itemList].filter(Boolean), scripts: c.isCustom ? ['/assets/js/forms.js'] : ['/assets/js/listing.js', ...(fit ? ['/assets/js/fit.js'] : [])] };
 }
 
 /* ================================================================ PRODUCT */
@@ -493,6 +485,9 @@ export function productPage(p, ctx) {
   const images = p.images?.length ? p.images : [{ alt: `${T('Foto', 'Photo')}: ${p.name}` }];
 
   const practice = practiceBlock(p, c);
+  const sc = sceneFor(p);
+  const scene = sc ? sceneBlock(sc, { title: T('Zo werkt het', 'How it works'), name: p.slug, alt: `${p.name}: ${T('getekend op schaal', 'drawn to scale')}`, len: 300 + sc.steps.length * 20, next: '#toepassing' }) : '';
+  const buybar = `<div class="buybar" data-buybar><div class="container buybar__in"><span class="buybar__name">${esc(p.name)}</span>${priceBlock(p, t, '', site.vatRate)}${orderable ? `<button class="btn btn--primary" type="button" data-add-to-cart="${esc(p.id)}" data-name="${esc(p.name)}">${icon('cart')}${t.addToCart}</button>` : `<a class="btn btn--primary" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>`}</div></div>`;
   const body = `
 <section class="product-top">
   <div class="container product-top__grid">
@@ -501,7 +496,7 @@ export function productPage(p, ctx) {
       ${images.length > 1 ? `<ul class="gallery__thumbs">${images.map((im, i) => `<li><button type="button" aria-label="${T('Toon afbeelding', 'Show image')} ${i + 1}: ${esc(im.alt)}" data-gallery-thumb="${i}" ${i === 0 ? 'aria-current="true"' : ''}>${media(im, '1-1')}</button></li>`).join('')}</ul>` : ''}
       <template data-gallery-items>${images.map((im) => media(im, '4-3')).join('')}</template>
     </div>
-    <div class="buybox">
+    <div class="buybox" data-buybox>
       ${p.line ? `<p class="buybox__brand">${T('Productlijn', 'Product line')} ${esc(p.line)}</p>` : ''}
       <h1>${esc(p.name)}</h1>
       <p class="buybox__short">${esc(p.short)}</p>
@@ -523,9 +518,9 @@ export function productPage(p, ctx) {
     </div>
   </div>
 </section>
-
+${scene}
 <nav class="subnav" aria-label="${T('Op deze pagina', 'On this page')}"><div class="container"><ul>
-  <li><a href="#toepassing">${T('Toepassing', 'Application')}</a></li><li><a href="#voordelen">${T('Voordelen', 'Benefits')}</a></li><li><a href="#specificaties">${T('Specificaties', 'Specifications')}</a></li>${p.sizes ? `<li><a href="#uitvoeringen">${T('Uitvoeringen', 'Versions')}</a></li>` : ''}<li><a href="#geschikt">${T('Geschikt voor', 'Suitable for')}</a></li>${practice ? `<li><a href="#praktijk">${T('In de praktijk', 'In practice')}</a></li>` : ''}${c.productPage?.compare && p.line !== 'Starter' ? `<li><a href="#vergelijking">${T('Vergelijking', 'Comparison')}</a></li>` : ''}${productFaq(c, p).length ? `<li><a href="#vragen">${T('Vragen', 'Questions')}</a></li>` : ''}<li><a href="#downloads">Downloads</a></li>
+  ${sc ? `<li><a href="#beeld">${T('Zo werkt het', 'How it works')}</a></li>` : ''}  <li><a href="#toepassing">${T('Toepassing', 'Application')}</a></li><li><a href="#voordelen">${T('Voordelen', 'Benefits')}</a></li><li><a href="#specificaties">${T('Specificaties', 'Specifications')}</a></li>${p.sizes ? `<li><a href="#uitvoeringen">${T('Uitvoeringen', 'Versions')}</a></li>` : ''}<li><a href="#geschikt">${T('Geschikt voor', 'Suitable for')}</a></li>${practice ? `<li><a href="#praktijk">${T('In de praktijk', 'In practice')}</a></li>` : ''}${c.productPage?.compare && p.line !== 'Starter' ? `<li><a href="#vergelijking">${T('Vergelijking', 'Comparison')}</a></li>` : ''}${productFaq(c, p).length ? `<li><a href="#vragen">${T('Vragen', 'Questions')}</a></li>` : ''}<li><a href="#downloads">Downloads</a></li>
 </ul></div></nav>
 
 <section class="section section--tight"><div class="container product-detail">
@@ -554,7 +549,8 @@ export function productPage(p, ctx) {
 </div></section>
 
 ${related.length ? `<section class="section section--grey" aria-labelledby="h-related"><div class="container"><h2 id="h-related">${T('Gerelateerde producten', 'Related products')}</h2><div class="product-grid product-grid--3">${related.map((r) => productCard(r, ctx)).join('')}</div></div></section>` : ''}
-<div class="container section--tight">${adviceBlock(site, { title: T('Hulp nodig bij uw keuze?', 'Need help choosing?'), text: T('Wij controleren of dit product past bij uw vloeistof, hoeveelheid en locatie.', 'We check whether this product suits your liquid, quantity and location.') })}</div>`;
+<div class="container section--tight">${adviceBlock(site, { title: T('Hulp nodig bij uw keuze?', 'Need help choosing?'), text: T('Wij controleren of dit product past bij uw vloeistof, hoeveelheid en locatie.', 'We check whether this product suits your liquid, quantity and location.') })}</div>
+${buybar}`;
 
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.short, category: c.name,
