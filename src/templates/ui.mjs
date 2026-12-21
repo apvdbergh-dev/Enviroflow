@@ -411,7 +411,7 @@ export function layout(ctx, { path, altPath = path, title, description, body, cr
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<script>/* js: script aan. v3d: 3D mogelijk en geen voorkeur voor minder beweging. */(function(d){var c='js';try{if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]no3d/.test(location.search))c+=' v3d'}catch(e){}d.className=c})(document.documentElement)</script>
+<script>/* js: script aan. v3d: 3D mogelijk en geen voorkeur voor minder beweging. */(function(d){var c='js';try{if(window.WebGL2RenderingContext&&!matchMedia('(max-height: 480px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]no3d/.test(location.search))c+=' v3d'}catch(e){}d.className=c})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

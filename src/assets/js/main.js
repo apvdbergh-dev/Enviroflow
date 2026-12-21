@@ -383,7 +383,7 @@
       if (!a.seen) return; any = true;
       var g = a.goal(); a.cur += (g - a.cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - a.cur) < .0004) a.cur = g;
       if (!a.head) paintText(a, a.cur);
-      if (!a.api) return;
+      if (!a.api || !root.classList.contains('v3d')) return;
       a.api.resize(); var r = a.api.draw(a.cur, now / 1000); a.api.pace(gap);
       if (r && a.read && r.row !== undefined && r.row !== a.row && a.cfg.readout) { a.row = r.row; a.read.firstElementChild.textContent = a.cfg.readout[r.row][0]; a.read.lastElementChild.textContent = a.cfg.readout[r.row][1]; }
       if (a.pins.length && a.cur > .22 && a.cur < .36) a.pins.forEach(function (li) { var q = a.api.pin(+li.getAttribute('data-pin')); if (q) li.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; if (q) li.classList.toggle('is-flip', q[0] > a.cv.clientWidth - 150); });
@@ -412,6 +412,8 @@
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
     if (window.scrollY > 10) go();
     document.addEventListener('visibilitychange', run);
+    // telefoon gekanteld: te laag voor de scènes, dan gewone tekst met beeld
+    window.matchMedia('(max-height: 480px)').addEventListener('change', function (e) { root.classList.toggle('v3d', !e.matches); run(); });
   } else if (!root.classList.contains('v3d')) { document.querySelectorAll('.scene .is-on').forEach(function (e) { e.classList.remove('is-on'); }); }
 
   /* Assortiment schuift zijwaarts terwijl u omlaag scrolt (alleen op grote schermen met een muis). */

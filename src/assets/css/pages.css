@@ -685,3 +685,6 @@ input[type="file"] { min-height: 32px; }
 .calc__picks { display: grid; gap: 10px; } @media (min-width: 560px) { .calc__picks { grid-template-columns: 1fr 1fr; } } .calc__pick { display: block; padding: 14px 16px; background: #fff; color: var(--ink); text-decoration: none; border-top: 8px solid var(--rubber); } .calc__pick + .calc__pick { border-top-color: var(--strap); } .calc__pick strong { display: block; } .calc__pick span { font: 800 1.25rem var(--font-body); font-variant-numeric: tabular-nums; } .calc__pick:hover { color: var(--deep); box-shadow: inset 0 0 0 3px var(--accent); }
 
 .media--draw, .pcard__media .media--draw, .gallery__main .media--draw { background: radial-gradient(80% 80% at 55% 45%, #17614a, var(--deep) 70%); } .media--draw img { object-fit: contain; mix-blend-mode: normal; }
+@media (max-width: 480px) { .sec-hero h1 { font-size: 1.75rem; overflow-wrap: anywhere; } }
+.kb-body .btn--primary, .kb-body .btn--primary:hover { color: #160A04; text-decoration: none; } .kb-body .btn--ghost { color: var(--deep); text-decoration: none; } @media (hover: hover) and (pointer: fine) { .kb-body .btn--ghost:hover { color: #fff; } }
+.sec-hero .eyebrow { color: #fff; } @media (max-width: 859px) { .sec-hero::after { background: linear-gradient(180deg, rgba(6,38,28,.62), rgba(6,38,28,.9)); } }
