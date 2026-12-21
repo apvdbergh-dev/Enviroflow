@@ -26,7 +26,7 @@
       new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) run(); }).observe(stage);
       var io = new IntersectionObserver(function (es) { if (!es.some(function (e) { return e.isIntersecting; })) return; io.disconnect();
         EF.load3d().then(function (E) { api = E.mount(cv, 'picker', {}); if (!api) return; api.resize(); api.scene.set(spec(cur)); api.draw(1, performance.now() / 1000); stage.classList.add('is-live'); run(); }).catch(function () {}); }, { rootMargin: '60% 0px' });
-      io.observe(stage);
+      var arm = function () { ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, arm); }); io.observe(stage); }; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, { passive: true }); }); if (window.scrollY > 10) arm();
       // draaien met de muis of vinger
       var x0 = null, d0 = 0; stage.style.cursor = 'grab';
       stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; d0 = drag; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });

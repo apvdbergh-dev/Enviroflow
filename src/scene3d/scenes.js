@@ -112,7 +112,7 @@ export function picker(S, spec) {
       if (old) { old.g.position.x = -(old.s.l + 3) * inCubic(o) * 1.6; old.lq.position.y = old.max * (1 - o); if (o >= 1) { free(old); old = null; } }
       const a = old ? 0 : seg(t, .1, .42); cur.g.visible = !old; cur.tray.setFold(a); cur.load.children.forEach((c, i) => { const n = cur.load.children.length; const st = .3 + i / n * .22; const k = seg(t, st, st + .2); c.visible = k > 0; c.position.y = .013 + (1 - outCubic(k)) * 2.4; });
       const f = smooth(seg(t, .55, 1)); cur.lq.visible = t > .52; cur.lq.position.y = .014 + cur.max * f; cur.lq.u.uTime.value = time; cur.lq.setDrops(cur.dr.set(time, cur.lq.position.y, t > .5)); 
-      Rv = lerp(Rv, cur.R, .07); S.setShadow(Math.ceil(cur.R * 1.4)); const narrow = S.cam.aspect < .9; const ang = .5 + Math.sin(time * .18) * .16 + (api.drag || 0); const el = .4; const D = S.fit(Rv, 28, narrow ? 1.04 : .98, .98); const tx = -Math.min(1.1, Rv * .2);
+      Rv = lerp(Rv, cur.R, .07); S.setShadow(Math.ceil(cur.R * 1.4)); const narrow = S.cam.aspect < .9; const ang = .5 + Math.sin(time * .18) * .16 + (api.drag || 0); const el = .4; const D = S.fit(Rv, 28, narrow ? 1 : .86, .94); const tx = -Math.min(1.6, Rv * .27);
       S.look([tx + Math.sin(ang) * Math.cos(el) * D, .3 + Math.sin(el) * D, Math.cos(ang) * Math.cos(el) * D], [tx, .42, 0], 28); return t < 1 || !!old || Math.abs(Rv - cur.R) > .005;
     }
   };

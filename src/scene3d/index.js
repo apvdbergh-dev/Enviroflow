@@ -5,6 +5,8 @@ import { KINDS } from './scenes.js';
 export function mount(canvas, kind, spec = {}, opt = {}) {
   const small = Math.min(innerWidth, innerHeight) < 700; let S;
   try { S = new Stage(canvas, { small }); } catch (e) { return null; }
+  // Zonder videokaart (software) tekenen we kleiner en zonder schaduw, zodat het blijft lopen.
+  try { const g = S.r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); if (x && /swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) && !window.EF3D_FULL) { S.q = .55; S.r.shadowMap.enabled = false; } } catch (e) { /* onbekend: gewoon volledig */ }
   if (!S.resize()) { /* nog geen afmeting: volgt bij de eerste ResizeObserver */ }
   const sc = KINDS[kind](S, spec); let lost = false; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; opt.onlost?.(); });
   let slow = 0, frames = 0;

@@ -218,7 +218,7 @@
     if (header && header.classList.contains('search-open')) { closeSearch(); if (searchToggle) searchToggle.focus(); }
   });
   document.addEventListener('pointerdown', function (e) { if (desktop.matches && !e.target.closest('.nav__item')) closePanels(); if (!e.target.closest('.site-header')) closeSearch(); });
-  document.addEventListener('focusin', function (e) { if (desktop.matches && openBtn() && !e.target.closest('.nav__item')) closePanels(); });
+  document.addEventListener('focusin', function (e) { var o = openBtn(); if (desktop.matches && o && !o.closest('.nav__item').contains(e.target)) closePanels(); });
   requestAnimationFrame(markRest); if (document.fonts && document.fonts.ready) document.fonts.ready.then(markRest);
   window.addEventListener('resize', markRest);
   window.addEventListener('pageshow', function (e) { if (e.persisted) { setMenu(false); closePanels(); } });
@@ -404,10 +404,11 @@
     var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.seen = e.isIntersecting; if (a.seen) { run(); if (a.ready) mountActor(a); } }); });
     var nearIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.near = true; if (a.ready) mountActor(a); }); }, { rootMargin: '120% 0px' });
     actors.forEach(function (a) { seeIO.observe(a.el); nearIO.observe(a.el); });
-    // De pagina eerst: 3D begint na het laden, of meteen zodra de bezoeker iets doet.
+    // De pagina eerst: 3D begint zodra de bezoeker iets doet (muis, vinger, scrollen, toets). Het beeld dat er al staat is gelijk aan het eerste
+    // beeld van de scène. Het script wordt rustig vooraf opgehaald, zodat het dan meteen klaarstaat.
     var go = function () { if (go.done) return; go.done = true; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, go); }); actors.forEach(function (a) { a.ready = true; if (a.near || a.seen) mountActor(a); }); };
     ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, go, { passive: true }); });
-    var later = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else go(); }, 1800); };
+    var later = function () { setTimeout(function () { if (three) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = '/assets/js/scene.js?v=' + EF.v; l.setAttribute('fetchpriority', 'low'); document.head.appendChild(l); }, 1500); };
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
     if (window.scrollY > 10) go();
     document.addEventListener('visibilitychange', run);

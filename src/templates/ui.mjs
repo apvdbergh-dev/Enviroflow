@@ -87,6 +87,9 @@ export function breadcrumbs(items) {
     : `<li><a href="${b.url}">${esc(b.name)}</a></li>`).join('')}</ol></nav>`;
 }
 
+/** Productbeeld: de foto, of (als er nog geen foto is) de tekening op schaal uit de 3D-scène. */
+export const productMedia = (p, ratio, eager, sizes) => (p.images?.length ? media(p.images[0], ratio, eager, sizes) : `<div class="media media--draw r-${ratio}"><img src="/assets/img/scenes/${p.slug}.webp" alt="${esc(p.name)}: ${T('tekening', 'drawing')}" width="1200" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`);
+
 export const breadcrumbLd = (items, base) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: base + localPath(b.url) }))
@@ -192,7 +195,7 @@ export function productCard(p, ctx) {
   const attrs = Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ');
   const url = urls.product(p);
   return `<article class="pcard" ${attrs}>
-  <a class="pcard__media" href="${url}" tabindex="-1" aria-hidden="true">${media(p.images?.[0], '4-3', false, CARD_SIZES)}</a>
+  <a class="pcard__media" href="${url}" tabindex="-1" aria-hidden="true">${productMedia(p, '4-3', false, CARD_SIZES)}</a>
   <div class="pcard__body">
     <p class="pcard__meta"><span>${esc(p.line || '')}</span><span class="status ${orderable ? 'status--on' : ''}">${orderable ? T('Online bestelbaar', 'Order online') : T('Op aanvraag', 'On request')}</span></p>
     <h3 class="pcard__title"><a href="${url}">${esc(p.name)}</a></h3>
@@ -211,7 +214,7 @@ export function productCard(p, ctx) {
 export function categoryCard(c, ctx, { compact = false } = {}) {
   if (compact) return `<a class="ccard ccard--compact" href="${ctx.urls.category(c)}"><span class="ccard__name">${esc(c.name)}</span><span class="ccard__text">${esc(c.short)}</span>${icon('arrow')}</a>`;
   return `<a class="ccard" href="${ctx.urls.category(c)}">
-  <span class="ccard__media">${media({ src: c.imageSrc, alt: c.image }, '16-10', false, CARD_SIZES)}</span>
+  <span class="ccard__media">${c.imageSrc ? media({ src: c.imageSrc, alt: c.image }, '16-10', false, CARD_SIZES) : productMedia({ slug: 'dekzeil-op-maat', name: c.name }, '16-10', false)}</span>
   <span class="ccard__body"><span class="ccard__title">${esc(c.name)}</span><span class="ccard__text">${esc(c.short)}</span><span class="link-arrow">${T('Bekijk oplossing', 'View solution')} ${icon('arrow')}</span></span>
 </a>`;
 }

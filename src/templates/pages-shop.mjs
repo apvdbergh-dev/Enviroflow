@@ -1,5 +1,5 @@
 // Home, productoverzichten, productpagina's, winkelwagen, checkout, formulieren en keuzehulp.
-import { esc, ph, icon, fmtEUR, media, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl, inclVat } from './ui.mjs';
+import { esc, ph, icon, fmtEUR, media, productMedia, CARD_SIZES, priceBlock, faqBlock, fillPrices, faqWithPrices, sectionHtml, articleCard, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, insightFields, solutionUrl, inclVat } from './ui.mjs';
 import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
 import { leadDays, isoDateIn } from '../lib/catalog-core.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
@@ -79,7 +79,7 @@ export function home(ctx) {
     <a class="scene__skip" href="#maatkiezer">${T('Direct naar de lekbakken', 'Straight to the spill trays')}</a>
   </div>
 </section>
-<div class="strap" aria-hidden="true"></div>
+<section class="ticker" aria-label="${T('Waarom EnviroFlow', 'Why EnviroFlow')}"><div class="strap" aria-hidden="true"></div><ul>${(isEn() ? ['Business specialist in liquid storage and containment', 'Delivery throughout the Netherlands', '7-year factory warranty on EVA', 'Custom-made possible', 'Order online', 'Personal advice'] : ['Zakelijke specialist in vloeistofopslag en opvang', 'Levering in heel Nederland', '7 jaar fabrieksgarantie op EVA', 'Maatwerk mogelijk', 'Online bestellen', 'Persoonlijk advies']).map((x) => `<li>${x}</li>`).join('')}</ul><div class="strap" aria-hidden="true"></div></section>
 
 ${fitTool(ctx, { title: T('Welke lekbak past onder uw opslag?', 'Which spill tray fits under your storage?'), intro: T(`Kies wat u erin zet. U ziet de bak op ware schaal, met de prijs erbij. Meer weten over de 110%-regel? <a href="/lekbak-berekenen/">Bereken uw lekbak</a>.`, `Choose what you will put in it. You see the tray to scale, with its price. Want to know more about the 110% rule? <a href="/lekbak-berekenen/">Calculate your spill tray</a>.`) })}
 
@@ -492,7 +492,7 @@ export function productPage(p, ctx) {
 <section class="product-top">
   <div class="container product-top__grid">
     <div class="gallery" data-gallery>
-      <div class="gallery__main" data-gallery-main>${media(images[0], '4-3', true)}</div>
+      <div class="gallery__main" data-gallery-main>${p.images?.length ? media(images[0], '4-3', true) : productMedia(p, '4-3', true)}</div>
       ${images.length > 1 ? `<ul class="gallery__thumbs">${images.map((im, i) => `<li><button type="button" aria-label="${T('Toon afbeelding', 'Show image')} ${i + 1}: ${esc(im.alt)}" data-gallery-thumb="${i}" ${i === 0 ? 'aria-current="true"' : ''}>${media(im, '1-1')}</button></li>`).join('')}</ul>` : ''}
       <template data-gallery-items>${images.map((im) => media(im, '4-3')).join('')}</template>
     </div>
