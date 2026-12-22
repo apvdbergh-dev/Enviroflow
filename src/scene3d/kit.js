@@ -145,7 +145,7 @@ float efH(vec2 p){ float h = sin(p.x*3.1+uTime*1.3)*uSwell + sin(p.y*4.3-uTime*1
   h+= -cos((d-front)*30.)*.021*env; h+= exp(-d*d*90.)*sin(t*13.)*exp(-t*3.6)*.075; }
  return h*uAmp; }`)
       .replace('#include <beginnormal_vertex>', `vec2 efp=position.xz; float efe=.012; float h0=efH(efp); vec3 objectNormal=normalize(vec3(h0-efH(efp+vec2(efe,0.)),efe,h0-efH(efp+vec2(0.,efe))));`)
-      .replace('#include <begin_vertex>', 'vec3 transformed=vec3(position); transformed.y+=h0;');
+      .replace('#include <begin_vertex>', 'vec3 transformed=vec3(position); transformed.y+=max(h0,.016-modelMatrix[3].y);');
   };
   const nx = Math.min(200, Math.max(24, Math.round(segs * Math.sqrt(l / w)))), nz = Math.min(200, Math.max(24, Math.round(segs * Math.sqrt(w / l))));
   const geo = new PlaneGeometry(l, w, nx, nz); geo.rotateX(-Math.PI / 2);
