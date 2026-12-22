@@ -1,10 +1,11 @@
 // 3D-gereedschapskist voor de scènes op de site: materialen, licht, lekbak, vloeistof en druppel.
-// Eenheid = meter. Alles wordt in code gebouwd; er worden geen modellen of texturen gedownload.
+// Eenheid = meter. Alles wordt in code gebouwd, behalve de mensen (src/assets/3d, gemaakt met MakeHuman, CC0).
+// Werkt op de pagina én in een worker: daarom geen document of window in de scènes.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Matrix4, MathUtils,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, DirectionalLight, HemisphereLight,
   BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, CapsuleGeometry, LatheGeometry, BufferGeometry,
-  Float32BufferAttribute, Vector2, Shape, ExtrudeGeometry, CanvasTexture, SRGBColorSpace, RepeatWrapping,
+  BufferAttribute, Texture, Float32BufferAttribute, Vector2, Shape, ExtrudeGeometry, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   PMREMGenerator, NeutralToneMapping, PCFSoftShadowMap, DoubleSide, EdgesGeometry, LineSegments, LineBasicMaterial, CatmullRomCurve3, TubeGeometry
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -52,11 +53,13 @@ export function mat(color, o = {}) {
 }
 export const steel = () => mat(C.steel, { metalness: .85, roughness: .34 });
 export const darkSteel = () => mat(0x4a5152, { metalness: .75, roughness: .42 });
+/** Tekenvlak voor texturen: in een worker is er geen document. */
+export const sheet = (w, h) => { let c; if (typeof document === 'undefined') c = new OffscreenCanvas(w, h); else { c = document.createElement('canvas'); c.width = w; c.height = h; } return c; };
 let wrinkle;
 /** Kreukels in het weefsel als bumpmap. */
 export function wrinkleTex() {
   if (wrinkle) return wrinkle;
-  const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d');
+  const n = 256, c = sheet(n, n); const x = c.getContext('2d');
   x.fillStyle = '#808080'; x.fillRect(0, 0, n, n);
   seed(11);
   for (let i = 0; i < 90; i++) {
@@ -66,7 +69,7 @@ export function wrinkleTex() {
     g.addColorStop(0, `rgba(${s},${s},${s},0)`); g.addColorStop(.5, `rgba(${s},${s},${s},${.1 + rnd() * .16})`); g.addColorStop(1, `rgba(${s},${s},${s},0)`);
     x.fillStyle = g; x.fillRect(-len / 2, -w, len, w * 2); x.restore();
   }
-  wrinkle = new CanvasTexture(c); wrinkle.wrapS = wrinkle.wrapT = RepeatWrapping; return wrinkle;
+  wrinkle = new CanvasTexture(c); wrinkle.wrapS = wrinkle.wrapT = RepeatWrapping; wrinkle.anisotropy = 8; return wrinkle;
 }
 export const fabric = (color, o = {}) => mat(color, { roughness: .46, bumpMap: wrinkleTex(), bumpScale: 1.6, ...o });
 /** Glanzende vloeistof: van binnen licht, naar de rand toe dieper van kleur. */
@@ -78,7 +81,7 @@ export function oilMat(color = C.oil, o = {}) {
 
 /** Label met tekst (canvas). */
 export function label(lines, w = .34, h = .22, { bg = '#F4F5F0', fg = '#0A3B2C' } = {}) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); const x = c.getContext('2d');
+  const c = sheet(512, Math.round(512 * h / w)); const x = c.getContext('2d');
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.fillStyle = fg; x.textBaseline = 'middle';
   const k = c.height / (lines.length * 1.35 + .4);
   lines.forEach((l, i) => { let s = i === 0 ? k * 1.12 : k * .7; x.font = `800 ${s}px Archivo, Arial, sans-serif`; while (x.measureText(l).width > c.width * .88 && s > 8) { s *= .94; x.font = `800 ${s}px Archivo, Arial, sans-serif`; } x.fillText(l, c.width * .06, k * (.85 + i * 1.3)); });
@@ -173,20 +176,22 @@ export class Stage {
     this.scene = new Scene(); this.cam = new PerspectiveCamera(32, 1, .02, 200);
     const pm = new PMREMGenerator(this.r); const room = new RoomEnvironment(); this.scene.environment = pm.fromScene(room, .04).texture; this.scene.environmentIntensity = env; pm.dispose();
     this.sun = new DirectionalLight(0xfff4e0, sun); this.sun.castShadow = true; this.sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .02; this.sun.shadow.radius = 5;
-    this.scene.add(this.sun, this.sun.target, new HemisphereLight(0xffffff, 0x44584f, .7)); this.fill = new DirectionalLight(0xdfeeff, .8); this.fill.position.set(-4, 3, 9); this.scene.add(this.fill); this.setShadow(shadow);
+    this.scene.add(this.sun, this.sun.target, new HemisphereLight(0xffffff, 0x44584f, .7)); this.fill = new DirectionalLight(0xdfeeff, .8); this.fill.position.set(-4, 3, 9); this.scene.add(this.fill); this.setShadow(shadow); this.r.shadowMap.autoUpdate = false;
     this.floor = new Mesh(new PlaneGeometry(400, 400), new ShadowMaterial({ opacity: shadowOpacity, color: 0x00130c })); this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true; this.scene.add(this.floor);
     this.target = new Vector3(); this.off = [0, 0]; this.w = this.h = 0;
   }
   setShadow(s, x = 0, y = 0, z = 0) { if (this._s === s && this._sx === x && this._sy === y) return; this._s = s; this._sx = x; this._sy = y; const c = this.sun.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.near = .1; c.far = s * 6; c.updateProjectionMatrix(); this.sun.position.set(x + s * .9, y + s * 1.9, z + s * 1.1); this.sun.target.position.set(x, y, z); }
-  resize() {
-    const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.75 : 1.6) * (this.q || 1);
+  /** Afmeting in CSS-pixels; q = kwaliteitstrap (deel van de beeldpunten). */
+  size(w, h, ratio = 1, min = .7) {
+    if (!w || !h) return false; const dpr = Math.max(min, Math.min(ratio, w < 700 ? 2 : 1.6, 2100 / w) * (this.q || 1));
     if (w === this.w && h === this.h && dpr === this.dpr) return false;
     this.w = w; this.h = h; this.dpr = dpr; this.r.setPixelRatio(dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; return true;
   }
   /** pos/target in wereldmaat; off = beeldverschuiving (deel van de breedte/hoogte), zodat tekst naast de scène past. */
   look(pos, target, fov = 32, off = [0, 0]) {
     this.cam.fov = fov; this.cam.position.set(...pos); this.target.set(...target); this.cam.lookAt(this.target);
+    // dichtbij- en veraf-grens volgen de camera: anders 'vechten' vlakken die vlak op elkaar liggen en flikkert het beeld
+    const D = this.cam.position.distanceTo(this.target); this.cam.near = Math.max(.02, D * .06); this.cam.far = D * 5 + 40;
     if (off[0] || off[1]) this.cam.setViewOffset(this.w, this.h, -off[0] * this.w, -off[1] * this.h, this.w, this.h); else if (this.cam.view) this.cam.clearViewOffset();
     this.cam.updateProjectionMatrix();
   }
@@ -195,4 +200,24 @@ export class Stage {
   project(v) { const p = v.clone().project(this.cam); return [(p.x + 1) / 2 * this.w, (1 - p.y) / 2 * this.h, p.z < 1]; }
   render() { this.r.render(this.scene, this.cam); }
   dispose() { this.r.dispose(); this.r.forceContextLoss?.(); }
+}
+
+/* ---------- mensen ---------- */
+const people = {}; let skin; export const loading = new Set(); let base = '/assets/3d/', ver = ''; export const setAssets = (b, v) => { base = b; ver = v ? '?v=' + v : ''; };
+const wait = (p) => { loading.add(p); p.finally(() => loading.delete(p)).catch(() => {}); return p; };
+function skinMat() {
+  if (!skin) skin = fetch(base + 'mens.webp' + ver).then((r) => r.blob()).then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })).then((im) => { const t = new Texture(im); t.flipY = false; t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return new MeshStandardMaterial({ map: t, roughness: .74, vertexColors: true, alphaTest: .35 }); });
+  return skin;
+}
+const body = (name) => people[name] || (people[name] = fetch(base + name + '.bin' + ver).then((r) => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }).then((u) => {
+  const L = new DataView(u).getUint32(0, true); const h = JSON.parse(new TextDecoder().decode(new Uint8Array(u, 4, L))); let o = 4 + L; const cut = (T, n) => { const a = new T(u, o, n); o += n * T.BYTES_PER_ELEMENT; return a; };
+  const pos = cut(Int16Array, h.n * 3); o += (4 - o % 4) % 4; const uv = cut(Uint16Array, h.n * 2), idx = cut(Uint16Array, h.i), nor = cut(Int8Array, h.n * 3), ao = cut(Uint8Array, h.n); const c = new Uint8Array(h.n * 4); for (let k = 0; k < h.n; k++) { c[k * 4] = c[k * 4 + 1] = c[k * 4 + 2] = ao[k]; c[k * 4 + 3] = 255; }
+  const n4 = new Int8Array(h.n * 4); for (let k = 0; k < h.n; k++) { n4[k * 4] = nor[k * 3]; n4[k * 4 + 1] = nor[k * 3 + 1]; n4[k * 4 + 2] = nor[k * 3 + 2]; }
+  const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(pos, 3, true)); g.setAttribute('normal', new BufferAttribute(n4, 4, true)); g.setAttribute('uv', new BufferAttribute(uv, 2, true)); g.setAttribute('color', new BufferAttribute(c, 4, true)); g.setIndex(new BufferAttribute(idx, 1)); return { g, h };
+}));
+/** Persoon van 1,80 m, gezicht naar +x. Verschijnt zodra het model binnen is; mount() wacht daarop. */
+export function human(name = 'vakman') {
+  const g = new Group(); g.H = 1.8; g.tip = null;
+  wait(Promise.all([body(name), skinMat()]).then(([b, m]) => { const o = sh(new Mesh(b.g, m)); o.scale.setScalar(b.h.s); g.add(o); g.tip = b.h.tip; }));
+  return g;
 }

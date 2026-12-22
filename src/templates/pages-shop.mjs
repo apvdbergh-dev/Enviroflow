@@ -55,7 +55,7 @@ export function home(ctx) {
   const reel = categories.filter((c) => c.imageSrc);
 
   const body = `
-<section class="scene scene--pin film on-dark" aria-labelledby="h-hero" data-scene="${esc(JSON.stringify({ kind: 'home', spec: { label: [genTray.specs.capaciteit, genDim] } }))}" data-first style="--len:620">
+<section class="scene scene--pin film on-dark" aria-labelledby="h-hero" data-scene="${esc(JSON.stringify({ kind: 'home', from: 0, spec: { label: [genTray.specs.capaciteit, genDim] } }))}" data-first style="--len:620">
   <div class="scene__pin">
     <picture class="scene__poster"><source media="(max-width: 959px)" srcset="${poster('home-m')}" width="780" height="1400"><img src="${poster('home')}" alt="${T('Aggregaat waaruit een druppel olie valt, boven een flexibele lekbak', 'Generator leaking a drop of oil, above a flexible spill tray')}" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
     <canvas class="scene__cv" aria-hidden="true"></canvas>
@@ -79,7 +79,7 @@ export function home(ctx) {
     <a class="scene__skip" href="#maatkiezer">${T('Direct naar de lekbakken', 'Straight to the spill trays')}</a>
   </div>
 </section>
-<section class="ticker" aria-label="${T('Waarom EnviroFlow', 'Why EnviroFlow')}"><div class="strap" aria-hidden="true"></div><ul>${(isEn() ? ['Business specialist in liquid storage and containment', 'Delivery throughout the Netherlands', '7-year factory warranty on EVA', 'Custom-made possible', 'Order online', 'Personal advice'] : ['Zakelijke specialist in vloeistofopslag en opvang', 'Levering in heel Nederland', '7 jaar fabrieksgarantie op EVA', 'Maatwerk mogelijk', 'Online bestellen', 'Persoonlijk advies']).map((x) => `<li>${x}</li>`).join('')}</ul><div class="strap" aria-hidden="true"></div></section>
+<section class="ticker" aria-label="${T('Waarom EnviroFlow', 'Why EnviroFlow')}"><div class="strap" aria-hidden="true"></div><div class="ticker__run">${[0, 1].map((k) => `<ul${k ? ' aria-hidden="true"' : ''}>${(isEn() ? ['Business specialist in liquid storage and containment', 'Delivery throughout the Netherlands', '7-year factory warranty on EVA', 'Custom-made possible', 'Order online', 'Personal advice'] : ['Zakelijke specialist in vloeistofopslag en opvang', 'Levering in heel Nederland', '7 jaar fabrieksgarantie op EVA', 'Maatwerk mogelijk', 'Online bestellen', 'Persoonlijk advies']).map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div><div class="strap" aria-hidden="true"></div></section>
 
 ${fitTool(ctx, { title: T('Welke lekbak past onder uw opslag?', 'Which spill tray fits under your storage?'), intro: T(`Kies wat u erin zet. U ziet de bak op ware schaal, met de prijs erbij. Meer weten over de 110%-regel? <a href="/lekbak-berekenen/">Bereken uw lekbak</a>.`, `Choose what you will put in it. You see the tray to scale, with its price. Want to know more about the 110% rule? <a href="/lekbak-berekenen/">Calculate your spill tray</a>.`) })}
 
@@ -87,7 +87,7 @@ ${fitTool(ctx, { title: T('Welke lekbak past onder uw opslag?', 'Which spill tra
   <div class="reel__pin">
     <div class="container reel__head"><h2 id="h-groups">${T('Opvangen, opslaan, beschermen', 'Contain, store, protect')}</h2><p>${T('Het hele assortiment. Online te bestellen of op aanvraag, altijd met advies.', 'The full range. Order online or on request, always with advice.')}</p></div>
     <ul class="reel__track">
-      ${groups.map((g) => `<li class="reel__item"><a class="reel__intro" href="${urls.group(g)}">${icon({ opvang: 'tray', tanks: 'tank', mobiel: 'wave', overig: 'grid' }[g.id] || 'grid')}<strong>${esc(g.name)}</strong><span>${esc(g.short)}</span></a></li>${reel.filter((c) => c.group === g.id).map((c) => `<li class="reel__item"><a class="reel__card" href="${urls.category(c)}">${media({ src: c.imageSrc, alt: c.image }, '4-3', false, CARD_SIZES)}<span class="reel__body"><strong>${esc(c.name)}</strong><span>${esc(c.short)}</span>${icon('arrow')}</span></a></li>`).join('')}`).join('')}
+      ${groups.map((g) => `<li class="reel__item reel__item--sign"><a class="reel__sign" href="${urls.group(g)}">${icon({ opvang: 'tray', tanks: 'tank', mobiel: 'wave', overig: 'grid' }[g.id] || 'grid')}<span><strong>${esc(g.name)}</strong>${esc(g.short)}</span><em>${T(`${reel.filter((c) => c.group === g.id).length} soorten`, `${reel.filter((c) => c.group === g.id).length} types`)}</em></a></li>${reel.filter((c) => c.group === g.id).map((c) => `<li class="reel__item"><a class="reel__card" href="${urls.category(c)}">${media({ src: c.imageSrc, alt: c.image }, '4-3', false, CARD_SIZES)}<span class="reel__body"><strong>${esc(c.name)}</strong><span>${esc(c.short)}</span>${icon('arrow')}</span></a></li>`).join('')}`).join('')}
     </ul>
   </div>
 </section>

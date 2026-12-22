@@ -1,0 +1,4 @@
+Mensfiguren (vakman, spuiter, pak, pak-spuiter) en mens.webp
+Gemaakt met MakeHuman / MPFB in Blender. Lichaam, kleding en texturen uit de MakeHuman-basisbestanden zijn vrijgegeven onder CC0
+(publiek domein): vrij te gebruiken, ook zakelijk, zonder naamsvermelding. Zie http://www.makehumancommunity.org
+De figuren stellen geen bestaande personen voor. Klembord, spuitlans, helm en rugtank zijn zelf gemodelleerd.

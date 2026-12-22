@@ -1,5 +1,7 @@
 // Modellen op ware grootte, opgebouwd uit eenvoudige vormen.
 import * as K from './kit.js';
+import { alloy, cab, car } from './vehicles.js';
+export { car };
 const { Group, Mesh, BoxGeometry, CylinderGeometry, TorusGeometry, SphereGeometry, RoundedBoxGeometry, PlaneGeometry, LatheGeometry, Vector2, Shape, ExtrudeGeometry, CatmullRomCurve3, TubeGeometry, Vector3, mat, box, cyl, at, grp, merged, sh, C, lerp, clamp, outCubic, smooth, steel, darkSteel, fabric } = K;
 
 const bolt = (r = .012, h = .014) => new CylinderGeometry(r, r, h, 6);
@@ -114,18 +116,10 @@ export function rack(l = 2.3, d = .95) {
 /* ================= VOERTUIGEN ================= */
 const tyre = () => mat(0x15181a, { roughness: .85 });
 function wheel(r = .5, w = .3) { const g = grp(at(cyl(r, r, w, tyre(), 32), 0, 0, 0, Math.PI / 2, 0, 0), at(cyl(r * .56, r * .56, w + .012, mat(0xaeb5b3, { metalness: .7, roughness: .4 }), 28), 0, 0, 0, Math.PI / 2, 0, 0), at(cyl(r * .2, r * .2, w + .05, darkSteel(), 16), 0, 0, 0, Math.PI / 2, 0, 0)); return g; }
-function cabTruck(color) {
-  const g = new Group(); const b = mat(color, { roughness: .3, physical: true, clearcoat: .8 }), gl = mat(0x0b1518, { roughness: .08, metalness: .3 }), dk = mat(0x1d2223, { roughness: .6 });
-  const s = new Shape(); s.moveTo(-1.1, .75); s.lineTo(1.05, .75); s.lineTo(1.1, 1.65); s.quadraticCurveTo(1.04, 2.5, .8, 3.02); s.quadraticCurveTo(.72, 3.18, .45, 3.2); s.lineTo(-1.1, 3.2); s.closePath();
-  const geo = new ExtrudeGeometry(s, { depth: 2.3, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3 }); geo.translate(0, 0, -1.15); g.add(sh(new Mesh(geo, b)));
-  const ws = at(box(.05, .86, 2.02, gl, .02), .985, 2.28, 0, 0, 0, .23); g.add(ws); for (const z of [1.2, -1.2]) g.add(at(box(.85, .68, .04, gl, .02), .36, 2.25, z), at(box(.16, .42, .1, dk, .03), 1.12, 2.35, z * 1.15));
-  g.add(at(box(.12, .62, 2, dk, .03), 1.08, 1.32, 0), at(box(.2, .34, 2.42, dk, .05), 1.05, .72, 0)); for (const z of [.88, -.88]) g.add(at(box(.06, .16, .4, mat(0xfff7dd, { emissive: 0xffe9a8, emissiveIntensity: .7 }), .03), 1.13, .98, z));
-  return g;
-}
 /** Tankwagen (kind 'tank') of vrachtwagen met zeil (kind 'truck'); L = totale lengte. */
 export function lorry({ L = 8.6, kind = 'tank', color = C.green } = {}) {
   const g = new Group(); const dk = mat(0x222829, { roughness: .6 }); const long = L > 11;
-  g.add(at(cabTruck(color), L / 2 - 1.2, 0, 0)); g.add(at(box(L - 1.6, .22, .9, dk, .02), -.8, .95, 0));
+  g.add(at(cab(color), L / 2 - 1.2, 0, 0)); g.add(at(box(L - 1.6, .22, .9, dk, .02), -.8, .95, 0));
   const bl = L - 2.75, bx = -L / 2 + bl / 2 + .05;
   if (kind === 'tank') {
     const sk = mat(0xdfe4e1, { metalness: .55, roughness: .22, physical: true, clearcoat: .5 }); const t = sh(new Mesh(new K.CapsuleGeometry(1.08, bl - 1.3, 14, 44), sk)); t.scale.set(1, 1, 1.1); g.add(at(t, bx, 2.18, 0, 0, 0, Math.PI / 2));
@@ -135,22 +129,8 @@ export function lorry({ L = 8.6, kind = 'tank', color = C.green } = {}) {
     const c = grp(box(bl, 2.65, 2.48, mat(C.yellow, { roughness: .55, bumpMap: K.wrinkleTex(), bumpScale: 1 }), .05), at(box(bl + .04, .09, 2.52, dk, .02), 0, 1.33, 0), at(box(bl + .04, .12, 2.52, dk, .02), 0, -1.33, 0)); const n = Math.round(bl / .8); c.add(merged(Array.from({ length: n }, (_, i) => [new BoxGeometry(.04, 2.55, 2.5), -bl / 2 + .3 + i * (bl - .6) / (n - 1), 0, 0]), mat(0xd29f05, { roughness: .6 }))); g.add(at(c, bx, 2.62, 0));
   }
   const ax = long ? [L / 2 - 1.45, L / 2 - 4.6, -L / 2 + 1.1, -L / 2 + 2.35, -L / 2 + 3.6] : [L / 2 - 1.45, -L / 2 + 1.1, -L / 2 + 2.35];
-  for (const x of ax) for (const z of [1.08, -1.08]) g.add(at(wheel(.5, .34), x, .5, z));
+  for (const x of ax) for (const z of [1.08, -1.08]) g.add(at(alloy(.5, .34, 8), x, .5, z));
   g.H = 3.5; g.L = L; return g;
-}
-/** Personenauto / bestelbus (van) uit een zijaanzicht. */
-export function car({ van = false, color = 0xe9ece7 } = {}) {
-  const g = new Group(); const L = van ? 5 : 4.5, W = van ? 1.95 : 1.8; const b = mat(color, { roughness: .24, physical: true, clearcoat: 1 }), gl = mat(0x0c1417, { roughness: .06, metalness: .4 }), dk = mat(0x1b1f20, { roughness: .6 });
-  const prof = van ? [[-2.45, .42], [-2.48, 2.0], [-2.38, 2.26], [.7, 2.3], [1.25, 2.12], [1.85, 1.34], [2.38, 1.12], [2.5, .78], [2.46, .42]] : [[-2.2, .4], [-2.24, .9], [-2.02, 1.02], [-1.55, 1.08], [-1.02, 1.42], [-.3, 1.5], [.42, 1.42], [1.12, 1.02], [1.95, .86], [2.2, .68], [2.2, .4]];
-  const s = new Shape(); s.moveTo(...prof[0]); s.splineThru(prof.slice(1, -1).map((q) => new Vector2(...q))); s.lineTo(...prof[prof.length - 1]); s.closePath();
-  const geo = new ExtrudeGeometry(s, { depth: W - .24, bevelEnabled: true, bevelSize: .1, bevelThickness: .12, bevelSegments: 5, curveSegments: 40 }); geo.translate(0, 0, -(W - .24) / 2); const po = geo.attributes.position; const y0 = van ? 1.2 : .95, yt = van ? 2.3 : 1.5; for (let i = 0; i < po.count; i++) { const k = clamp((po.getY(i) - y0) / (yt - y0)); po.setZ(i, po.getZ(i) * (1 - k * (van ? .08 : .2))); } geo.computeVertexNormals(); g.add(sh(new Mesh(geo, b)));
-  const win = (pts, z) => { const q = new Shape(pts.map((v) => new Vector2(...v))); const e = new ExtrudeGeometry(q, { depth: .02, bevelEnabled: false }); const m = sh(new Mesh(e, gl), false, false); m.position.z = z; m.rotation.x = Math.sign(z) * -(van ? .07 : .28); return m; };
-  if (van) for (const z of [W / 2 - .035, -W / 2 + .015]) g.add(at(win([[.35, 1.38], [1.62, 1.38], [1.1, 2.02], [.35, 2.06]], z), 0, 0, z)); else for (const z of [1, -1]) { const m = win([[-1.3, 0], [.86, 0], [.36, .32], [-.3, .4], [-.92, .33]], z); m.position.set(0, 1.04, z > 0 ? W / 2 - .05 : -W / 2 + .035); g.add(m); }
-  g.add(van ? at(box(.03, .82, W * .78, gl, .01), 1.62, 1.72, 0, 0, 0, .7) : at(box(.03, .74, W * .72, gl, .01), .84, 1.23, 0, 0, 0, 1.05));
-  if (!van) g.add(at(box(.03, .66, W * .7, gl, .01), -1.36, 1.26, 0, 0, 0, -.98));
-  g.add(at(box(L * .93, .2, W * .96, dk, .06), 0, .4, 0)); const X = L / 2 - .92; for (const x of [X, -X]) for (const z of [W / 2 - .1, -W / 2 + .1]) { g.add(at(cyl(.41, .41, .24, mat(0x070909), 28), x, .37, z * .985, Math.PI / 2, 0, 0), at(wheel(.34, .23), x, .34, z + Math.sign(z) * .035)); }
-  for (const z of [W * .36, -W * .36]) g.add(at(box(.08, .11, .34, mat(0xffffff, { emissive: 0xfff3cc, emissiveIntensity: .8 }), .03), L / 2 - (van ? .06 : .09), van ? .92 : .7, z), at(box(.06, .12, .3, mat(0xa51212, { emissive: 0x770000, emissiveIntensity: .5 }), .02), -L / 2 + (van ? 0 : .0), van ? 1.05 : .82, z));
-  g.H = van ? 2.3 : 1.5; g.L = L; return g;
 }
 export function motorcycle() {
   const g = new Group(); const st = steel(), dk = mat(0x1a1d1e, { roughness: .5 }), pa = mat(C.green, { roughness: .2, physical: true, clearcoat: 1 }), se = mat(0x0f1112, { roughness: .8 });
@@ -162,11 +142,8 @@ export function motorcycle() {
   g.add(pipe([[.24, .5, .12], [.3, .25, .15], [0, .2, .17], [-.5, .27, .19], [-.85, .36, .2]], .03, st), at(cyl(.045, .04, .36, st), -.72, .33, .195, 0, 0, Math.PI / 2 - .2)); g.H = 1.1; g.L = 2.1; return g;
 }
 /** Persoon van 1,80 m, als schaalfiguur. */
-export function person(color = C.yellow, h = 1.8) {
-  const g = new Group(); const b = mat(color, { roughness: .6 }), d = mat(0x21302b, { roughness: .7 }), s = mat(0xd9a37e, { roughness: .7 }); const k = h / 1.8; const J = (r, l, m) => sh(new Mesh(new K.CapsuleGeometry(r, l, 8, 18), m));
-  g.add(at(J(.075, .66, d), 0, .44, .1), at(J(.075, .66, d), 0, .44, -.1), at(J(.165, .36, b), 0, 1.16, 0), at(J(.055, .48, b), .03, 1.12, .24, .13, 0, .1), at(J(.055, .48, b), .03, 1.12, -.24, -.13, 0, .1), at(box(.35, .035, .37, mat(0xe9eee9, { roughness: .4 }), .012), 0, 1.12, 0)); const hd = sh(new Mesh(new SphereGeometry(.115, 28, 20), s)); g.add(at(hd, 0, 1.6, 0)); const hm = sh(new Mesh(new SphereGeometry(.135, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(C.white, { roughness: .35 }))); g.add(at(hm, 0, 1.635, 0), at(cyl(.155, .155, .012, mat(C.white, { roughness: .35 }), 28), .02, 1.636, 0));
-  g.scale.setScalar(k); g.H = h; return g;
-}
+/** vakman (klembord), spuiter (lans), pak (beschermend pak) of pak-spuiter */
+export const person = (name) => K.human(name);
 
 /* ================= FLEXIBELE TANK (kussen) ================= */
 /** Kussenvormige tank. set(l, w, h) past maat en vulhoogte aan. */

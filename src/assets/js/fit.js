@@ -3,7 +3,7 @@
   'use strict';
   var EF = window.EF; var root = document.documentElement; var box = document.querySelector('[data-fit]'); var N = new Intl.NumberFormat(EF.locale);
   if (box) {
-    var items = JSON.parse(box.querySelector('[data-fit-data]').textContent); var stage = box.querySelector('[data-fit-stage]'); var cv = stage.querySelector('canvas'); var api = null, cur = null, seen = false, running = false, drag = 0;
+    var items = JSON.parse(box.querySelector('[data-fit-data]').textContent); var stage = box.querySelector('[data-fit-stage]'); var cv = stage.querySelector('canvas'); var api = null, cur = null, seen = false, drag = 0;
     var q = function (s) { return box.querySelector(s); }; var val = function (n) { return q('input[name="fit-' + n + '"]:checked').value; };
     var spec = function (x) { return { l: x.l, w: x.w, h: x.h, cap: x.cap, mat: x.mat, load: x.load, n: x.n || 1, label: x.label }; };
     var paint = function (animate) {
@@ -16,23 +16,20 @@
       var cap = q('[data-fit-cap]'); var from = parseInt(cap.textContent.replace(/\D/g, ''), 10) || 0; var t0 = performance.now(); var unit = EF.L(' liter', ' litres');
       if (!animate || root.classList.contains('v3d') === false) cap.textContent = N.format(x.cap) + unit;
       else (function tick(now) { var k = Math.min(1, (now - t0) / 700); k = 1 - Math.pow(1 - k, 3); if (cur !== x) return; cap.textContent = N.format(Math.round(from + (x.cap - from) * k)) + unit; if (k < 1) requestAnimationFrame(tick); })(t0);
-      if (api) { api.scene.set(spec(x)); run(); }
+      if (api) api.set(spec(x));
     };
     box.addEventListener('change', function (e) { if (e.target.name && e.target.name.indexOf('fit-') === 0) paint(true); });
-    var last = 0; var frame = function (now) { if (!seen || !api || document.hidden) { running = false; return; } var gap = now - last; last = now; api.scene.drag = drag; api.resize(); api.draw(1, now / 1000); api.pace(gap); requestAnimationFrame(frame); };
-    var run = function () { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
     paint(false);
     if (root.classList.contains('v3d') && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) run(); }).observe(stage);
-      var io = new IntersectionObserver(function (es) { if (!es.some(function (e) { return e.isIntersecting; })) return; io.disconnect();
-        EF.load3d().then(function (E) { api = E.mount(cv, 'picker', {}); if (!api) return; api.resize(); api.scene.set(spec(cur)); api.draw(1, performance.now() / 1000); stage.classList.add('is-live'); run(); }).catch(function () {}); }, { rootMargin: '60% 0px' });
-      var arm = function () { ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, arm); }); io.observe(stage); }; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, { passive: true }); }); if (window.scrollY > 10) arm();
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (api) api.see(seen); }).observe(stage);
+      var begin = function () { if (begin.d) return; begin.d = true; api = EF.stage(cv, 'picker', spec(cur), { goal: 1 }, function (m) { if (m.t === 'live') { stage.classList.add('is-live'); api.see(seen); } else if (m.t === 'lost' || m.t === 'fail') stage.classList.remove('is-live'); }); };
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); begin(); } }, { rootMargin: '300% 0px' });
+      var arm = function () { if (arm.d) return; arm.d = true; io.observe(stage); }; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, { passive: true, once: true }); }); addEventListener('load', function () { setTimeout(arm, 1200); });
       // draaien met de muis of vinger
       var x0 = null, d0 = 0; stage.style.cursor = 'grab';
       stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; d0 = drag; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
-      stage.addEventListener('pointermove', function (e) { if (x0 !== null) drag = d0 - (e.clientX - x0) * .008; });
+      stage.addEventListener('pointermove', function (e) { if (x0 !== null) { drag = d0 - (e.clientX - x0) * .008; if (api) api.drag(drag); } });
       ['pointerup', 'pointercancel'].forEach(function (ev) { stage.addEventListener(ev, function () { x0 = null; stage.style.cursor = 'grab'; }); });
-      document.addEventListener('visibilitychange', run);
     }
     EF.fitShow = function (key, use) { var u = q('input[name="fit-use"][value="' + use + '"]'), s = q('input[name="fit-size"][value="' + key + '"]'); if (u && s) { u.checked = true; s.checked = true; paint(true); } };
   }

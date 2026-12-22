@@ -355,77 +355,98 @@
     d.animate(fr, { duration: 760, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = function () { d.remove(); };
   };
 
-  /* 3D-scènes: het scrollen bepaalt de voortgang (0..1). Alleen wat in beeld is wordt getekend. */
-  var three; EF.load3d = function () { if (!three) three = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/assets/js/scene.js?v=' + EF.v; s.onload = function () { ok(window.EFScene); }; s.onerror = no; document.head.appendChild(s); }); return three; };
+  /* 3D-scènes. Laden, opbouwen en tekenen gebeurt in een aparte rekendraad (worker), zodat de pagina altijd soepel blijft scrollen.
+     De pagina geeft alleen door hoe ver er gescrold is. Kan de browser dat niet, dan tekent de pagina zelf. */
+  var sceneUrl = '/assets/js/scene.js?v=' + EF.v; var FULL = !!window.EF3D_FULL;
+  var threeP; var onPage = function () { if (!threeP) threeP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = sceneUrl; s.onload = function () { ok(window.EFScene); }; s.onerror = no; document.head.appendChild(s); }); return threeP; };
+  var canWorker = function () { if (canWorker.v === undefined) { try { canWorker.v = !!(window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen && new OffscreenCanvas(1, 1).getContext('webgl2')) && !/[?&]nowork/.test(location.search); } catch (e) { canWorker.v = false; } } return canWorker.v; };
+  /** Start een scène op een canvas. on(bericht) krijgt 'live', 'row', 'pins', 'lost' en 'fail'. */
+  EF.stage = function (cv, kind, spec, o, on) {
+    var base = { kind: kind, spec: spec || {}, w: cv.clientWidth, h: cv.clientHeight, ratio: window.devicePixelRatio || 1, small: Math.min(innerWidth, innerHeight) < 700, first: !!o.first, goal: o.goal || 0, from: o.from, pins: o.pins || [], assets: '/assets/3d/', ver: EF.v, font: '/assets/fonts/archivo-latin-wdth.woff2', full: FULL };
+    var call, q = [];
+    if (canWorker()) {
+      var w = new Worker(sceneUrl); var off = cv.transferControlToOffscreen(); base.canvas = off; w.onmessage = function (e) { on(e.data); }; w.onerror = function (e) { on({ t: 'fail', why: e.message }); }; w.postMessage({ t: 'play', o: base }, [off]); call = function (t, a) { w.postMessage({ t: t, a: a }); };
+    } else { var P = null; call = function (t, a) { if (P) P[t].apply(P, a); else q.push([t, a]); }; onPage().then(function (E) { base.canvas = cv; base.send = on; return E.play(base); }).then(function (p) { P = p; q.forEach(function (x) { P[x[0]].apply(P, x[1]); }); }).catch(function (e) { on({ t: 'fail', why: String(e) }); }); }
+    if (window.ResizeObserver) new ResizeObserver(function () { if (cv.clientWidth) call('size', [cv.clientWidth, cv.clientHeight, window.devicePixelRatio || 1]); }).observe(cv);
+    var hid = function () { if (last !== undefined) call('see', [last && !document.hidden]); }; var last; document.addEventListener('visibilitychange', hid);
+    return { goal: function (p) { call('goal', [p]); }, see: function (v) { if (v !== last) { last = v; hid(); } }, set: function (s) { call('set', [s]); }, drag: function (d) { call('drag', [d]); }, call: call };
+  };
   EF.no3d = function () { if (!root.classList.contains('v3d')) return; var y = document.elementFromPoint(innerWidth / 2, innerHeight / 2); root.classList.remove('v3d'); if (y && y.closest('.scene')) y.closest('.scene').scrollIntoView(); };
-  var headerH = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64; };
+  var hh = 0; var headerH = function () { return hh || (hh = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64); };
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var actors = [];
   document.querySelectorAll('[data-scene]').forEach(function (el) {
     var cfg = JSON.parse(el.getAttribute('data-scene'));
-    var a = { el: el, cfg: cfg, cv: el.querySelector('canvas'), box: el.querySelector('.scene__pin'), first: el.hasAttribute('data-first'), cur: 0, seen: false, near: false, api: null,
-      steps: Array.prototype.map.call(el.querySelectorAll('[data-from]'), function (s) { return { el: s, a: parseFloat(s.getAttribute('data-from')), b: parseFloat(s.getAttribute('data-to')) }; }),
+    var a = { el: el, cfg: cfg, cv: el.querySelector('canvas'), box: el.querySelector('.scene__pin'), first: el.hasAttribute('data-first'), cur: 0, sent: -1, seen: false, near: false, api: null,
+      steps: Array.prototype.map.call(el.querySelectorAll('[data-from]'), function (s) { return { el: s, a: parseFloat(s.getAttribute('data-from')), b: parseFloat(s.getAttribute('data-to')), word: s.classList.contains('film__word') }; }),
       pins: Array.prototype.slice.call(el.querySelectorAll('[data-pin]')), rail: el.querySelector('.scene__steps'), read: el.querySelector('[data-readout]') };
-    a.goal = function () {
-      if (cfg.head !== undefined) return cfg.head + (1 - cfg.head) * clamp01(window.scrollY / Math.max(320, innerHeight * .7));
-      var r = el.getBoundingClientRect(); var h = a.box.offsetHeight; return clamp01((headerH() - r.top) / Math.max(1, r.height - h));
-    };
-    actors.push(a);
+    // plaats en hoogte één keer meten; tijdens het scrollen hoeft de browser dan niets uit te rekenen
+    a.measure = function () { if (!a.box) return; var r = el.getBoundingClientRect(); a.top = r.top + window.scrollY; a.run = Math.max(1, r.height - a.box.offsetHeight); a.wide = a.cv.clientWidth; };
+    a.goal = function () { return cfg.head !== undefined ? cfg.head + (1 - cfg.head) * clamp01(window.scrollY / Math.max(320, innerHeight * .7)) : clamp01((window.scrollY + headerH() - a.top) / a.run); };
+    a.measure(); actors.push(a);
   });
+  var remeasure = function () { hh = 0; actors.forEach(function (a) { a.measure(); }); run(); };
   function paintText(a, p) {
-    a.steps.forEach(function (s) { var on = p >= s.a && p <= s.b; if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (s.el.classList.contains('film__word')) s.el.style.setProperty('--t', ((p - s.a) / (s.b - s.a)).toFixed(4)); });
+    a.steps.forEach(function (s) { var on = p >= s.a && p <= s.b; if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (s.word && p > s.a - .05 && p < s.b + .05) s.el.style.transform = 'translate3d(0,' + (((.5 - (p - s.a) / (s.b - s.a)) * 1.7 * innerHeight) - s.el.offsetHeight / 2).toFixed(1) + 'px,0)'; });
     if (a.rail && a.steps.length) { a.rail.style.setProperty('--p', p.toFixed(3)); if (!a.steps.some(function (s) { return s.on; })) { var best = a.steps.filter(function (s) { return p > s.b; }).pop() || a.steps[0]; best.on = true; best.el.classList.add('is-on'); best.el.classList.remove('is-past'); best.past = undefined; } }
   }
-  var running = false, last = 0;
+  var running = false, lastT = 0;
   function frame(now) {
-    var dt = Math.min(.05, (now - last) / 1000 || .016), gap = now - last; last = now; var any = false;
+    var dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; var busy = false;
     actors.forEach(function (a) {
-      if (!a.seen) return; any = true;
-      var g = a.goal(); a.cur += (g - a.cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - a.cur) < .0004) a.cur = g;
-      if (!a.head) paintText(a, a.cur);
-      if (!a.api || !root.classList.contains('v3d')) return;
-      a.api.resize(); var r = a.api.draw(a.cur, now / 1000); a.api.pace(gap);
-      if (r && a.read && r.row !== undefined && r.row !== a.row && a.cfg.readout) { a.row = r.row; a.read.firstElementChild.textContent = a.cfg.readout[r.row][0]; a.read.lastElementChild.textContent = a.cfg.readout[r.row][1]; }
-      if (a.pins.length && a.cur > .22 && a.cur < .36) a.pins.forEach(function (li) { var q = a.api.pin(+li.getAttribute('data-pin')); if (q) li.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; if (q) li.classList.toggle('is-flip', q[0] > a.cv.clientWidth - 150); });
+      if (!a.seen) return; var g = a.goal(); if (a.api && g !== a.sent) { a.sent = g; a.api.goal(g); }
+      if (g === a.cur && a.drawn) return; a.drawn = true; a.cur += (g - a.cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - a.cur) < .0004) a.cur = g; else busy = true;
+      if (a.cfg.head === undefined) paintText(a, a.cur);
     });
-    if (any && !document.hidden) requestAnimationFrame(frame); else running = false;
+    if (busy && !document.hidden) requestAnimationFrame(frame); else running = false;
   }
-  function run() { if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  function mountActor(a) {
-    if (a.api || a.busy || !root.classList.contains('v3d')) return; a.busy = true;
-    EF.load3d().then(function (E) {
-      a.api = E && E.mount(a.cv, a.cfg.kind, a.cfg.spec, { onlost: function () { a.api = null; a.el.classList.remove('is-live'); } });
-      if (!a.api) { EF.no3d(); return; }
-      a.cur = a.goal(); a.api.resize(); a.api.warm(a.first ? [a.cur, .3, .5, .72, 1] : [a.cur, .6, 1]); a.api.draw(a.cur, performance.now() / 1000);
-      requestAnimationFrame(function () { a.el.classList.add('is-live'); }); run();
-    }).catch(function () { EF.no3d(); });
+  function run() { if (!running && !document.hidden) { running = true; lastT = performance.now(); requestAnimationFrame(frame); } }
+  // Eén voor één klaarzetten, ruim voordat de bezoeker er is.
+  var queue = [], mounting = false, scrolledAt = -999; addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true });
+  function mountNext() {
+    if (mounting || !root.classList.contains('v3d')) return; queue.sort(function (x, y) { return (y.seen - x.seen) || (x.top || 0) - (y.top || 0); }); var a = queue[0]; if (!a) return;
+    // niet opbouwen terwijl iemand scrolt, tenzij de scène al bijna in beeld is
+    var close = a.first || a.seen || Math.abs((a.top || 0) - window.scrollY) < innerHeight * 2; if (!close && performance.now() - scrolledAt < 220) { clearTimeout(mountNext.t); mountNext.t = setTimeout(mountNext, 240); return; }
+    queue.shift(); mounting = true;
+    var done = function () { if (!done.d) { done.d = true; mounting = false; mountNext(); } }; setTimeout(done, 6000);
+    a.api = EF.stage(a.cv, a.cfg.kind, a.cfg.spec, { first: a.first, goal: a.goal ? a.goal() : 0, from: a.cfg.head !== undefined ? a.cfg.head : a.cfg.from, pins: a.pins.map(function (li) { return +li.getAttribute('data-pin'); }) }, function (m) {
+      if (m.t === 'live') { a.el.classList.add('is-live'); a.live = true; a.api.see(a.seen); a.sent = -1; run(); done(); }
+      else if (m.t === 'row' && a.read && a.cfg.readout) { a.read.firstElementChild.textContent = a.cfg.readout[m.row][0]; a.read.lastElementChild.textContent = a.cfg.readout[m.row][1]; }
+      else if (m.t === 'pins') m.at.forEach(function (q, i) { var li = a.pins[i]; li.style.transform = 'translate3d(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px,0)'; li.classList.toggle('is-flip', q[0] > a.wide - 150); });
+      else if (m.t === 'fail') { done(); if (a.cfg.head === undefined) EF.no3d(); }
+      else if (m.t === 'lost') { a.el.classList.remove('is-live'); }
+    });
   }
+  function want(a) { if (a.asked) return; a.asked = true; queue.push(a); mountNext(); }
   if (actors.length && root.classList.contains('v3d') && 'IntersectionObserver' in window) {
-    var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.seen = e.isIntersecting; if (a.seen) { run(); if (a.ready) mountActor(a); } }); });
-    var nearIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var a = actors.filter(function (x) { return x.el === e.target; })[0]; a.near = true; if (a.ready) mountActor(a); }); }, { rootMargin: '120% 0px' });
+    var find = function (el) { return actors.filter(function (x) { return x.el === el; })[0]; };
+    var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = find(e.target); a.seen = e.isIntersecting; if (a.live) a.api.see(a.seen); if (a.seen) { a.drawn = false; run(); if (go.done) want(a); } }); });
+    var nearIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var a = find(e.target); a.near = true; if (go.done) want(a); } }); }, { rootMargin: '300% 0px' });
     actors.forEach(function (a) { seeIO.observe(a.el); nearIO.observe(a.el); });
-    // De pagina eerst: 3D begint zodra de bezoeker iets doet (muis, vinger, scrollen, toets). Het beeld dat er al staat is gelijk aan het eerste
-    // beeld van de scène. Het script wordt rustig vooraf opgehaald, zodat het dan meteen klaarstaat.
-    var go = function () { if (go.done) return; go.done = true; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, go); }); actors.forEach(function (a) { a.ready = true; if (a.near || a.seen) mountActor(a); }); };
+    // Meteen na het laden van de pagina beginnen; op de computer ook de scènes verderop alvast.
+    var go = function () { if (go.done) return; go.done = true; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, go); }); actors.forEach(function (a) { if (a.near || a.seen || (canWorker() && innerWidth > 1000)) want(a); }); };
     ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, go, { passive: true }); });
-    var later = function () { setTimeout(function () { if (three) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = '/assets/js/scene.js?v=' + EF.v; l.setAttribute('fetchpriority', 'low'); document.head.appendChild(l); }, 1500); };
+    // Zonder worker wachten tot de bezoeker iets doet: dan telt het laden niet mee in de start van de pagina.
+    var later = function () { setTimeout(function () { if (canWorker()) go(); }, 250); };
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
     if (window.scrollY > 10) go();
-    document.addEventListener('visibilitychange', run);
+    addEventListener('scroll', run, { passive: true }); addEventListener('resize', remeasure); addEventListener('load', remeasure); document.addEventListener('visibilitychange', run);
+    if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);
     // telefoon gekanteld: te laag voor de scènes, dan gewone tekst met beeld
-    window.matchMedia('(max-height: 480px)').addEventListener('change', function (e) { root.classList.toggle('v3d', !e.matches); run(); });
+    window.matchMedia('(max-height: 480px)').addEventListener('change', function (e) { root.classList.toggle('v3d', !e.matches); remeasure(); });
   } else if (!root.classList.contains('v3d')) { document.querySelectorAll('.scene .is-on').forEach(function (e) { e.classList.remove('is-on'); }); }
 
-  /* Assortiment schuift zijwaarts terwijl u omlaag scrolt (alleen op grote schermen met een muis). */
+  /* Assortiment schuift zijwaarts terwijl u omlaag scrolt (alleen op grote schermen met een muis).
+     Nieuwe browsers doen dit zelf met een scroll-animatie (main.css); dit deel meet alleen de lengte en is de reserve. */
   var reel = document.querySelector('[data-reel]');
   if (reel) {
-    var pin = reel.querySelector('.reel__pin'), track = reel.querySelector('.reel__track'); var travel = 0; var wide = window.matchMedia('(min-width: 960px) and (min-height: 620px) and (hover: hover)');
+    var track = reel.querySelector('.reel__track'), pin = reel.querySelector('.reel__pin'); var travel = 0, reelTop = 0; var wide = window.matchMedia('(min-width: 960px) and (min-height: 620px) and (hover: hover)'); var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
     if (reduceMotion) reel.classList.remove('reel--pin');
-    var measure = function () { travel = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0; reel.style.setProperty('--travel', travel + 'px'); slide(); };
-    var slide = function () { if (!travel || reduceMotion) return; var r = reel.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; reel.style.setProperty('--p', clamp01((headerH() - r.top) / travel).toFixed(5)); };
-    measure(); addEventListener('resize', measure); addEventListener('load', measure); addEventListener('scroll', slide, { passive: true });
+    var slide = function () { if (native || !travel || reduceMotion) return; track.style.transform = 'translate3d(' + (-clamp01((window.scrollY + headerH() - reelTop) / travel) * travel).toFixed(1) + 'px,0,0)'; };
+    var measure = function () { var n = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0; if (n !== travel) { travel = n; reel.style.setProperty('--travel', travel + 'px'); } reelTop = reel.getBoundingClientRect().top + window.scrollY; if (!travel) track.style.transform = ''; slide(); };
+    measure(); addEventListener('resize', measure); addEventListener('load', measure); if (!native) addEventListener('scroll', slide, { passive: true });
     // met de tab-toets: scroll zo dat de kaart in beeld is
-    track.addEventListener('focusin', function (e) { if (!travel || reduceMotion || !e.target.matches(':focus-visible')) return; var li = e.target.closest('li'); pin.scrollLeft = 0; var want = clamp01((li.offsetLeft - innerWidth / 2 + li.offsetWidth / 2) / travel) * travel; window.scrollTo({ top: reel.getBoundingClientRect().top + scrollY - headerH() + want, behavior: 'instant' }); });
+    track.addEventListener('focusin', function (e) { if (!travel || reduceMotion || !e.target.matches(':focus-visible')) return; measure(); var li = e.target.closest('li'); pin.scrollLeft = 0; window.scrollTo({ top: reelTop - headerH() + clamp01((li.offsetLeft - innerWidth / 2 + li.offsetWidth / 2) / travel) * travel, behavior: 'instant' }); });
   }
 
   /* Bestelbalk zodra het bestelblok uit beeld is. */

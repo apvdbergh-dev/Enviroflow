@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { esc, icon } from './ui.mjs';
 import { T } from '../lib/i18n.mjs';
+import { POSE } from '../lib/scene-spec.mjs';
 
 const file = (p) => existsSync(new URL('../assets' + p.replace('/assets', ''), import.meta.url));
 export const poster = (name) => `/assets/img/scenes/${name}.webp`;
@@ -11,7 +12,7 @@ const img = (name, alt, eager) => (file(poster(name)) ? `<img src="${poster(name
 /** Scène die blijft staan terwijl de stappen ernaast meelopen met het scrollen. */
 export function sceneBlock(sc, { id = 'beeld', title, name, alt, len = 340, next = '' }) {
   const pic = img(name, alt);
-  return `<section class="scene scene--pin scene--side scene--${sc.kind}" id="${id}" aria-labelledby="h-${id}" data-scene="${json({ kind: sc.kind, spec: sc.spec, readout: sc.readout })}" style="--len:${len}">
+  return `<section class="scene scene--pin scene--side scene--${sc.kind}" id="${id}" aria-labelledby="h-${id}" data-scene="${json({ kind: sc.kind, spec: sc.spec, readout: sc.readout, from: POSE[sc.kind] })}" style="--len:${len}">
   <div class="scene__pin">
     ${pic.replace('<img ', '<img class="scene__poster" ')}
     <canvas class="scene__cv" aria-hidden="true"></canvas>
