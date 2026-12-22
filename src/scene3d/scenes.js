@@ -4,11 +4,19 @@ import * as M from './models.js';
 const { Group, Vector3, Mesh, clamp, lerp, seg, smooth, track, outCubic, inCubic, outBack, at, grp, box, cyl, mat, berm, liquid, drop, C, rnd, seed, sh, fabric, merged, steel, darkSteel, label } = K;
 
 /* ---------- spetters en waterstralen ---------- */
-/** Spetters met een vaste baan; t = seconden sinds de inslag. */
-function splash(n = 26, color = C.oil, r = .016, spread = .8) {
-  const g = new Group(); const m = K.oilMat(color); const geo = new K.SphereGeometry(1, 14, 10); seed(23);
-  const ps = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + rnd() * .3; const v = (.35 + rnd() * .5) * spread; const o = sh(new Mesh(geo, m), true, false); g.add(o); return { o, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: 1.5 + rnd() * 1.4, s: r * (.5 + rnd() * .9) }; });
-  g.set = (x, y, z, t) => { g.visible = t > 0 && t < 1; if (!g.visible) return; for (const q of ps) { const yy = q.vy * t - 4.9 * t * t; q.o.visible = yy > -.02; q.o.position.set(x + q.vx * t, y + Math.max(0, yy), z + q.vz * t); q.o.scale.setScalar(q.s * (1 - t * .35)); } };
+/** Inslag: een kroon van olie met druppels aan de punten, daarna een zuiltje in het midden. t = seconden sinds de inslag; elk moment is een kloppend beeld. */
+function splash(color = C.oil, size = 1) {
+  const g = new Group(); const m = K.oilMat(color, { side: K.DoubleSide }); const NA = 96, NV = 10, FI = 13; seed(23); const amp = Array.from({ length: FI }, () => .55 + rnd() * .75), off = Array.from({ length: FI }, () => (rnd() - .5) * .3);
+  const geo = new K.PlaneGeometry(1, 1, NA, NV); const crown = sh(new Mesh(geo, m), true, false); g.add(crown); const po = geo.attributes.position; const tip = (i) => (i + off[i]) / FI * Math.PI * 2;
+  const finger = (a) => { let s = 0; for (let i = 0; i < FI; i++) { let d = Math.abs(a - tip(i)) % (Math.PI * 2); if (d > Math.PI) d = Math.PI * 2 - d; s = Math.max(s, amp[i] * Math.exp(-d * d * 190)); } return s; }; const fg = Array.from({ length: NA + 1 }, (_, i) => finger(i / NA * Math.PI * 2));
+  const ball = new K.SphereGeometry(1, 16, 12); const drops = amp.map((s, i) => { const o = sh(new Mesh(ball, m), true, false); g.add(o); return { o, a: tip(i), s, late: rnd() * .05 }; });
+  const jp = Array.from({ length: 13 }, (_, i) => new K.Vector2(.001 + .001 * i, i / 12)); const jet = sh(new Mesh(new K.LatheGeometry(jp, 24), m), true, false); g.add(jet); const jb = jet.geometry.attributes.position; const bead = sh(new Mesh(ball, m), true, false); g.add(bead);
+  g.set = (x, y, z, t) => {
+    g.visible = t > 0 && t < .95; if (!g.visible) return; g.position.set(x, y, z); g.scale.setScalar(size); const T = .4, k = t / T; crown.visible = k < 1;
+    if (crown.visible) { const H = .115 * Math.sin(Math.min(1, Math.pow(k, .62)) * Math.PI), r0 = .035 + .1 * Math.sqrt(k), fl = .05 * Math.sqrt(k); let n = 0; for (let j = 0; j <= NV; j++) { const v = 1 - j / NV; for (let i = 0; i <= NA; i++, n++) { const a = i / NA * Math.PI * 2, f = fg[i] * v * v; const r = r0 + fl * Math.pow(v, 1.6) * (1 + f * .5) + (1 - v) * (1 - v) * .03, h = H * v * (.72 + f * .75) - .004; po.setXYZ(n, Math.cos(a) * r, h, Math.sin(a) * r); } } po.needsUpdate = true; geo.computeVertexNormals(); }
+    for (const q of drops) { const s0 = .1 + q.late, tt = t - s0; const vy = .75 + q.s * .5; const yy = .085 + vy * tt - 4.9 * tt * tt; q.o.visible = tt > 0 && yy > -.01; if (q.o.visible) { const r = .1 + (.32 + q.s * .16) * tt; q.o.position.set(Math.cos(q.a) * r, yy, Math.sin(q.a) * r); const e = .0065 + q.s * .0055; q.o.scale.set(e, e * (1 + .35 * Math.abs(vy - 9.8 * tt) * .5), e); } }
+    const u = (t - .3) / .55, on = u > 0 && u < 1; jet.visible = on; bead.visible = on; if (on) { const h = .16 * Math.sin(Math.PI * Math.pow(u, .8)), w = .016 * (1 - u * .5); for (let i = 0; i < jb.count; i++) { const row = i % 13, v = row / 12, a = Math.floor(i / 13) / 24 * Math.PI * 2; const r = row === 12 ? .0001 : w * (.42 + .9 * Math.pow(1 - v, 3) + .5 * Math.pow(v, 6)); jb.setXYZ(i, Math.cos(a) * r, v * h - .004, Math.sin(a) * r); } jb.needsUpdate = true; jet.geometry.computeVertexNormals(); const b = .0155 * (1 - u * .25); bead.scale.setScalar(b); bead.position.set(0, h + b * .7 + Math.max(0, u - .35) * .03, 0); }
+  };
   return g;
 }
 /** Druppelreeks onder een lekpunt, gestuurd door de tijd. from → vloeistofhoogte y. */
@@ -20,11 +28,11 @@ function dripper(x, y0, z, color, r = .032, n = 2) {
 
 /* ================= HOMEPAGE: aggregaat → druppel → lekbak ================= */
 export function home(S, spec) {
-  const L = 2.91, W = 1.5, H = .35, TOP = 9.2, R = .042;
+  const L = 2.91, W = 1.5, H = .35, TOP = 9.2, R = .031;
   const gen = M.generator({}); S.scene.add(gen);
   const tray = berm({ l: L, w: W, h: H, text: spec.label || ['1.451 liter', '2,91 × 1,50 m'] }); S.scene.add(tray);
-  const lq = liquid(L - .04, W - .04, C.oil, { segs: 130 }); S.scene.add(lq);
-  const d = drop(R); S.scene.add(d); const sp = splash(30, C.oil, .017, .9); S.scene.add(sp);
+  const lq = liquid(L - .04, W - .04, C.oil, { segs: 130, wall: H }); S.scene.add(lq);
+  const d = drop(R); S.scene.add(d); const sp = splash(C.oil, 1.25); S.scene.add(sp);
   // meetlat in de diepte: maakt de val voelbaar
   const ruler = new Group(); const rm = mat(0x2f7a5c, { roughness: .8 }); const ticks = []; for (let i = 0; i <= 90; i++) { const big = i % 10 === 0; ticks.push([new K.BoxGeometry(big ? .22 : i % 5 ? .06 : .12, .006, .006), big ? .11 : i % 5 ? .03 : .06, i * .1, 0]); } const tm = merged(ticks, rm); tm.castShadow = false; ruler.add(tm); ruler.position.set(.24, .3, -.42); S.scene.add(ruler);
   const land = [0, .15]; const F = new Vector3(); const hitP = .672;
@@ -37,7 +45,7 @@ export function home(S, spec) {
       gen.rotation.y = p < .6 ? track([[0, -.5], [.3, -.2], [.42, 0]], p) + (1 - seg(p, .02, .25)) * Math.sin(time * .35) * .1 : 0;
       // druppel hangt onder het oliefilter, laat los en valt
       gen.updateMatrixWorld(true); gen.filter.getWorldPosition(F); const grow = seg(p, .36, .43), fall = seg(p, .44, hitP);
-      const surf = .03; const sx = p < .6 ? F.x : land[0], sz = p < .6 ? F.z : land[1]; const y0 = TOP + .47 + .2 - .095;
+      const surf = .03; const sx = p < .6 ? F.x : land[0], sz = p < .6 ? F.z : land[1]; const y0 = TOP + .47 + .2 - .0835;
       d.visible = p > .355 && p < hitP; const fy = lerp(y0 - R * 1.05, surf + R, Math.pow(fall, 1.55)); d.position.set(lerp(p < .6 ? F.x : land[0], land[0], smooth(fall)), fall > 0 ? fy : y0 - R * grow * 1.05, lerp(p < .6 ? F.z : land[1], land[1], smooth(fall)));
       d.scale.setScalar(.15 + .85 * outCubic(grow)); d.setStretch(p < .44 ? grow * .85 : .85 - .55 * seg(p, .44, .5) + Math.sin(time * 9) * .02 * (1 - fall));
       // inslag en rimpels
@@ -46,13 +54,13 @@ export function home(S, spec) {
       lq.setDrops(rip); lq.u.uTime.value = time; lq.position.y = surf + .012 * seg(p, .68, .9); sp.set(land[0], surf, land[1], t * .62);
       tray.visible = lq.visible = p > .5; ruler.visible = p > .43 && p < .7; tray.setFold(1);
       // camera
-      const Rg = 1.75 + ex * .72; const fd = S.fit(Rg, 30, narrow ? 1.08 : .8, 1.16); const cy = TOP + .68 + ex * .28;
+      const Rg = 1.75 + ex * .72; const fd = S.fit(Rg, 30, narrow ? 1 : .8, 1.16); const cy = TOP + .68 + ex * .28;
       const dive = smooth(seg(p, .33, .425)); const side = narrow ? 0 : .19 * (1 - smooth(seg(p, .1, .34)));
       if (p < .7) {
         const from = [fd * .52, cy + fd * .24, fd * .82]; const cam2 = [d.position.x + .55, d.position.y + .1, d.position.z + (narrow ? 1.25 : 1.05)]; const near = fall > 0 ? 1 : dive;
         const pull = smooth(seg(p, .6, .7)); const hold = [d.position.x + lerp(.55, 1.05, pull), d.position.y + lerp(.1, 1.25, pull), d.position.z + lerp(narrow ? 1.25 : 1.05, narrow ? 2.3 : 1.9, pull)];
         const pos = from.map((v, i) => lerp(v, (fall > 0 ? hold : cam2)[i], near)); const tg = [0, cy - (narrow ? .1 : 0), 0].map((v, i) => lerp(v, [d.position.x, d.position.y + .02 * (1 - pull), d.position.z][i], near));
-        S.look(pos, tg, lerp(30, 34, near), [side * (1 - near) + (narrow ? 0 : .12 * dive * (1 - smooth(seg(p, .45, .56)))), narrow ? .06 + .15 * (1 - smooth(seg(p, .06, .24))) * (1 - near) : 0]); S.setShadow(3.4, 0, p < .6 ? TOP + .5 : .3, 0); S.floor.position.y = p < .55 ? -50 : 0;
+        S.look(pos, tg, lerp(30, 34, near), [side * (1 - near) + (narrow ? 0 : .12 * dive * (1 - smooth(seg(p, .45, .56)))), narrow ? .06 + .175 * (1 - smooth(seg(p, .06, .24))) * (1 - near) : 0]); S.setShadow(3.4, 0, p < .6 ? TOP + .5 : .3, 0); S.floor.position.y = p < .55 ? -50 : 0;
       } else {
         const k = smooth(seg(p, .7, .84)); const Rb = 1.95; const fe = S.fit(Rb, 30, narrow ? 1.16 : .8, 1.12);
         const pos = [lerp(land[0] + 1.05, fe * .5, k), lerp(surf + R + 1.25, fe * .36 + .55, k), lerp(land[1] + (narrow ? 2.3 : 1.9), fe * .82, k)]; const tg = [lerp(land[0], 0, k), lerp(surf + R, .62, k), lerp(land[1], 0, k)];
@@ -84,7 +92,7 @@ function loadFor(s) {
 }
 export function bermScene(S, spec) {
   const s = { h: .35, ...spec }; const { l, w, h } = s; const tray = berm({ l, w, h, material: s.mat, text: s.label }); S.scene.add(tray);
-  const load = loadFor(s); S.scene.add(load); const max = Math.min(h * .93, (s.cap ? s.cap / 1000 / (l * w) : h * .8)); const lq = liquid(l - .035, w - .035, C.oil, { segs: 110 }); S.scene.add(lq);
+  const load = loadFor(s); S.scene.add(load); const max = Math.min(h * .93, (s.cap ? s.cap / 1000 / (l * w) : h * .8)); const lq = liquid(l - .035, w - .035, C.oil, { segs: 110, wall: h, wallColor: s.mat === 'pvc' ? 0x9a2c08 : 0x0b0d0e }); S.scene.add(lq);
   const big = l > 7; const dr = dripper(load.leak[0], load.leak[1], load.leak[2], C.oil, big ? .06 : .03, 2); S.scene.add(dr); const jet = sh(new Mesh(new K.CylinderGeometry(big ? .05 : .014, big ? .06 : .018, 1, 12), K.oilMat(C.oil)), true, false); S.scene.add(jet);
   const man = M.person(); at(man, -l / 2 - (big ? 1.1 : .75), 0, w / 2 + .1, 0, -.5, 0); if (s.load !== 'cans') S.scene.add(man);
   const small = s.load === 'drum' && l < 2.6; const R = Math.hypot(l + (big ? 1.6 : 1), w, Math.max(load.H, small ? 2.05 : 1.6)) / 2; const ty = small ? .66 : load.H * .32; S.setShadow(R * 1.35);
@@ -102,8 +110,8 @@ export function bermScene(S, spec) {
 
 /* ================= MAATKIEZER: dezelfde bak, maar dan live van maat veranderend ================= */
 export function picker(S, spec) {
-  let cur = null, old = null, t0 = 0, now = 0, Rv = 2;
-  const make = (s) => { const g = new Group(); const tray = berm({ l: s.l, w: s.w, h: s.h, material: s.mat, text: s.label }); const load = loadFor(s); const lq = liquid(s.l - .035, s.w - .035, C.oil, { segs: 90 }); const max = Math.min(s.h * .93, s.cap / 1000 / (s.l * s.w)); const dr = dripper(load.leak[0], load.leak[1], load.leak[2], C.oil, s.l > 7 ? .06 : .03, 2); const man = M.person(); at(man, -s.l / 2 - (s.l > 7 ? 1.1 : .75), 0, s.w / 2 + .1, 0, -.5, 0); g.add(tray, load, lq, dr, man); return { g, tray, load, lq, max, dr, man, s, R: Math.hypot(s.l + 1, s.w, Math.max(load.H, 1.6)) / 2 }; };
+  let cur = null, old = null, t0 = 0, now = 0, Rv = 2; setTimeout(() => M.loadGenerator().catch(() => {}), 2500); // alvast klaar voor wie 'Aggregaat' kiest
+  const make = (s) => { const g = new Group(); const tray = berm({ l: s.l, w: s.w, h: s.h, material: s.mat, text: s.label }); const load = loadFor(s); const lq = liquid(s.l - .035, s.w - .035, C.oil, { segs: 90, wall: s.h, wallColor: s.mat === 'pvc' ? 0x9a2c08 : 0x0b0d0e }); const max = Math.min(s.h * .93, s.cap / 1000 / (s.l * s.w)); const dr = dripper(load.leak[0], load.leak[1], load.leak[2], C.oil, s.l > 7 ? .06 : .03, 2); const man = M.person(); at(man, -s.l / 2 - (s.l > 7 ? 1.1 : .75), 0, s.w / 2 + .1, 0, -.5, 0); g.add(tray, load, lq, dr, man); return { g, tray, load, lq, max, dr, man, s, R: Math.hypot(s.l + 1, s.w, Math.max(load.H, 1.6)) / 2 }; };
   const free = (o) => { S.scene.remove(o.g); o.g.traverse((m) => { if (m.isMesh && m.geometry && o.own?.has(m.geometry)) m.geometry.dispose(); }); };
   const api = {
     live: true, set(s) { if (old) free(old); old = cur; cur = make(s); if (!old) Rv = cur.R; S.scene.add(cur.g); t0 = now; cur.g.visible = false; },

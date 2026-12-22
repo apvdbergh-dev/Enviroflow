@@ -2,7 +2,7 @@
 // Eenheid = meter. Alles wordt in code gebouwd, behalve de mensen (src/assets/3d, gemaakt met MakeHuman, CC0).
 // Werkt op de pagina én in een worker: daarom geen document of window in de scènes.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Matrix4, MathUtils,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Vector4, Matrix4, MathUtils,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, DirectionalLight, HemisphereLight,
   BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, CapsuleGeometry, LatheGeometry, BufferGeometry,
   BufferAttribute, Texture, Float32BufferAttribute, Vector2, Shape, ExtrudeGeometry, CanvasTexture, SRGBColorSpace, RepeatWrapping,
@@ -15,7 +15,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 export {
   Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Matrix4, MathUtils, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial,
   BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, CapsuleGeometry, LatheGeometry, BufferGeometry, Float32BufferAttribute,
-  Vector2, Shape, ExtrudeGeometry, CanvasTexture, DoubleSide, RoundedBoxGeometry, mergeGeometries, CatmullRomCurve3, TubeGeometry, EdgesGeometry, LineSegments, LineBasicMaterial
+  Vector2, Vector4, Shape, ExtrudeGeometry, CanvasTexture, BufferAttribute, SRGBColorSpace, RepeatWrapping, DoubleSide, RoundedBoxGeometry, mergeGeometries, CatmullRomCurve3, TubeGeometry, EdgesGeometry, LineSegments, LineBasicMaterial
 };
 
 /* ---------- rekenhulp ---------- */
@@ -41,13 +41,13 @@ let seedV = 7; export const seed = (s) => { seedV = s; };
 export const rnd = () => { seedV = (seedV * 16807) % 2147483647; return (seedV - 1) / 2147483646; };
 
 /* ---------- materialen ---------- */
-export const C = { deep: 0x0A3B2C, green: 0x1c7a52, rubber: 0x17191a, strap: 0xF0561D, pvc: 0xF0561D, yellow: 0xF2B705, oil: 0xF4A900, steel: 0xb9c0bf, dark: 0x25292a, white: 0xEDEFE9, blue: 0x1f5fa8, wood: 0xc49a63 };
+export const C = { deep: 0x0A3B2C, green: 0x1c7a52, rubber: 0x17191a, strap: 0xF0561D, pvc: 0xF0561D, yellow: 0xF2B705, oil: 0xD98A06, steel: 0xb9c0bf, dark: 0x25292a, white: 0xEDEFE9, blue: 0x1f5fa8, wood: 0xc49a63 };
 const matCache = new Map();
 export function mat(color, o = {}) {
   const key = color + JSON.stringify(o);
   if (!matCache.has(key)) {
-    const { physical, ...rest } = o;
-    matCache.set(key, new (physical ? MeshPhysicalMaterial : MeshStandardMaterial)({ color, roughness: .62, metalness: 0, ...rest }));
+    const { physical, clearcoat = 0, ...rest } = o;
+    matCache.set(key, real(color, { roughness: .62, metalness: 0, ao: false, vary: .22, tone: .035, coat: physical ? clearcoat || .01 : 0, ...rest }));
   }
   return matCache.get(key);
 }
@@ -55,6 +55,35 @@ export const steel = () => mat(C.steel, { metalness: .85, roughness: .34 });
 export const darkSteel = () => mat(0x4a5152, { metalness: .75, roughness: .42 });
 /** Tekenvlak voor texturen: in een worker is er geen document. */
 export const sheet = (w, h) => { let c; if (typeof document === 'undefined') c = new OffscreenCanvas(w, h); else { c = document.createElement('canvas'); c.width = w; c.height = h; } return c; };
+let grain;
+/** Naadloze ruis (drie lagen in r, g, b) voor vlekken, vuil en gietstructuur. */
+function grainTex() {
+  if (grain) return grain; const n = 128; const cv = sheet(n, n), x = cv.getContext('2d'); const im = x.createImageData(n, n); let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const layer = (f) => { const g = Array.from({ length: f * f }, rnd); const q = (a, b) => g[((b + f) % f) * f + ((a + f) % f)]; const e = (t) => t * t * (3 - 2 * t); return (u, v) => { const a = u * f, b = v * f, i = Math.floor(a), j = Math.floor(b), p = e(a - i), r = e(b - j); return (q(i, j) * (1 - p) + q(i + 1, j) * p) * (1 - r) + (q(i, j + 1) * (1 - p) + q(i + 1, j + 1) * p) * r; }; };
+  const L = [[4, 8, 16, 32], [8, 16, 32, 64], [32, 64, 64, 64]].map((o) => o.map(layer)); const w = [.45, .28, .17, .1];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = (j * n + i) * 4; for (let c = 0; c < 3; c++) { let v = 0; for (let o = 0; o < 4; o++) v += L[c][o]((i + .5) / n, (j + .5) / n) * w[o]; im.data[k + c] = Math.max(0, Math.min(255, (v - .5) * 420 + 128)); } im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0); grain = new CanvasTexture(cv); grain.wrapS = grain.wrapT = RepeatWrapping; grain.anisotropy = 4; return grain;
+}
+/** o: rough, metal, coat, cast (gietstructuur), vary (vlekken in de glans), dirt (vuil in de hoeken), tone (kleurverschil) */
+/** 1 = eenvoudiger tekenen op trage apparaten (zie de kwaliteitstrappen in index.js) */
+export const LOW = { value: 0 };
+export function real(color, o = {}) {
+  const { cast = 0, vary = .25, dirt = .5, tone = .08, coat = 0, ao = true, soil = 0x1a1712, extra = '', ...rest } = o; const gc = cast > 0 || ao; const M = coat ? MeshPhysicalMaterial : MeshStandardMaterial;
+  const m = new M({ color, roughness: .5, vertexColors: ao, ...(coat ? { clearcoat: coat, clearcoatRoughness: .12 } : {}), ...rest }); const u = { uLow: LOW, uG: { value: grainTex() }, uK: { value: new Vector4(cast, vary, dirt, tone) }, uS: { value: new Color(soil) } };
+  m.customProgramCacheKey = () => 'echt' + (coat ? 1 : 0) + (gc ? 1 : 0) + (ao ? 1 : 0) + '_' + extra.length;
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position*length(modelMatrix[0].xyz);vO=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vP;varying vec3 vO;uniform sampler2D uG;uniform float uLow;uniform vec4 uK;uniform vec3 uS;
+vec3 tri(vec3 p,vec3 w){return texture2D(uG,p.yz).rgb*w.x+texture2D(uG,p.xz).rgb*w.y+texture2D(uG,p.xy).rgb*w.z;}`)
+      .replace('#include <color_fragment>', `vec3 tw=pow(abs(vO),vec3(4.));tw/=(tw.x+tw.y+tw.z+1e-4);vec3 g1=vec3(.5),g2=g1;if(uLow<.5){g1=tri(vP*1.1,tw);g2=tri(vP*5.3+.37,tw);}float ao=${ao ? 'vColor.r' : '1.'};
+float vuil=smoothstep(.72,.22,ao+(g2.g-.5)*.34)*uK.z;diffuseColor.rgb*=mix(1.,.55+.45*ao,.85)*(1.+(g1.r-.5)*uK.w*2.+(g2.b-.5)*uK.w);diffuseColor.rgb=mix(diffuseColor.rgb,uS,vuil);${extra}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(1.+(g1.g-.5)*uK.y*2.+(g2.r-.5)*uK.y)+vuil*.3,.04,1.);')
+      .replace('#include <normal_fragment_maps>', gc ? `#include <normal_fragment_maps>
+if(uLow<.5&&uK.x>0.){vec3 q=(tri(vP*9.,tw)-.5)*1.2+(tri(vP*23.+.21,tw)-.5);normal=normalize(normal+q*uK.x*clamp(1.4-length(fwidth(vP))*260.,0.,1.));}` : '#include <normal_fragment_maps>')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(.35,1.,ao);reflectedLight.indirectSpecular*=mix(.12,1.,ao*ao);'); };
+  return m;
+}
 let wrinkle;
 /** Kreukels in het weefsel als bumpmap. */
 export function wrinkleTex() {
@@ -74,7 +103,7 @@ export function wrinkleTex() {
 export const fabric = (color, o = {}) => mat(color, { roughness: .46, bumpMap: wrinkleTex(), bumpScale: 1.6, ...o });
 /** Glanzende vloeistof: van binnen licht, naar de rand toe dieper van kleur. */
 export function oilMat(color = C.oil, o = {}) {
-  const c = new Color(color); const m = new MeshPhysicalMaterial({ color: c.clone().multiplyScalar(.62), roughness: .05, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.5, emissive: c.clone(), emissiveIntensity: .42, ...o });
+  const c = new Color(color); const m = new MeshPhysicalMaterial({ color: c.clone().multiplyScalar(.62), roughness: .05, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.5, emissive: c.clone(), emissiveIntensity: .3, ...o });
   m.userData.core = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance *= pow(clamp(dot(normalize(vViewPosition), normal),0.,1.),1.6);'); };
   m.onBeforeCompile = m.userData.core; return m;
 }
@@ -103,42 +132,39 @@ export function merged(parts, m) {
 }
 
 /* ---------- lekbak ---------- */
-/** Flexibele lekbak op ware maat, met echte banden en steunbeugels. setFold(0..1) klapt de wanden op. */
+/** Flexibele lekbak op ware maat: één doorlopende wand met ronde hoeken, plooien en opgelaste banden. setFold(0..1) klapt de wand op. */
 export function berm({ l, w, h, material = 'eva', text }) {
-  const g = new Group(); const isPvc = material === 'pvc';
-  const skin = fabric(isPvc ? C.pvc : C.rubber, isPvc ? { roughness: .4 } : { roughness: .38 });
-  const strapM = mat(isPvc ? 0xd94813 : C.strap, { roughness: .42 });
-  const th = .014;
-  const floor = box(l, .012, w, skin); floor.position.y = .006; floor.receiveShadow = true; g.add(floor);
-  const walls = [];
-  const mk = (len, x, z, ry) => {
-    const pivot = new Group(); pivot.position.set(x, .006, z); pivot.rotation.y = ry;
-    const hinge = new Group(); pivot.add(hinge);
-    const geo = new BoxGeometry(len + th, h, th, Math.max(8, Math.round(len * 6)), 3, 1); const pos = geo.attributes.position;
-    seed(Math.round(len * 100) + 3);
-    const ph = rnd() * 9;
-    for (let i = 0; i < pos.count; i++) { const px = pos.getX(i), py = pos.getY(i) / h + .5; const n = (Math.sin(px * 5.1 + ph) + Math.sin(px * 11.3 + ph * 2)) * .006 * Math.sin(py * Math.PI * .9 + .1); pos.setZ(i, pos.getZ(i) + n); if (py > .9) pos.setY(i, pos.getY(i) + Math.sin(px * 3.7 + ph) * .004); }
-    geo.computeVertexNormals();
-    const wall = sh(new Mesh(geo, skin)); wall.position.y = h / 2; hinge.add(wall);
-    const rim = sh(new Mesh(new CylinderGeometry(.011, .011, len + th, 8), skin)); rim.rotation.z = Math.PI / 2; rim.position.set(0, h, 0); hinge.add(rim);
-    // oranje banden met steunbeugel erin
-    const n = Math.max(2, Math.round(len / .52)); const sw = Math.min(.11, len / n * .28);
-    const parts = []; for (let i = 0; i < n; i++) { const sx = (i + .5) / n * len - len / 2; parts.push([new BoxGeometry(sw, h * .985, .008), sx, h * .4925, th / 2 + .006]); parts.push([new BoxGeometry(sw, .008, th + .016), sx, h + .012, .001]); parts.push([new BoxGeometry(sw, h * .3, .006), sx, h * .85, -th / 2 - .005]); }
-    if (n) hinge.add(merged(parts, strapM));
-    pivot.hinge = hinge; g.add(pivot); walls.push(pivot); return pivot;
-  };
-  const front = mk(l, 0, w / 2, 0); mk(l, 0, -w / 2, Math.PI); mk(w, l / 2, 0, Math.PI / 2); mk(w, -l / 2, 0, -Math.PI / 2);
-  if (text) { const lw = Math.min(.42, l * .3), lh = Math.min(.2, h * .62); const lb = label(text, lw, lh); const n = Math.max(2, Math.round(l / .52)); lb.position.set(-l / 2 + l / n, h * .5, th / 2 + .013); front.hinge.add(lb); }
-  g.setFold = (u) => walls.forEach((p, i) => { const t = outBack(clamp(u * 1.45 - i * .15), .9); p.hinge.rotation.x = (1 - t) * (Math.PI / 2 - .02); });
-  g.size = { l, w, h }; g.setFold(1);
-  return g;
+  const g = new Group(); const isPvc = material === 'pvc'; const color = isPvc ? 0xe9480f : 0x14171a, strap = isPvc ? 0xf06414 : 0xdc4309; const R = .045, TH = .006;
+  const sides = [[l, w / 2, 0], [w, l / 2, Math.PI / 2], [l, w / 2, Math.PI], [w, l / 2, -Math.PI / 2]]; const step = Math.max(.045, (l + w) * 2 / 320); const NC = 5, UP = 7; const cols = [];
+  seed(Math.round(l * 100) + 3); const ph = [rnd() * 9, rnd() * 9, rnd() * 9];
+  sides.forEach(([len, off, ry], si) => { const n = Math.max(2, Math.round(len / .52)); const q = []; const e = len / 2 - R; const m = Math.max(4, Math.round(2 * e / step)); for (let i = NC; i > 0; i--) q.push([-e, -i / NC * Math.PI / 4]); for (let i = 0; i <= m; i++) q.push([-e + 2 * e * i / m, 0]); for (let i = 1; i <= NC; i++) q.push([e, i / NC * Math.PI / 4]);
+    q.forEach(([x, a], i) => { const lx = x + Math.sin(a) * R, lz = off - R + Math.cos(a) * R; const c = Math.cos(ry), s = Math.sin(ry), nx = Math.sin(a), nz = Math.cos(a); const px = lx * c + lz * s, pz = -lx * s + lz * c; const phi = (lx + len / 2) / len * n; const edge = Math.min(1, (e - Math.abs(x)) / .25); const dip = Math.abs(((phi % 1) + 1) % 1 - .5) * 2; cols.push({ px, pz, nx: nx * c + nz * s, nz: -nx * s + nz * c, si, phi, pitch: len / n, s: lx, end: i === q.length - 1, start: i === 0, corner: 1 - clamp(edge), dip, lab: si === 0 && text ? Math.exp(-Math.pow((lx + l / 2 - l / n) / .26, 4)) : 0 }); }); });
+  // rijen: buitenkant omhoog, over de rand, binnenkant omlaag
+  const rows = []; for (let i = 0; i <= UP; i++) rows.push([i / UP, 1]); rows.push([1.012, .55], [1.012, -.55]); for (let i = UP; i >= 0; i--) rows.push([i / UP, -1]); const NR = rows.length, NK = cols.length; const nv = NR * NK; const pos = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), st = new Float32Array(nv * 4); const base = []; const idx = [];
+  cols.forEach((c, i) => { rows.forEach(([v, sd], j) => { const k = i * NR + j; uv[k * 2] = c.px + c.pz * 1.3; uv[k * 2 + 1] = v * h; st.set([c.phi, c.pitch, v, sd], k * 4); const calm = 1 - c.lab * .95; const t = c.s + c.si * 7.3; const bulge = (Math.sin(t * 4.7 + ph[0]) * .5 + Math.sin(t * 9.1 + ph[1] + v * 1.7) * .3 + Math.sin(t * 17.3 + ph[2] - v * 2.6) * .2) * .0085 * Math.sin(Math.min(1, v) * Math.PI * .82 + .1); const pinch = c.corner * (Math.sin(v * 7 + ph[1] + c.phi * 8) * .006 + .007 * v); base.push({ y: v * h - (v > .5 ? (1 - Math.cos(c.dip * Math.PI)) * .5 * .0085 * (v - .5) * 2 * calm : 0) - c.corner * .012 * v * v, o: bulge * calm + pinch + v * .012 * calm - (sd < 0 ? TH : sd < 1 ? TH * (1 - sd) / 2 : 0) }); if (i < NK - 1 && !(c.end && cols[i + 1].start) && j < NR - 1) { const a = k, b = k + NR; idx.push(a, b, a + 1, a + 1, b, b + 1); } }); });
+  const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(pos, 3)); geo.setAttribute('uv', new BufferAttribute(uv, 2)); geo.setAttribute('aBand', new BufferAttribute(st, 4)); geo.setIndex(idx);
+  const sw = Math.min(.11, Math.min(l, w, .52 * 2) * .2); const m = real(color, { roughness: isPvc ? .42 : .36, coat: isPvc ? .15 : .35, ao: false, vary: .55, tone: .08, bumpMap: wrinkleTex(), bumpScale: 2.2 }); const core = m.onBeforeCompile;
+  m.customProgramCacheKey = () => 'bak'; m.onBeforeCompile = (s) => { core(s); s.uniforms.uBand = { value: new Color(strap) }; s.uniforms.uSw = { value: sw }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aBand;varying vec4 vBand;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBand=aBand;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vBand;uniform vec3 uBand;uniform float uSw;').replace('#include <roughnessmap_fragment>', `float bd=abs(fract(vBand.x)-.5)*vBand.y-uSw*.5;float bw=max(fwidth(bd),1e-5);float inn=step(vBand.w,-.6);float lo=(vBand.z-.7);float band=clamp(.5-bd/bw,0.,1.)*mix(1.,clamp(lo/max(fwidth(lo),1e-5)+.5,0.,1.),inn);
+float las=smoothstep(.0045,.001,abs(bd+.006))*band;float rand=smoothstep(.006,.0,bd)*(1.-band);diffuseColor.rgb=mix(diffuseColor.rgb*(1.-rand*.45),uBand*(1.+(g1.r-.5)*.16)*(1.-las*.22),band);
+float zoom=smoothstep(.0035,.001,abs(vBand.z*${h.toFixed(3)}-${(h - .022).toFixed(3)}))*(1.-inn);diffuseColor.rgb*=1.-zoom*.3;float voet=mix(smoothstep(-.02,.22,vBand.z)*.5+.5,smoothstep(-.1,1.,vBand.z)*.65+.35,inn);diffuseColor.rgb*=voet;
+#include <roughnessmap_fragment>
+roughnessFactor=mix(roughnessFactor,.46,band);`); };
+  const wall = sh(new Mesh(geo, m)); m.shadowSide = DoubleSide; wall.frustumCulled = false; g.add(wall);
+  const fgeo = new PlaneGeometry(l - .01, w - .01, Math.min(60, Math.round(l * 10)), Math.min(40, Math.round(w * 10))); fgeo.rotateX(-Math.PI / 2); { const p = fgeo.attributes.position, u = fgeo.attributes.uv; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, .008 + (Math.sin(x * 5 + ph[0]) * Math.sin(z * 6 + ph[1]) + 1) * .0022); u.setXY(i, x, z); } fgeo.computeVertexNormals(); }
+  g.add(sh(new Mesh(fgeo, fabric(color, { roughness: .4, bumpScale: 2 })), false, true));
+  let front = null; if (text) { const lw = Math.min(.42, l * .3), lh = Math.min(.2, h * .62); const lb = label(text, lw, lh); const n = Math.max(2, Math.round(l / .52)); front = at(new Group(), 0, 0, w / 2); lb.position.set(-l / 2 + l / n, h * .5, .0105); front.add(lb); g.add(front); }
+  let last = -1; g.setFold = (u) => { if (u === last) return; last = u; const th = sides.map((_, i) => (1 - outBack(clamp(u * 1.45 - i * .15), .9)) * (Math.PI / 2 - .02)); const nrm = cols.map((c, i) => { const nb = (c.si + (c.nx * Math.cos(sides[c.si][2]) - c.nz * Math.sin(sides[c.si][2]) > 0 ? 1 : 3)) % 4; const f = c.corner > .99 ? clamp((Math.atan2(Math.abs(c.nx * Math.cos(sides[c.si][2]) - c.nz * Math.sin(sides[c.si][2])), .0001 + Math.abs(c.nx * Math.sin(sides[c.si][2]) + c.nz * Math.cos(sides[c.si][2])))) / (Math.PI / 4)) * .5 : 0; return lerp(th[c.si], th[nb], f); });
+    cols.forEach((c, i) => { const a = nrm[i], sn = Math.sin(a), cs = Math.cos(a); for (let j = 0; j < NR; j++) { const b = base[i * NR + j]; const out = b.y * sn + b.o * cs, y = b.y * cs - b.o * sn; pos.set([c.px + c.nx * out, .004 + Math.max(0, y), c.pz + c.nz * out], (i * NR + j) * 3); } }); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    const N = geo.attributes.normal; for (let i = 0; i < NK; i++) if (cols[i].end) { const k = (i + 1) % NK; for (let j = 0; j < NR; j++) { const a = i * NR + j, b = k * NR + j; const x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), q = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / q, y / q, z / q); N.setXYZ(b, x / q, y / q, z / q); } } if (front) front.rotation.x = th[0]; };
+  g.size = { l, w, h }; g.setFold(1); return g;
 }
 
 /* ---------- vloeistof met rimpels ---------- */
 /** Vloeistofvlak; drops = [{x,z,t}] geeft kringen (t = tijd sinds inslag). */
-export function liquid(l, w, color = C.oil, { opacity = 1, segs = 90, amp = 1, fade = null } = {}) {
+export function liquid(l, w, color = C.oil, { opacity = 1, segs = 90, amp = 1, fade = null, wall = 0, wallColor = 0x0b0d0e } = {}) {
   const m = oilMat(color, { transparent: opacity < 1 || !!fade, opacity }); if (fade) m.alphaMap = fade;
-  const u = { uDrops: { value: Array.from({ length: 5 }, () => new Vector3(0, 0, -1)) }, uTime: { value: 0 }, uAmp: { value: amp }, uSwell: { value: .0012 } };
+  const u = { uDrops: { value: Array.from({ length: 5 }, () => new Vector3(0, 0, -1)) }, uTime: { value: 0 }, uAmp: { value: amp }, uSwell: { value: .0012 }, uBox: { value: new Vector3(l / 2, wall, w / 2) }, uWall: { value: new Color(wallColor) } };
   m.onBeforeCompile = (s) => {
     m.userData.core(s); Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -150,6 +176,11 @@ float efH(vec2 p){ float h = sin(p.x*3.1+uTime*1.3)*uSwell + sin(p.y*4.3-uTime*1
       .replace('#include <beginnormal_vertex>', `vec2 efp=position.xz; float efe=.012; float h0=efH(efp); vec3 objectNormal=normalize(vec3(h0-efH(efp+vec2(efe,0.)),efe,h0-efH(efp+vec2(0.,efe))));`)
       .replace('#include <begin_vertex>', 'vec3 transformed=vec3(position); transformed.y+=max(h0,.016-modelMatrix[3].y);');
   };
+  const base = m.onBeforeCompile; if (wall) { m.customProgramCacheKey = () => 'spiegel'; m.onBeforeCompile = (s) => { base(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLoc;varying vec3 vWor;').replace('#include <project_vertex>', '#include <project_vertex>\nvLoc=transformed;vWor=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLoc;varying vec3 vWor;uniform vec3 uBox;uniform vec3 uWall;').replace('#include <opaque_fragment>', `vec3 Vw=normalize(cameraPosition-vWor),Nw=normalize((vec4(normal,0.)*viewMatrix).xyz);vec3 Rw=reflect(-Vw,Nw);Rw.y=max(Rw.y,.02);
+vec2 tt=(sign(Rw.xz)*uBox.xz-vLoc.xz)/(Rw.xz+sign(Rw.xz)*1e-4);float th=max(min(tt.x,tt.y),0.);float yh=th*Rw.y,top=uBox.y-vWor.y;float w=smoothstep(top+.012,top-.012,yh);float F=.05+.95*pow(1.-clamp(dot(Nw,Vw),0.,1.),4.);
+float k=clamp(F*2.6,.12,.86);outgoingLight=mix(outgoingLight,mix(outgoingLight*1.04,outgoingLight*(1.-k)+uWall*k,w),1.);outgoingLight*=1.-.35*exp(-min(uBox.x-abs(vLoc.x),uBox.z-abs(vLoc.z))*22.);
+#include <opaque_fragment>`); }; }
   const nx = Math.min(200, Math.max(24, Math.round(segs * Math.sqrt(l / w)))), nz = Math.min(200, Math.max(24, Math.round(segs * Math.sqrt(w / l))));
   const geo = new PlaneGeometry(l, w, nx, nz); geo.rotateX(-Math.PI / 2);
   const mesh = new Mesh(geo, m); mesh.receiveShadow = true; mesh.u = u;
@@ -161,7 +192,7 @@ export function drop(r = .05, color = C.oil) {
   const pts = []; const N = 40; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI; pts.push(new Vector2(Math.max(.0001, Math.sin(a)) * r, -Math.cos(a) * r)); }
   const geo = new LatheGeometry(pts, 40); const base = Float32Array.from(geo.attributes.position.array); const mesh = sh(new Mesh(geo, oilMat(color)), true, false);
   let last = -1;
-  mesh.setStretch = (s) => { if (Math.abs(s - last) < .004) return; last = s; const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = base[i * 3], y = base[i * 3 + 1] / r, z = base[i * 3 + 2]; const up = Math.max(0, y); const k = 1 - s * .62 * Math.pow(up, 1.15); p.setXYZ(i, x * k, (y + s * 1.25 * up * up) * r, z * k); } p.needsUpdate = true; geo.computeVertexNormals(); };
+  mesh.setStretch = (s) => { if (Math.abs(s - last) < .004) return; last = s; const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = base[i * 3], y = base[i * 3 + 1] / r, z = base[i * 3 + 2]; const up = Math.max(0, y); const k = 1 - s * .8 * up * up * (1.5 - .5 * up); p.setXYZ(i, x * k, (y + s * 1.7 * up * up) * r, z * k); } p.needsUpdate = true; geo.computeVertexNormals(); };
   mesh.setStretch(0); return mesh;
 }
 
@@ -204,7 +235,8 @@ export class Stage {
 
 /* ---------- mensen ---------- */
 const people = {}; let skin; export const loading = new Set(); let base = '/assets/3d/', ver = ''; export const setAssets = (b, v) => { base = b; ver = v ? '?v=' + v : ''; };
-const wait = (p) => { loading.add(p); p.finally(() => loading.delete(p)).catch(() => {}); return p; };
+export const asset = (n) => fetch(base + n + ver);
+export const wait = (p) => { loading.add(p); p.finally(() => loading.delete(p)).catch(() => {}); return p; };
 function skinMat() {
   if (!skin) skin = fetch(base + 'mens.webp' + ver).then((r) => r.blob()).then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })).then((im) => { const t = new Texture(im); t.flipY = false; t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return new MeshStandardMaterial({ map: t, roughness: .74, vertexColors: true, alphaTest: .35 }); });
   return skin;

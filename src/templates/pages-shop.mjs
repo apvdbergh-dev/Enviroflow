@@ -68,7 +68,7 @@ export function home(ctx) {
       </div>
       ${cap(.13, .34, 'open', `<h2>${T('Binnenin zit meer vloeistof dan u denkt', 'There is more liquid inside than you think')}</h2><p>${T('Diesel, motorolie en koelvloeistof. Eén losse slang of versleten pakking is genoeg.', 'Diesel, engine oil and coolant. One loose hose or worn gasket is enough.')}</p>`)}
       ${cap(.365, .445, 'drop', `<h2>${T('Het begint met één druppel', 'It starts with a single drop')}</h2>`)}
-      ${cap(.672, .765, 'plop', `<h2>${T('Ploep.', 'Plop.')}</h2>`)}
+      ${cap(.69, .775, 'caught', `<h2>${T('In de lekbak.', 'In the spill tray.')}</h2>`)}
       ${cap(.86, 2, 'end', `<h2>${T('Alles lekt een keer. Wij vangen het op.', 'Everything leaks someday. We catch it.')}</h2><p>${T(`In beeld: de lekbak voor een aggregaat, ${genDim}, met ruimte voor ${genTray.specs.capaciteit}.`, `Shown here: the spill tray for a generator, ${genDim}, with room for ${genTray.specs.capaciteit}.`)}</p><div class="btn-row"><a class="btn btn--accent btn--lg" href="${lekbakUrl}">${T('Alle lekbakken en prijzen', 'All spill trays and prices')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="${urls.product(genTray)}">${T('Bekijk deze lekbak', 'View this spill tray')}</a></div>`)}
     </div>
     <p class="film__word" data-from="0.455" data-to="0.55">${T('Op de vloer?', 'On the floor?')}</p>

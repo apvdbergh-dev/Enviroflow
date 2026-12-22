@@ -333,8 +333,7 @@ html:not(.v3d) .film .scene__pin { align-items: start; }
 .v3d .film__cap { position: absolute; margin: 0; left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); right: var(--gutter); max-width: 620px; }
 .v3d .film__cap--open { top: 9%; max-width: 440px; } .v3d .film__cap--open h2 { font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3.25rem); }
 .v3d .film__cap--drop { top: 14%; max-width: 480px; } .v3d .film__cap--drop h2 { font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3.25rem); }
-.v3d .film__cap--plop { top: 7%; } .v3d .film__cap--plop h2 { font-size: clamp(3.5rem, 2rem + 9vw, 10rem); margin: 0; color: var(--accent); } .v3d .film__cap--plop.is-on h2 { animation: plop 900ms var(--ease-out); }
-@keyframes plop { 0% { transform: scale(.4, 1.8); } 30% { transform: scale(1.18, .72); } 55% { transform: scale(.94, 1.1); } 78% { transform: scale(1.03, .97); } }
+.v3d .film__cap--caught { top: 9%; } .v3d .film__cap--caught h2 { font-size: clamp(2.5rem, 1.6rem + 4.4vw, 6rem); margin: 0; color: var(--accent); }
 .v3d .film__cap--end { top: 50%; transform: translateY(-50%); max-width: 600px; } .v3d .film__cap--end:not(.is-on) { transform: translateY(calc(-50% + 40px)); }
 .v3d .film .scene__cv { z-index: 1; }
 .v3d .film__word { display: block; position: absolute; z-index: 0; left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); top: 50%; margin: 0; font: 850 clamp(2.75rem, 1rem + 8.4vw, 10rem)/.9 var(--font-body); font-stretch: 120%; letter-spacing: -.045em; color: #fff; white-space: nowrap; will-change: transform; transform: translate3d(0, 120vh, 0); }

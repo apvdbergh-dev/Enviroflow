@@ -2,79 +2,11 @@
 import * as K from './kit.js';
 import { alloy, cab, car } from './vehicles.js';
 export { car };
+export { generator, load as loadGenerator } from './generator.js';
 const { Group, Mesh, BoxGeometry, CylinderGeometry, TorusGeometry, SphereGeometry, RoundedBoxGeometry, PlaneGeometry, LatheGeometry, Vector2, Shape, ExtrudeGeometry, CatmullRomCurve3, TubeGeometry, Vector3, mat, box, cyl, at, grp, merged, sh, C, lerp, clamp, outCubic, smooth, steel, darkSteel, fabric } = K;
 
 const bolt = (r = .012, h = .014) => new CylinderGeometry(r, r, h, 6);
 const pipe = (pts, r, m, s = 40) => sh(new Mesh(new TubeGeometry(new CatmullRomCurve3(pts.map((p) => new Vector3(...p)), false, 'catmullrom', .25), s, r, 12), m));
-
-/* ================= AGGREGAAT ================= */
-/** Aggregaat 2,2 × 0,95 × 1,35 m. setExplode(0..1) schuift de onderdelen uit elkaar. */
-export function generator({ detail = true } = {}) {
-  const g = new Group(); const parts = [];
-  const white = mat(C.white, { roughness: .34, clearcoat: .5, physical: true, emissive: 0xe8efe9, emissiveIntensity: .2 }), green = mat(C.green, { roughness: .42 }), dk = mat(C.dark, { roughness: .55 }), blk = mat(0x111415, { roughness: .7 }), cast = mat(0x2c6a50, { roughness: .5, metalness: .25 }), alu = mat(0xc7cbc7, { metalness: .8, roughness: .38 }), st = steel(), ds = darkSteel(), copper = mat(0xb8622b, { metalness: .85, roughness: .32 }), yel = mat(C.yellow, { roughness: .4 });
-  const part = (o, dx, dy, dz, a = 0, b = 1, spin = 0) => { o.userData.home = o.position.clone(); o.userData.d = [dx, dy, dz]; o.userData.t = [a, b]; o.userData.spin = spin; o.userData.r0 = o.rotation.clone(); parts.push(o); g.add(o); return o; };
-
-  // onderstel met brandstoftank
-  const base = grp(box(2.2, .16, .95, dk, .03), at(box(2.06, .05, .84, blk, .01), 0, .105, 0));
-  if (detail) { base.add(merged([-.86, -.3, .3, .86].flatMap((x) => [[new BoxGeometry(.16, .075, .02), x, -.01, .472], [new BoxGeometry(.16, .075, .02), x, -.01, -.472]]), blk)); base.add(at(cyl(.045, .045, .05, yel), -.95, .11, .33)); }
-  part(at(base, 0, .1, 0), 0, -.34, 0, .1, .7);
-
-  // motorblok
-  const eng = new Group();
-  eng.add(box(.86, .4, .44, cast, .035), at(box(.84, .13, .36, alu, .025), 0, .265, 0), at(box(.78, .09, .26, green, .035), 0, .37, 0), at(box(.72, .14, .34, blk, .04), 0, -.265, 0));
-  if (detail) {
-    eng.add(merged(Array.from({ length: 8 }, (_, i) => [bolt(.014, .02), -.33 + (i % 4) * .22, .42, i < 4 ? .09 : -.09]), st));
-    eng.add(merged(Array.from({ length: 4 }, (_, i) => [new CylinderGeometry(.05, .05, .06, 18), -.3 + i * .2, .02, .235, Math.PI / 2, 0, 0]), ds));
-    eng.add(merged(Array.from({ length: 5 }, (_, i) => [new BoxGeometry(.018, .3, .02), -.36 + i * .18, 0, .23]), cast));
-    // inlaat- en uitlaatspruitstuk
-    eng.add(merged([[new CylinderGeometry(.04, .04, .72, 16), 0, .27, -.27, 0, 0, Math.PI / 2], ...Array.from({ length: 4 }, (_, i) => [new CylinderGeometry(.028, .028, .11, 12), -.27 + i * .18, .27, -.21, Math.PI / 2, 0, 0])], mat(0x8a5a3c, { metalness: .6, roughness: .55 })));
-    eng.add(pipe([[-.38, .3, .2], [-.1, .33, .25], [.2, .3, .25], [.4, .22, .23]], .014, blk), pipe([[-.3, .1, .26], [-.05, .16, .3], [.12, .06, .3], [.2, -.04, .26]], .009, copper));
-    const pulley = grp(at(cyl(.12, .12, .05, ds), 0, 0, 0, 0, 0, Math.PI / 2), at(cyl(.07, .07, .07, st), .01, 0, 0, 0, 0, Math.PI / 2)); eng.add(at(pulley, .46, -.05, 0));
-    eng.add(at(grp(at(cyl(.07, .07, .05, st), 0, 0, 0, 0, 0, Math.PI / 2)), .46, .18, .12));
-    const belt = sh(new Mesh(new TorusGeometry(.135, .012, 8, 40), blk)); belt.scale.set(1, 1.35, 1); eng.add(at(belt, .475, .05, .03, 0, Math.PI / 2, 0));
-  }
-  part(at(eng, .12, .62, 0), 0, .3, 0, .18, .9);
-
-  // oliefilter: hier ontstaat de druppel
-  const filt = grp(cyl(.062, .062, .15, mat(0xf4f4ee, { roughness: .35 }), 32), at(cyl(.0635, .0635, .035, yel, 32), 0, .02, 0), at(cyl(.066, .066, .018, ds, 32), 0, .083, 0), at(cyl(.05, .062, .016, mat(0xe6e6df, { roughness: .4 }), 32), 0, -.082, 0));
-  part(at(filt, -.02, .47, .3), 0, .2, .62, .3, .95); g.filter = filt;
-
-  // radiateur met ventilator
-  const rad = new Group(); rad.add(box(.09, .74, .8, blk, .015), at(box(.11, .06, .82, alu, .012), 0, .38, 0), at(box(.11, .06, .82, alu, .012), 0, -.38, 0));
-  if (detail) rad.add(merged(Array.from({ length: 26 }, (_, i) => [new BoxGeometry(.004, .68, .006), .049, 0, -.375 + i * .03]), alu), at(cyl(.035, .035, .03, st), 0, .425, .2));
-  part(at(rad, .92, .64, 0), .62, 0, 0, .12, .85);
-  const fan = new Group(); fan.add(at(cyl(.06, .06, .06, ds), 0, 0, 0, 0, 0, Math.PI / 2));
-  for (let i = 0; i < 7; i++) { const b = box(.012, .23, .085, yel, .005); const h = new Group(); at(b, 0, .165, 0, 0, .55, 0); h.add(b); h.rotation.x = i / 7 * Math.PI * 2; fan.add(h); }
-  part(at(fan, .74, .62, 0), .3, 0, 0, .2, .9, 5); g.fan = fan;
-
-  // dynamo
-  const alt = new Group(); alt.add(at(cyl(.24, .24, .46, green, 40), 0, 0, 0, 0, 0, Math.PI / 2), at(cyl(.255, .255, .05, dk, 40), .24, 0, 0, 0, 0, Math.PI / 2), at(cyl(.2, .235, .07, dk, 40), -.265, 0, 0, 0, 0, Math.PI / 2));
-  if (detail) { alt.add(merged(Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return [new BoxGeometry(.36, .02, .012), 0, Math.cos(a) * .247, Math.sin(a) * .247, a, 0, 0]; }), green)); const coil = sh(new Mesh(new TorusGeometry(.15, .04, 10, 40), copper)); alt.add(at(coil, -.29, 0, 0, 0, Math.PI / 2, 0)); alt.add(at(box(.24, .13, .2, dk, .02), 0, .28, 0)); }
-  part(at(alt, -.62, .58, 0), -.66, .1, 0, .15, .9);
-
-  // uitlaat en luchtfilter
-  const exh = grp(at(cyl(.085, .085, .52, ds), 0, 0, 0, 0, 0, Math.PI / 2), pipe([[.26, 0, 0], [.36, 0, 0], [.41, .06, 0], [.41, .15, 0]], .032, ds), at(cyl(.09, .09, .02, st), -.2, 0, 0, 0, 0, Math.PI / 2), at(cyl(.09, .09, .02, st), .2, 0, 0, 0, 0, Math.PI / 2));
-  part(at(exh, .18, 1.0, -.2), .05, .62, -.42, .08, .8);
-  const air = grp(at(cyl(.1, .1, .26, blk, 32), 0, 0, 0, 0, 0, Math.PI / 2), at(cyl(.104, .104, .03, yel, 32), .08, 0, 0, 0, 0, Math.PI / 2), pipe([[-.13, 0, 0], [-.22, -.02, -.03], [-.24, -.12, -.12]], .035, blk));
-  part(at(air, -.3, 1.0, .16), -.2, .72, .3, .08, .8);
-
-  // bedieningspaneel
-  const pan = grp(box(.05, .36, .5, dk, .015)); const scr = new Mesh(new PlaneGeometry(.2, .12), new K.MeshStandardMaterial({ color: 0x0d3b2c, emissive: 0x39d98a, emissiveIntensity: .55, roughness: .3 })); pan.add(at(scr, -.027, .07, -.08, 0, -Math.PI / 2, 0));
-  if (detail) pan.add(at(cyl(.034, .034, .03, mat(0xd8261c, { roughness: .35 })), -.035, .08, .15, 0, 0, Math.PI / 2), merged(Array.from({ length: 6 }, (_, i) => [new CylinderGeometry(.013, .013, .02, 14), -.03, -.07 - Math.floor(i / 3) * .055, -.14 + (i % 3) * .06, 0, 0, Math.PI / 2]), st));
-  part(at(pan, -1.02, .92, 0), -.62, .22, 0, .05, .8);
-
-  // omkasting: dak, zijkanten en kopse kanten
-  const roof = grp(box(2.16, .07, .93, white, .03)); if (detail) { roof.add(g.hook = at(sh(new Mesh(new TorusGeometry(.07, .014, 10, 24, Math.PI), st)), 0, .035, 0), at(box(.3, .012, .3, blk, .004), .62, .04, 0), at(merged(Array.from({ length: 7 }, (_, i) => [new BoxGeometry(.26, .012, .012), 0, 0, -.12 + i * .04]), ds), .62, .05, 0)); }
-  part(at(roof, 0, 1.345, 0), 0, 1.32, 0, 0, .7);
-  const side = (z) => { const s = Math.sign(z); const p = grp(box(2.12, 1.1, .035, white, .012), at(box(2.122, .1, .037, green, .006), 0, -.36, 0));
-    if (detail) { for (const x of [-.55, .5]) p.add(at(merged(Array.from({ length: 11 }, (_, i) => [new BoxGeometry(.46, .016, .02), 0, i * .042 - .2, 0, .5 * s, 0, 0]), dk), x, .18, .02 * s)); p.add(at(box(.012, 1.06, .006, dk), 0, 0, .02 * s), at(box(.03, .12, .03, dk, .008), -.1, -.12, .03 * s), at(box(.03, .12, .03, dk, .008), .1, -.12, .03 * s)); } return p; };
-  g.front = part(at(side(1), 0, .765, .455), 0, -1.02, 1.3, 0, .75); part(at(side(-1), 0, .765, -.455), 0, .06, -1.16, 0, .75);
-  const end = (x) => { const s = Math.sign(x); const p = grp(box(.035, 1.1, .9, white, .012), at(box(.037, .1, .902, green, .006), 0, -.36, 0)); if (detail && s > 0) p.add(at(merged(Array.from({ length: 16 }, (_, i) => [new BoxGeometry(.02, .016, .62), 0, i * .045 - .3, 0, 0, 0, -.5]), dk), .02, .08, 0)); return p; };
-  part(at(end(1), 1.065, .765, 0), 1.25, 0, 0, 0, .75); part(at(end(-1), -1.065, .765, 0), -1.2, 0, 0, 0, .75);
-
-  g.setExplode = (u) => { for (const o of parts) { const [a, b] = o.userData.t; const t = smooth(clamp((u - a) / (b - a))); const h = o.userData.home, d = o.userData.d; o.position.set(h.x + d[0] * t, h.y + d[1] * t, h.z + d[2] * t); if (o.userData.spin) o.rotation.x = o.userData.spin * t + (g.fanSpin || 0); } };
-  g.parts = parts; g.H = 1.4; g.setExplode(0); return g;
-}
 
 /* ================= VERPAKKINGEN ================= */
 let ibcProto;

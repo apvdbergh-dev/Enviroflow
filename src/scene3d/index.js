@@ -1,6 +1,6 @@
 // Speler voor de 3D-scènes. Draait bij voorkeur in een worker (OffscreenCanvas): laden, opbouwen en tekenen gebeurt dan
 // buiten de pagina om, zodat scrollen en klikken nooit hoeven te wachten. Zonder die mogelijkheid draait hij op de pagina zelf.
-import { Stage, loading, setAssets, clamp } from './kit.js';
+import { Stage, loading, setAssets, clamp, LOW } from './kit.js';
 import { KINDS } from './scenes.js';
 
 const raf = (f) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(f) : setTimeout(() => f(performance.now()), 16));
@@ -13,11 +13,11 @@ export async function play(o) {
   if (o.font && typeof FontFace !== 'undefined') { try { const f = new FontFace('Archivo', `url(${o.font})`, { weight: '400 900', stretch: '100% 120%' }); (self.fonts || document.fonts).add(f); await Promise.race([f.load(), new Promise((r) => setTimeout(r, 1200))]); } catch (e) { /* dan de reserveletter */ } }
   S = new Stage(o.canvas, { small: o.small }); let W = o.w, H = o.h, ratio = o.ratio || 1; S.size(W, H, ratio);
   const sc = KINDS[o.kind](S, o.spec || {}); const live = o.kind === 'picker'; if (live && o.spec?.l) { /* staat er al */ }
-  await Promise.all([...loading]).catch(() => {}); // mensen en textuur eerst binnen: er springt niets in beeld
+  await Promise.all([...loading]); // lukt dat niet, dan blijft het stilstaande beeld staan; mensen en textuur eerst binnen: er springt niets in beeld
   const t0 = performance.now() - 3000; // klok: het eerste beeld is gelijk aan het stilstaande beeld (tijd 3)
   let goal = o.goal ?? 0, cur = goal, intro = o.from !== undefined && o.from !== null, rate = 8, seen = false, run = false, last = 0, lost = false, tier = 0, row = -1, drew = -9, force = 3, sum = 0, cnt = 0, calm = 0;
   o.canvas.addEventListener?.('webglcontextlost', (e) => { e.preventDefault(); lost = true; send({ t: 'lost' }); });
-  const setTier = (n) => { tier = Math.min(TIERS.length - 1, n); S.q = TIERS[tier].q; S.r.shadowMap.enabled = !!TIERS[tier].sh; if (!TIERS[tier].sh) S.scene.traverse((m) => { if (m.material) m.material.needsUpdate = true; }); S.size(W, H, ratio); force = 3; };
+  const setTier = (n) => { tier = Math.min(TIERS.length - 1, n); S.q = TIERS[tier].q; LOW.value = TIERS[tier].sh ? 0 : 1; S.r.shadowMap.enabled = !!TIERS[tier].sh; if (!TIERS[tier].sh) S.scene.traverse((m) => { if (m.material) m.material.needsUpdate = true; }); S.size(W, H, ratio); force = 3; };
   const draw = (now) => { S.size(W, H, ratio); const r = sc.update(live ? 1 : cur, (now - t0) / 1000); if (force > 0 || Math.abs(cur - drew) > 1e-5 || r === true || live) S.r.shadowMap.needsUpdate = true; if (force > 0) force--; drew = cur; S.render(); return r; };
   const sync = () => { const g = S.r.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
   // Alles vast klaarzetten: programma's vertalen en de zwaarste standen één keer tekenen, vóór het beeld zichtbaar wordt.

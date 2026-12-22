@@ -7,7 +7,9 @@ Na een wijziging hier opnieuw bundelen (in een losse map met `npm i three@0.178.
       --format=iife --global-name=EFScene --target=es2020 --legal-comments=none --outfile=src/assets/js/scene.js
 
 - `kit.js`: podium (licht, camera), materialen, lekbak, vloeistof, druppel
-- `models.js`: aggregaat, IBC, vat, stelling, oplegger, motor, tank
+- `generator.js`: het aggregaat (`src/assets/3d/aggregaat.bin`, gzip), materialen en opschriften. Het model zelf staat in
+  `scripts/model-aggregaat` en wordt gemaakt met Blender 4.5 (`pip install bpy`): `python gen.py <pad>/aggregaat.bin`
+- `models.js`: IBC, vat, stelling, oplegger, motor, tank
 - `vehicles.js`: auto, bestelbus en vrachtwagencabine (één glad vlak; ramen, naden en lampen tekent de shader)
 - `index.js`: de speler. Draait in een worker met OffscreenCanvas, zodat scrollen nooit op 3D wacht; zonder worker draait hij
   op de pagina zelf (testen met `?nowork`), en `?no3d` toont alleen de stilstaande beelden
