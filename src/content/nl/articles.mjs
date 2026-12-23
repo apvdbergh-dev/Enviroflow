@@ -193,7 +193,7 @@ export default [
       {
         h: 'Welke lekbak past bij uw opslag?',
         p: [
-          `Een [flexibele lekbak](${L.opvang}) is er in standaardmaten voor 1, 2, 4 of 10 IBC's, voor vaten, voor een aggregaat en voor voertuigen. De lekbak voor één IBC heeft een opvangcapaciteit van 1.149 liter. Volgens de fabrikant blijft met de IBC erin minimaal 110% van de inhoud van de IBC over.`,
+          `Een [flexibele lekbak](${L.opvang}) is er in standaardmaten voor 1, 2, 4 of 10 IBC's, [voor vaten](/flexibele-lekbak/voor-vaten/), [voor een aggregaat](/flexibele-lekbak/voor-aggregaten/) en [voor voertuigen](/flexibele-lekbak/voor-voertuigen/). De lekbak voor één IBC heeft een opvangcapaciteit van 1.149 liter. Volgens de fabrikant blijft met de IBC erin minimaal 110% van de inhoud van de IBC over.`,
           `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA (voor benzine: tot 6 maanden contact). Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
         ]
       }
@@ -448,8 +448,8 @@ export default [
             ["2 IBC's", '{prijs:opvangbak-starter-2-ibc}', '{prijs:opvangbak-2-ibc}'],
             ["4 IBC's", '{prijs:opvangbak-starter-4-ibc}', '{prijs:opvangbak-4-ibc}'],
             ["10 IBC's", '{prijs:opvangbak-starter-10-ibc}', '{prijs:opvangbak-10-ibc}'],
-            ['Aggregaat (3 × 1,5 m)', '{prijs:opvangbak-starter-aggregaat}', '{prijs:opvangbak-aggregaat}'],
-            ['Tankwagen', '{prijs:opvangbak-starter-voertuigen-tankwagen}', '{prijs:opvangbak-voertuigen-tankwagen}'],
+            ['[Aggregaat (3 × 1,5 m)](/flexibele-lekbak/voor-aggregaten/)', '{prijs:opvangbak-starter-aggregaat}', '{prijs:opvangbak-aggregaat}'],
+            ['[Tankwagen](/flexibele-lekbak/voor-voertuigen/)', '{prijs:opvangbak-starter-voertuigen-tankwagen}', '{prijs:opvangbak-voertuigen-tankwagen}'],
             ['Vrachtwagen', '{prijs:opvangbak-starter-voertuigen-vrachtwagen}', '{prijs:opvangbak-voertuigen-vrachtwagen}']
           ],
           note: 'Prijzen per stuk, exclusief btw en transport. Actuele prijzen staan altijd bij het product in de webshop.'
@@ -540,7 +540,7 @@ export default [
         h: 'Eén grote bak of meerdere kleine?',
         p: [
           'Beide mag. Volgens PGS 15 kunt u de opvang voor de hele opslag in één keer regelen, of met kleinere lekbakken per stelling, pallet of verpakking. Elke bak moet dan wel voldoen voor wat erin staat.',
-          `Meerdere kleine bakken zijn handig als de opslag verspreid staat of vaak verandert. Eén grote bak is overzichtelijk bij een vaste opslag. Bekijk de maten en prijzen van de [lekbakken voor 1, 2, 4 of 10 IBC's](${L.ibc}).`
+          `Meerdere kleine bakken zijn handig als de opslag verspreid staat of vaak verandert. Eén grote bak is overzichtelijk bij een vaste opslag. Bekijk de maten en prijzen van de [flexibele lekbakken voor IBC's](${L.ibc}) of de [lekbakken voor vaten](/flexibele-lekbak/voor-vaten/).`
         ],
         image: { src: IMG + 'opvangbak-10-ibc.jpg', alt: "Flexibele opvangbak voor tien IBC's", caption: "Eén bak voor tien IBC's: 5.836 liter opvangcapaciteit." }
       },
@@ -933,7 +933,7 @@ export default [
       },
       {
         h: 'Opvang onder het aggregaat',
-        p: [`Een aggregaat kan ook zelf lekken, bijvoorbeeld bij een storing of bij het bijvullen. Een [flexibele lekbak voor aggregaten](${L.opvang}) van 2,91 × 1,50 m vangt 1.451 liter op en neemt u zo mee naar het volgende project.`],
+        p: [`Een aggregaat kan ook zelf lekken, bijvoorbeeld bij een storing of bij het bijvullen. Een [lekbak voor aggregaten](/flexibele-lekbak/voor-aggregaten/) van 2,91 × 1,50 m vangt 1.451 liter op en neemt u zo mee naar het volgende project.`],
         image: { src: IMG + 'opvangbak-aggregaat.jpg', alt: 'Aggregaat in een flexibele opvangbak', caption: 'Een aggregaat in een flexibele opvangbak: 1.451 liter opvangcapaciteit.' }
       },
       {

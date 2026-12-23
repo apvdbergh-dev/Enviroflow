@@ -5,6 +5,58 @@
 const IMG = '/assets/img/producten/';
 
 export default {
+  'dekzeilen-en-hoezen': {
+    sections: [
+      {
+        h: 'Zo meet u een dekzeil of hoes op',
+        steps: [
+          { t: 'Lengte, breedte en hoogte', d: 'Meet op het breedste en hoogste punt, met uitstekende delen erbij.' },
+          { t: 'Tot waar moet het zeil komen?', d: 'Tot op de grond, of tot een bepaalde hoogte? Geef dat door.' },
+          { t: 'Openingen', d: 'Noteer waar een uitlaat, slang, handgreep of bedieningspaneel vrij moet blijven.' },
+          { t: 'Bevestiging', d: 'Bedenk of u het zeil wilt vastbinden, spannen of eroverheen schuiven.' },
+          { t: "Foto's", d: "Stuur een paar foto's van alle kanten mee. Dat voorkomt misverstanden." }
+        ],
+        after: ['Met deze gegevens maken wij een voorstel met uitvoering en prijs. [Vraag een dekzeil of hoes op maat aan](/producten/overige-oplossingen/dekzeilen-en-hoezen/dekzeil-op-maat/).']
+      },
+      {
+        h: 'Dekzeil of hoes?',
+        p: ['Een **dekzeil** is vlak en legt u over opslag, materialen of een machine. Het is snel weg te halen en voor meer dingen te gebruiken. Een **hoes** heeft de vorm van het apparaat en sluit rondom aan. Kies een hoes als iets lang buiten staat en telkens hetzelfde blijft.', 'Staat de machine buiten in een lekbak? Dan houdt een zeil ook regen uit de bak. Regenwater gaat namelijk af van de opvangcapaciteit van een [flexibele lekbak](/flexibele-lekbak/).']
+      }
+    ]
+  },
+  'mobiele-waterkeringen': {
+    sections: [
+      {
+        h: 'Hoeveel water heeft u nodig om de kering te vullen?',
+        p: ['Een met water gevulde kering krijgt zijn gewicht van het water zelf. U heeft dus een kraan, brandkraan of pomp in de buurt nodig. Dit is de inhoud per uitvoering:'],
+        table: { head: ['Uitvoering', 'Hoogte gevuld', 'Water per meter', 'Water voor 10 meter'], rows: [['Ø 22 cm', '22 cm', 'ongeveer 40 liter', 'ongeveer 400 liter'], ['Ø 46 cm', '45 cm', 'ongeveer 165 liter', 'ongeveer 1.650 liter'], ['Ø 94 cm', '89 cm', 'ongeveer 695 liter', 'ongeveer 6.950 liter']], note: 'Berekend uit de diameter. Met een pomp kunt u ook water uit een sloot of vijver gebruiken.' }
+      },
+      {
+        h: 'Waar gebruikt u een mobiele waterkering?',
+        list: ['Voor een voordeur, garagedeur of roldeur van een bedrijfspand.', 'Rond een kelderingang, pompput of schakelkast.', 'Langs een straat of terrein, om water om te leiden naar een plek waar het geen schade doet.', 'Als calamiteitenvoorraad: leeg en opgevouwen neemt hij weinig ruimte in.'],
+        after: ['Een kering sluit het best op een vlakke, schone ondergrond. Hoe u zich voorbereidt op hoog water, leest u in [uw bedrijf beschermen tegen wateroverlast](/kennisbank/je-bedrijf-beschermen-tegen-wateroverlast/).']
+      }
+    ]
+  },
+  'decontaminatiematten-voertuigen': {
+    sections: [
+      {
+        h: 'Welke maat past bij uw voertuig?',
+        p: ['Meet de lengte en breedte van het grootste voertuig en houd rondom ruimte over om erlangs te lopen met een spuitlans.'],
+        table: { head: ['Decontaminatiemat', 'Afmetingen', 'Inhoud', 'Randhoogte'], rows: [['[Standaard](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/decontaminatiemat-voertuigen/)', '9,62 × 3,66 m', '6.690 liter', '20 cm'], ['[Groot](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/decontaminatiemat-voertuigen-12x5/)', '12,66 × 5,20 m', '12.508 liter', '20 cm']] }
+      },
+      {
+        h: 'Zo gebruikt u de mat bij een inzet',
+        steps: [
+          { t: 'Uitrollen', d: 'Leg de mat op een vlakke plek zonder scherpe stenen en blaas de randen op.' },
+          { t: 'Inrijden', d: 'Rijd het voertuig stapvoets de mat op.' },
+          { t: 'Reinigen', d: 'Spoel het voertuig af. Het verontreinigde water blijft binnen de randen.' },
+          { t: 'Afpompen', d: 'Pomp het water naar een dichte tank, bijvoorbeeld een [afvalwatertank](/producten/flexibele-tanks/afvalwatertanks/), en voer het af volgens uw protocol.' }
+        ],
+        after: ['Voor mensen en beschermende kleding is er een apart [decontaminatiebad voor personen](/producten/opvang-en-spill-containment/decontaminatiebaden-personen/). Voor gewoon wassen zonder besmetting volstaat een [wasmat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/).']
+      }
+    ]
+  },
   'industriele-water-en-buffertanks': {
     sections: [
       {
@@ -121,6 +173,11 @@ export default {
       {
         h: 'Alle tanks voor water op locatie vergelijken',
         p: ['Moet het water op één plek blijven, of heeft u meer nodig dan op een aanhanger past? Op de pagina [tijdelijke wateropslag en mobiele watervoorziening](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) vergelijkt u alle tanks: van 500 liter tot 300 m³, voor de bouwplaats, evenementen, landbouw en bluswater. Voor een zwembad leest u [zwembadwater tijdelijk opslaan](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      },
+      {
+        h: 'Hoeveel water mag u vervoeren?',
+        p: ['Een liter water weegt een kilo. Een tank met 1.000 liter is dus 1.000 kg lading, nog zonder de tank en de pomp. Kijk op het kentekenbewijs van de aanhanger of pick-up hoeveel laadvermogen er is, en kies de tank daarop.'],
+        list: ['Leg de tank op een vlakke laadvloer zonder scherpe randen of schroeven.', 'Verdeel het gewicht goed over de assen.', 'Zet de tank vast, zodat hij niet kan schuiven bij remmen of in een bocht.', 'Rijd rustig: water in een halfvolle tank beweegt mee.']
       }
     ]
   },
@@ -143,7 +200,7 @@ export default {
         image: { src: IMG + 'wasmat-met-oprijstroken.jpg', alt: 'Wasmat met rode oprijstroken', caption: 'Standaardwasmat met oprijstroken. Voor grotere voertuigen maakt de fabrikant een wasmat op maat.' },
         p: [
           'De wasmatten van 6 × 3 m en 8 × 4 m zijn bedoeld voor auto\'s, bestelbussen en andere kleine voertuigen. Voor motoren is er de wasmat van 2,6 × 1,5 m.',
-          'Wast u vrachtwagens, bussen, trekkers of andere landbouwvoertuigen? Dan laat u een [wasmat op maat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) maken. Geef de afmetingen van het grootste voertuig door; u ontvangt een offerte.'
+          'Wast u vrachtwagens, bussen, trekkers of andere landbouwvoertuigen? Dan laat u een [wasmat op maat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) maken. Geef de afmetingen van het grootste voertuig door; u ontvangt een offerte. Gaat het niet om wassen maar om lekkende brandstof of olie? Dan heeft u een [inrijdbare lekbak voor voertuigen](/flexibele-lekbak/voor-voertuigen/) nodig.'
         ]
       }
     ]
@@ -168,6 +225,20 @@ export default {
         h: 'Opbouw van het decontaminatiebad',
         p: ['Het bad heeft opblaasbare randen van 20 cm hoog. U vouwt het uit, blaast de randen op en het bad is klaar voor gebruik. Na de inzet laat u het leeglopen, vouwt u het op en neemt u het mee.'],
         image: { src: IMG + 'decontaminatiemat-personen-3.jpg', alt: 'Decontaminatiebad voor personen met opblaasbare randen, leeg', caption: 'Het decontaminatiebad, leeg en met opgeblazen randen.' }
+      },
+      {
+        h: 'Van ontsmetten tot afvoeren',
+        steps: [
+          { t: 'Neerleggen', d: 'Vouw het bad uit op een vlakke plek zonder scherpe voorwerpen en zet de randen op. Gereedschap is niet nodig.' },
+          { t: 'Afspoelen', d: 'De persoon staat in het bad. De rand van 20 cm houdt het spoelwater binnen.' },
+          { t: 'Afpompen', d: 'Sluit het bad aan op een afvoer- of opslagsysteem, bijvoorbeeld een [flexibele afvalwatertank](/producten/flexibele-tanks/afvalwatertanks/).' },
+          { t: 'Afvoeren', d: 'Voer het verontreinigde water af volgens het protocol van uw organisatie.' }
+        ]
+      },
+      {
+        h: 'Welke maat kiest u?',
+        list: ['**2,45 × 2,00 m (931 liter):** voor één persoon tegelijk, bijvoorbeeld bij een kleine inzet of oefening.', '**3,97 × 2,00 m (1.509 liter):** meer ruimte voor een begeleider die helpt met afspoelen.', '**5,50 × 2,00 m (2.090 liter):** om mensen in een rij te laten doorlopen.'],
+        after: ['Moeten ook de voertuigen schoon? Bekijk de [decontaminatiematten voor voertuigen](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/).']
       }
     ]
   },
@@ -177,6 +248,15 @@ export default {
         h: 'Afvalwater tijdelijk opslaan',
         p: ['De Waterbase W is een dichte, verplaatsbare tank voor afvalwater en vuil water. Hij heeft geen vaste verankering nodig en staat volgens de fabrikant in ongeveer 30 minuten. Alle tanks voor water op locatie vergelijkt u bij [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
         image: { src: IMG + 'waterbase-w-3.jpg', alt: 'Gevulde flexibele tanks voor afvalwater naast elkaar op een terrein', caption: 'Meerdere gevulde Waterbase W-tanks naast elkaar.' }
+      },
+      {
+        h: 'Welke inhoud heeft u nodig?',
+        p: ['Reken uit hoeveel afvalwater er per dag bij komt en hoeveel dagen er tussen twee ophaalbeurten zitten. Neem daarna een maat groter, zodat een drukke dag of een late zuigwagen geen probleem is.'],
+        table: { head: ['Afvalwater per dag', 'Legen', 'Minimaal nodig', 'Passende tank'], rows: [['2 m³', '1 keer per week', '14 m³', '15 m³ of 25 m³'], ['5 m³', '1 keer per week', '35 m³', '50 m³'], ['10 m³', '1 keer per week', '70 m³', '75 m³ of 100 m³']], note: 'Rekenvoorbeeld. Vul uw eigen hoeveelheden in.' }
+      },
+      {
+        h: 'Waar zet u de tank neer?',
+        list: ['Kies een vlakke, stevige ondergrond zonder scherpe stenen. Een volle tank van 50 m³ weegt ongeveer 50 ton.', 'Zorg dat een zuigwagen erbij kan.', 'Houd rekening met de maten van de gevulde tank, van 6,50 × 2,84 m (10 m³) tot 18,60 × 11,74 m (250 m³).', 'Voor drinkwater is deze tank niet bedoeld. Kies dan een [drinkwatertank](/producten/flexibele-tanks/drinkwatertanks/).']
       }
     ]
   },
@@ -186,6 +266,15 @@ export default {
         h: 'Zo bouwt u een geluidsscherm',
         p: ['De Exnoiser-matten bevestigt u aan bouwhekken, steigers of andere constructies. Zo bouwt u een tijdelijk geluidsscherm rond een bouwplaats, boorlocatie of installatie.'],
         image: { src: IMG + 'exnoiser-3.jpg', alt: 'Monteur hangt een Exnoiser-geluidsmat op aan een scherm', caption: 'Een Exnoiser-mat wordt opgehangen.' }
+      },
+      {
+        h: 'Hoeveel matten heeft u nodig?',
+        p: ['Eén mat dekt in een scherm 2,00 × 1,05 m af, gemeten tussen de bevestigingspunten. Hangt u de matten liggend, dan komt u met twee rijen boven elkaar op 2,10 m hoogte.'],
+        table: { head: ['Lengte van het scherm', 'Hoogte', 'Aantal matten', 'Gewicht van de matten'], rows: [['4 m', '2,10 m', '4', '59 kg'], ['10 m', '2,10 m', '10', '148 kg'], ['20 m', '2,10 m', '20', '296 kg'], ['50 m', '2,10 m', '50', '740 kg']], note: 'Berekend met 14,8 kg per mat. Laat de constructie waar u ze aan hangt beoordelen op gewicht en windbelasting.' }
+      },
+      {
+        h: 'Geluidsscherm om een aggregaat of pomp',
+        p: ['Zet het scherm zo dicht mogelijk bij de geluidsbron en maak het hoger dan de machine. Houd wel afstand tot hete delen: de mat kan tegen maximaal +70 °C. Laat openingen vrij voor koeling en uitlaatgassen.', 'Staat het aggregaat op onverharde grond? Combineer het scherm dan met een [lekbak voor aggregaten](/flexibele-lekbak/voor-aggregaten/), zodat gelekte diesel of olie niet de bodem in trekt.']
       }
     ]
   },

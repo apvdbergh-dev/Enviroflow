@@ -50,11 +50,11 @@
       "popular": true,
       "image": "Vier IBC's met vloeistof in een flexibele lekbak in een werkruimte, met een palletwagen ernaast",
       "short": "Lekbakken voor 1 t/m 10 IBC's, vaten, machines, voertuigen en werkplekken. Standaardmaten en maatwerk.",
-      "seoTitle": "Flexibele lekbak voor IBC en vaten | EnviroFlow",
-      "seoDescription": "Lekbak voor IBC: flexibele lekbakken voor 1, 2, 4 of 10 IBC's en voor vaten, in PVC of EVA, met ruim 110% opvang volgens PGS 15. Prijzen excl. btw.",
+      "seoTitle": "Flexibele lekbak kopen: IBC, vaten, voertuigen | EnviroFlow",
+      "seoDescription": "Flexibele lekbak kopen? {aantal} uitvoeringen voor IBC's, vaten, aggregaten en voertuigen, vanaf {vanafprijs} excl. btw. In PVC of EVA, ook op maat.",
       "intro": [
-        "Een lekbak voor IBC's vangt lekkende olie of chemicaliën op, zodat niets in de vloer, de bodem of het riool komt. Wij leveren flexibele lekbakken voor 1, 2, 4 en 10 IBC's van 1.000 liter, in PVC (Starter) of EVA (Plus), vanaf {prijs:opvangbak-starter-1-ibc} excl. btw. Elke maat vangt meer op dan de 1.100 liter die PGS 15 vraagt voor één volle IBC.",
-        "Er zijn ook lekbakken voor vaten, aggregaten en voertuigen. Een flexibele lekbak (spill containment berm) is licht, staat er in enkele minuten en vouwt u leeg weer op. Daarom heet hij ook opvouwbare of mobiele lekbak."
+        "Een flexibele lekbak is een opvouwbare opvangbak van sterk doek die lekkende olie, brandstof of chemicaliën opvangt, zodat niets in de vloer, de bodem of het riool komt. Wij leveren ze voor 1 t/m 10 IBC's, vaten, aggregaten en voertuigen, in PVC (Starter) of EVA (Plus), vanaf {prijs:opvangbak-starter-1-vat} excl. btw.",
+        "Een lekbak voor een IBC begint bij {prijs:opvangbak-starter-1-ibc} excl. btw. Elke IBC-maat vangt meer op dan de 1.100 liter die PGS 15 vraagt voor één volle IBC van 1.000 liter. De bak is licht, staat er in enkele minuten en vouwt u leeg weer op. Daarom heet hij ook opvouwbare of mobiele lekbak (spill containment berm)."
       ],
       "applications": [
         "IBC lekbak voor 1 t/m 10 IBC's",
@@ -64,12 +64,30 @@
         "Tijdelijke werkplekken en onderhoudslocaties"
       ],
       "faq": [
-        { "q": "Welke lekbak heb ik nodig voor een IBC?", "a": "Voor één IBC van 1.000 liter is er een opvangbak van 2,16 × 1,60 m met een opvangcapaciteit van 1.149 liter. Voor 2, 4 of 10 IBC's zijn er grotere standaardmaten. Ze zijn er in PVC (Starter) en in EVA (Plus)." },
-        { "q": "Hoeveel liter moet een IBC lekbak kunnen opvangen?", "a": "Voor één volle IBC van 1.000 liter minimaal 1.100 liter: 110% van de grootste verpakking, volgens PGS 15. De lekbak voor 1 IBC vangt 1.149 liter op." },
-        { "q": "Mag ik meerdere IBC's in één lekbak zetten?", "a": "Ja, als de bak groot genoeg is: minimaal 110% van de grootste IBC, of 10% van de totale inhoud als dat meer is. Voor 2 tot 11 volle IBC's van 1.000 liter is dat 1.100 liter. Zet alleen stoffen bij elkaar die niet met elkaar reageren." },
-        { "q": "Wat kost een lekbak voor een IBC?", "a": "Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} excl. btw in PVC en {prijs:opvangbak-1-ibc} excl. btw in EVA. Voor vaten begint het bij {prijs:opvangbak-starter-1-vat} excl. btw. Voor grotere aantallen of maatwerk maken wij graag een offerte." },
-        { "q": "Is een PVC of een EVA lekbak beter?", "a": "EVA is sterker, tegen veel meer stoffen bestand (geschikt voor diesel; benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies." },
-        { "q": "Wat is de levertijd van een flexibele lekbak?", "a": "De levertijd is ongeveer 4 weken. Heeft u haast? Vraag dan naar maten die sneller leverbaar zijn." }
+        {
+          "q": "Welke lekbak heb ik nodig voor een IBC?",
+          "a": "Voor één IBC van 1.000 liter is er een opvangbak van 2,16 × 1,60 m met een opvangcapaciteit van 1.149 liter. Voor 2, 4 of 10 IBC's zijn er grotere standaardmaten. Ze zijn er in PVC (Starter) en in EVA (Plus)."
+        },
+        {
+          "q": "Hoeveel liter moet een IBC lekbak kunnen opvangen?",
+          "a": "Voor één volle IBC van 1.000 liter minimaal 1.100 liter: 110% van de grootste verpakking, volgens PGS 15. De lekbak voor 1 IBC vangt 1.149 liter op."
+        },
+        {
+          "q": "Mag ik meerdere IBC's in één lekbak zetten?",
+          "a": "Ja, als de bak groot genoeg is: minimaal 110% van de grootste IBC, of 10% van de totale inhoud als dat meer is. Voor 2 tot 11 volle IBC's van 1.000 liter is dat 1.100 liter. Zet alleen stoffen bij elkaar die niet met elkaar reageren."
+        },
+        {
+          "q": "Wat kost een lekbak voor een IBC?",
+          "a": "Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} excl. btw in PVC en {prijs:opvangbak-1-ibc} excl. btw in EVA. Voor vaten begint het bij {prijs:opvangbak-starter-1-vat} excl. btw. Voor grotere aantallen of maatwerk maken wij graag een offerte."
+        },
+        {
+          "q": "Is een PVC of een EVA lekbak beter?",
+          "a": "EVA is sterker, tegen veel meer stoffen bestand (geschikt voor diesel; benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies."
+        },
+        {
+          "q": "Wat is de levertijd van een flexibele lekbak?",
+          "a": "De levertijd is ongeveer 4 weken. Heeft u haast? Vraag dan naar maten die sneller leverbaar zijn."
+        }
       ],
       "imageSrc": "/assets/img/producten/sfeer-opslag-vaten.jpg",
       "h1": "Flexibele lekbak voor IBC's en vaten",
@@ -566,12 +584,30 @@
         "Opslag van andere vloeibare meststoffen"
       ],
       "faq": [
-        { "q": "Welke maten UAN-tanks zijn er?", "a": "De Farmer type U is er in dertien maten van 10 tot 265 m³: van 5,81 × 3,20 m (10 m³) tot 17,67 × 14,80 m (265 m³). Vanaf 100 m³ heeft de tank een extra vulaansluiting." },
-        { "q": "Welke meststoffen mogen erin?", "a": "UAN en andere vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%." },
-        { "q": "Wat kost een tank voor vloeibare meststoffen?", "a": "De prijs hangt af van de maat en de uitvoering, bijvoorbeeld met of zonder opvangmembraan. Vraag een offerte aan, dan krijgt u een prijs voor uw situatie." },
-        { "q": "Is een opvangmembraan nodig?", "a": "De fabrikant adviseert de tank in een extra opvangmembraan te plaatsen, als tweede tankwand. Dat membraan is optioneel leverbaar." },
-        { "q": "Kan de tank buiten staan bij vorst?", "a": "Ja. Volgens de fabrikant is het gelakte, UV-bestendige PVC-weefsel van 1.300 g/m² bestand tegen vorst tot −30 °C." },
-        { "q": "Mag ik zelf een UAN-tank op het erf zetten?", "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Wij denken graag mee over de plek en de maat." }
+        {
+          "q": "Welke maten UAN-tanks zijn er?",
+          "a": "De Farmer type U is er in dertien maten van 10 tot 265 m³: van 5,81 × 3,20 m (10 m³) tot 17,67 × 14,80 m (265 m³). Vanaf 100 m³ heeft de tank een extra vulaansluiting."
+        },
+        {
+          "q": "Welke meststoffen mogen erin?",
+          "a": "UAN en andere vloeibare minerale meststoffen met een pH van 3 tot 10 en een alcoholgehalte onder 4%."
+        },
+        {
+          "q": "Wat kost een tank voor vloeibare meststoffen?",
+          "a": "De prijs hangt af van de maat en de uitvoering, bijvoorbeeld met of zonder opvangmembraan. Vraag een offerte aan, dan krijgt u een prijs voor uw situatie."
+        },
+        {
+          "q": "Is een opvangmembraan nodig?",
+          "a": "De fabrikant adviseert de tank in een extra opvangmembraan te plaatsen, als tweede tankwand. Dat membraan is optioneel leverbaar."
+        },
+        {
+          "q": "Kan de tank buiten staan bij vorst?",
+          "a": "Ja. Volgens de fabrikant is het gelakte, UV-bestendige PVC-weefsel van 1.300 g/m² bestand tegen vorst tot −30 °C."
+        },
+        {
+          "q": "Mag ik zelf een UAN-tank op het erf zetten?",
+          "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Wij denken graag mee over de plek en de maat."
+        }
       ],
       "imageSrc": "/assets/img/producten/farmer-u.jpg",
       "h1": "Vloeibare meststoftank voor UAN en vloeibare kunstmest"
@@ -598,12 +634,30 @@
         "Tijdelijke opslag bij verbouw of calamiteiten"
       ],
       "faq": [
-        { "q": "Welke maten mestzakken zijn er?", "a": "De Farmer type S is er in zes maten van 50 tot 300 m³: van 8,78 × 7,20 m (50 m³) tot 20,64 × 12,65 m (300 m³). De mestzak is geschikt voor drijfmest, digestaat en andere natuurlijke meststoffen." },
-        { "q": "Wat kost een mestzak?", "a": "De prijs hangt af van de maat en de uitvoering. Vraag een offerte aan met de inhoud die u nodig heeft, dan krijgt u een prijs voor uw situatie." },
-        { "q": "Mag ik zomaar een mestzak neerleggen?", "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Onder 'Welke regels gelden voor mestopslag?' op deze pagina staan de officiële regels voor een mestbassin, met de bron." },
-        { "q": "Hoeveel garantie geldt op een mestzak?", "a": "De fabrikant geeft 10 jaar garantie op de lekdichtheid. Het weefsel is gelakt, PVC-gecoat en weegt 1.300 g/m², met een treksterkte van 4.300 N/5 cm." },
-        { "q": "Beperkt een mestzak de geur?", "a": "Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat, en beperkt het de uitstoot van gassen en geur." },
-        { "q": "Kan ik een mestzak verplaatsen?", "a": "Ja. Leeg kunt u de zak opvouwen en op een andere plek opnieuw gebruiken." }
+        {
+          "q": "Welke maten mestzakken zijn er?",
+          "a": "De Farmer type S is er in zes maten van 50 tot 300 m³: van 8,78 × 7,20 m (50 m³) tot 20,64 × 12,65 m (300 m³). De mestzak is geschikt voor drijfmest, digestaat en andere natuurlijke meststoffen."
+        },
+        {
+          "q": "Wat kost een mestzak?",
+          "a": "De prijs hangt af van de maat en de uitvoering. Vraag een offerte aan met de inhoud die u nodig heeft, dan krijgt u een prijs voor uw situatie."
+        },
+        {
+          "q": "Mag ik zomaar een mestzak neerleggen?",
+          "a": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Onder 'Welke regels gelden voor mestopslag?' op deze pagina staan de officiële regels voor een mestbassin, met de bron."
+        },
+        {
+          "q": "Hoeveel garantie geldt op een mestzak?",
+          "a": "De fabrikant geeft 10 jaar garantie op de lekdichtheid. Het weefsel is gelakt, PVC-gecoat en weegt 1.300 g/m², met een treksterkte van 4.300 N/5 cm."
+        },
+        {
+          "q": "Beperkt een mestzak de geur?",
+          "a": "Volgens de fabrikant is het weefsel speciaal bedoeld voor contact met natuurlijke meststoffen en digestaat, en beperkt het de uitstoot van gassen en geur."
+        },
+        {
+          "q": "Kan ik een mestzak verplaatsen?",
+          "a": "Ja. Leeg kunt u de zak opvouwen en op een andere plek opnieuw gebruiken."
+        }
       ],
       "imageSrc": "/assets/img/producten/farmer-s.jpg",
       "h1": "Mestzak voor drijfmest en digestaat"

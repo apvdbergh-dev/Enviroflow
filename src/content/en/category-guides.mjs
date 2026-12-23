@@ -3,6 +3,58 @@
 const IMG = '/assets/img/producten/';
 
 export default {
+  'dekzeilen-en-hoezen': {
+    sections: [
+      {
+        h: 'Measuring for a tarpaulin or cover',
+        steps: [
+          { t: 'Length, width and height', d: 'Measure at the widest and highest point, including protruding parts.' },
+          { t: 'How far down should it reach?', d: 'To the ground, or to a certain height? Let us know.' },
+          { t: 'Openings', d: 'Note where an exhaust, hose, handle or control panel must stay free.' },
+          { t: 'Fastening', d: 'Decide whether you want to tie it down, tension it or slide it over.' },
+          { t: 'Photos', d: 'Send a few photos from all sides. That prevents misunderstandings.' }
+        ],
+        after: ['With this information we make a proposal with version and price. [Request a custom tarpaulin or cover](/producten/overige-oplossingen/dekzeilen-en-hoezen/dekzeil-op-maat/).']
+      },
+      {
+        h: 'Tarpaulin or cover?',
+        p: ['A **tarpaulin** is flat and goes over storage, materials or a machine. It is quick to remove and can be used for more than one thing. A **cover** has the shape of the equipment and fits all around. Choose a cover if something stays outside for a long time and always has the same shape.', 'Is the machine outside in a spill tray? Then a tarpaulin also keeps rain out of the tray. Rainwater reduces the containment capacity of a [flexible spill tray](/flexibele-lekbak/).']
+      }
+    ]
+  },
+  'mobiele-waterkeringen': {
+    sections: [
+      {
+        h: 'How much water do you need to fill the barrier?',
+        p: ['A water-filled barrier gets its weight from the water itself. So you need a tap, hydrant or pump nearby. This is the volume per version:'],
+        table: { head: ['Version', 'Height when filled', 'Water per metre', 'Water for 10 metres'], rows: [['Ø 22 cm', '22 cm', 'about 40 litres', 'about 400 litres'], ['Ø 46 cm', '45 cm', 'about 165 litres', 'about 1,650 litres'], ['Ø 94 cm', '89 cm', 'about 695 litres', 'about 6,950 litres']], note: 'Calculated from the diameter. With a pump you can also use water from a ditch or pond.' }
+      },
+      {
+        h: 'Where do you use a mobile flood barrier?',
+        list: ['In front of an entrance, garage door or roller door of business premises.', 'Around a basement entrance, pump pit or switch cabinet.', 'Along a street or site, to divert water to a place where it does no damage.', 'As emergency stock: empty and folded it takes up little space.'],
+        after: ['A barrier seals best on a flat, clean surface. How to prepare for high water is explained in [protecting your business against flooding](/kennisbank/je-bedrijf-beschermen-tegen-wateroverlast/).']
+      }
+    ]
+  },
+  'decontaminatiematten-voertuigen': {
+    sections: [
+      {
+        h: 'Which size suits your vehicle?',
+        p: ['Measure the length and width of the largest vehicle and leave room all around to walk past with a spray lance.'],
+        table: { head: ['Decontamination mat', 'Dimensions', 'Capacity', 'Edge height'], rows: [['[Standard](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/decontaminatiemat-voertuigen/)', '9.62 × 3.66 m', '6,690 litres', '20 cm'], ['[Large](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/decontaminatiemat-voertuigen-12x5/)', '12.66 × 5.20 m', '12,508 litres', '20 cm']] }
+      },
+      {
+        h: 'Using the mat during deployment',
+        steps: [
+          { t: 'Roll out', d: 'Lay the mat on a flat spot without sharp stones and inflate the edges.' },
+          { t: 'Drive in', d: 'Drive the vehicle onto the mat at walking pace.' },
+          { t: 'Clean', d: 'Rinse the vehicle. The contaminated water stays inside the edges.' },
+          { t: 'Pump out', d: 'Pump the water into a closed tank, for example a [waste water tank](/producten/flexibele-tanks/afvalwatertanks/), and dispose of it according to your protocol.' }
+        ],
+        after: ['For people and protective clothing there is a separate [decontamination bath for people](/producten/opvang-en-spill-containment/decontaminatiebaden-personen/). For ordinary washing without contamination a [wash mat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/) is enough.']
+      }
+    ]
+  },
   'industriele-water-en-buffertanks': {
     sections: [
       {
@@ -117,6 +169,11 @@ export default {
       {
         h: 'Compare all tanks for water on location',
         p: ['Does the water need to stay in one place, or do you need more than fits on a trailer? On the page [temporary water storage and mobile water supply](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/) you can compare all tanks: from 500 litres to 300 m³, for construction sites, events, agriculture and fire water. For a swimming pool, read [storing swimming pool water temporarily](/kennisbank/zwembadwater-tijdelijk-opslaan/).']
+      },
+      {
+        h: 'How much water can you transport?',
+        p: ['A litre of water weighs one kilo. A tank with 1,000 litres is therefore 1,000 kg of cargo, not counting the tank and the pump. Check the payload in the registration document of the trailer or pick-up and choose the tank accordingly.'],
+        list: ['Lay the tank on a flat loading floor without sharp edges or screws.', 'Spread the weight well over the axles.', 'Secure the tank so that it cannot slide when braking or in a bend.', 'Drive calmly: water in a half-full tank moves along.']
       }
     ]
   },
@@ -139,7 +196,7 @@ export default {
         image: { src: IMG + 'wasmat-met-oprijstroken.jpg', alt: 'Wash mat with red drive-on strips', caption: 'Standard wash mat with drive-on strips. For larger vehicles the manufacturer makes a custom wash mat.' },
         p: [
           'The 6 × 3 m and 8 × 4 m wash mats are intended for cars, vans and other small vehicles. For motorcycles there is the 2.6 × 1.5 m wash mat.',
-          'Do you wash lorries, buses, tractors or other agricultural vehicles? Then have a [custom-made wash mat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) made. Send us the dimensions of the largest vehicle and you will receive a quote.'
+          'Do you wash lorries, buses, tractors or other agricultural vehicles? Then have a [custom-made wash mat](/producten/opvang-en-spill-containment/wasmatten-voertuigen/wasmat-op-maat/) made. Send us the dimensions of the largest vehicle and you will receive a quote. Is it not about washing but about leaking fuel or oil? Then you need a [drive-in spill tray for vehicles](/flexibele-lekbak/voor-voertuigen/).'
         ]
       }
     ]
@@ -164,6 +221,20 @@ export default {
         h: 'How the decontamination bath is set up',
         p: ['The bath has inflatable edges 20 cm high. You unfold it, inflate the edges and the bath is ready for use. After deployment you deflate it, fold it up and take it with you.'],
         image: { src: IMG + 'decontaminatiemat-personen-3.jpg', alt: 'Personnel decontamination bath with inflatable edges, empty', caption: 'The decontamination bath, empty and with inflated edges.' }
+      },
+      {
+        h: 'From decontamination to disposal',
+        steps: [
+          { t: 'Put it down', d: 'Unfold the bath on a flat spot without sharp objects and raise the edges. No tools needed.' },
+          { t: 'Rinse', d: 'The person stands in the bath. The 20 cm edge keeps the rinse water inside.' },
+          { t: 'Pump out', d: 'Connect the bath to a drainage or storage system, for example a [flexible waste water tank](/producten/flexibele-tanks/afvalwatertanks/).' },
+          { t: 'Dispose', d: 'Dispose of the contaminated water according to the protocol of your organisation.' }
+        ]
+      },
+      {
+        h: 'Which size do you choose?',
+        list: ['**2.45 × 2.00 m (931 litres):** for one person at a time, for example for a small deployment or exercise.', '**3.97 × 2.00 m (1,509 litres):** more room for an assistant who helps with rinsing.', '**5.50 × 2.00 m (2,090 litres):** to let people walk through in a line.'],
+        after: ['Do the vehicles need cleaning too? See the [decontamination mats for vehicles](/producten/opvang-en-spill-containment/decontaminatiematten-voertuigen/).']
       }
     ]
   },
@@ -173,6 +244,15 @@ export default {
         h: 'Storing waste water temporarily',
         p: ['The Waterbase W is a closed, portable tank for waste water and dirty water. It needs no fixed anchoring and, according to the manufacturer, can be set up in about 30 minutes. Compare all tanks for water on site under [temporary water storage](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/).'],
         image: { src: IMG + 'waterbase-w-3.jpg', alt: 'Filled flexible waste water tanks side by side on a site', caption: 'Several filled Waterbase W tanks side by side.' }
+      },
+      {
+        h: 'What capacity do you need?',
+        p: ['Work out how much waste water is added per day and how many days there are between two collections. Then go one size up, so that a busy day or a late vacuum truck is not a problem.'],
+        table: { head: ['Waste water per day', 'Emptying', 'Minimum needed', 'Suitable tank'], rows: [['2 m³', 'once a week', '14 m³', '15 m³ or 25 m³'], ['5 m³', 'once a week', '35 m³', '50 m³'], ['10 m³', 'once a week', '70 m³', '75 m³ or 100 m³']], note: 'Example calculation. Fill in your own quantities.' }
+      },
+      {
+        h: 'Where do you put the tank?',
+        list: ['Choose a flat, firm surface without sharp stones. A full 50 m³ tank weighs about 50 tonnes.', 'Make sure a vacuum truck can reach it.', 'Allow for the size of the filled tank, from 6.50 × 2.84 m (10 m³) to 18.60 × 11.74 m (250 m³).', 'This tank is not meant for drinking water. For that, choose a [drinking water tank](/producten/flexibele-tanks/drinkwatertanks/).']
       }
     ]
   },
@@ -182,6 +262,15 @@ export default {
         h: 'How to build a noise barrier',
         p: ['You attach the Exnoiser mats to construction fences, scaffolding or other structures. This creates a temporary noise barrier around a construction site, drilling site or installation.'],
         image: { src: IMG + 'exnoiser-3.jpg', alt: 'Technician hanging an Exnoiser sound mat on a screen', caption: 'An Exnoiser mat being hung up.' }
+      },
+      {
+        h: 'How many mats do you need?',
+        p: ['In a screen, one mat covers 2.00 × 1.05 m, measured between the fixing points. If you hang the mats horizontally, two rows give a height of 2.10 m.'],
+        table: { head: ['Length of the screen', 'Height', 'Number of mats', 'Weight of the mats'], rows: [['4 m', '2.10 m', '4', '59 kg'], ['10 m', '2.10 m', '10', '148 kg'], ['20 m', '2.10 m', '20', '296 kg'], ['50 m', '2.10 m', '50', '740 kg']], note: 'Calculated with 14.8 kg per mat. Have the structure they hang on checked for weight and wind load.' }
+      },
+      {
+        h: 'A noise screen around a generator or pump',
+        p: ['Place the screen as close to the noise source as possible and make it higher than the machine. Keep a distance from hot parts: the mat can handle a maximum of +70 °C. Leave openings for cooling and exhaust gases.', 'Is the generator on unpaved ground? Combine the screen with a [spill tray for generators](/flexibele-lekbak/voor-aggregaten/), so that leaked diesel or oil does not soak into the soil.']
       }
     ]
   },

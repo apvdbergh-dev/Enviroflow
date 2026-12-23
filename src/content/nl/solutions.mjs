@@ -18,7 +18,7 @@ export default [
       'Is de opslag tijdelijk of permanent, en moet hij verplaatsbaar zijn?',
       'Hoeveel ruimte is er beschikbaar?'
     ],
-    more: "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u op de pagina [lekbak voor IBC's](/flexibele-lekbak/).",
+    more: "Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, met een rekenvoorbeeld, ziet u op de pagina [flexibele lekbak](/flexibele-lekbak/). Staan er vaten? Bekijk de [lekbakken voor vaten](/flexibele-lekbak/voor-vaten/).",
     categories: ['flexibele-opvangbakken', 'maatwerk'],
     sources: [{ label: 'Publicatiereeks Gevaarlijke Stoffen (PGS 15)', url: 'https://publicatiereeksgevaarlijkestoffen.nl/' }]
   },
@@ -133,7 +133,7 @@ export default [
       'Moet u geluidsoverlast voor omwonenden beperken?',
       'Hoe vaak verplaatst u de oplossing naar een volgend project?'
     ],
-    more: "Water nodig op de bouwplaats? Lees alles over [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Staan er IBC's met olie of chemicaliën? Bekijk de [lekbak voor IBC's](/flexibele-lekbak/).",
+    more: "Water nodig op de bouwplaats? Lees alles over [tijdelijke wateropslag](/kennisbank/tijdelijke-wateropslag-op-de-bouwplaats/). Staan er IBC's met olie of chemicaliën? Bekijk de [flexibele lekbak](/flexibele-lekbak/). Onder een aggregaat of pomp past een [lekbak voor aggregaten](/flexibele-lekbak/voor-aggregaten/).",
     categories: ['flexibele-opvangbakken', 'brandstoftanks', 'industriele-water-en-buffertanks', 'geluidsabsorberende-matten'],
     sources: []
   }

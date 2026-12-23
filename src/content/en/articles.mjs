@@ -185,7 +185,7 @@ export default [
       {
         h: 'Which spill tray suits your storage?',
         p: [
-          `A [flexible spill tray](${L.opvang}) is available in standard sizes for 1, 2, 4 or 10 IBCs, for drums, for a generator and for vehicles. The spill tray for one IBC has a containment capacity of 1,149 litres. According to the manufacturer, with the IBC in place at least 110% of the contents of the IBC remains available.`,
+          `A [flexible spill tray](${L.opvang}) is available in standard sizes for 1, 2, 4 or 10 IBCs, [for drums](/flexibele-lekbak/voor-vaten/), [for a generator](/flexibele-lekbak/voor-aggregaten/) and [for vehicles](/flexibele-lekbak/voor-voertuigen/). The spill tray for one IBC has a containment capacity of 1,149 litres. According to the manufacturer, with the IBC in place at least 110% of the contents of the IBC remains available.`,
           `If you store diesel, petrol or aggressive chemicals, choose the EVA version (for petrol: up to 6 months of contact). The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
         ]
       }
@@ -437,8 +437,8 @@ export default [
             ['2 IBCs', '{prijs:opvangbak-starter-2-ibc}', '{prijs:opvangbak-2-ibc}'],
             ['4 IBCs', '{prijs:opvangbak-starter-4-ibc}', '{prijs:opvangbak-4-ibc}'],
             ['10 IBCs', '{prijs:opvangbak-starter-10-ibc}', '{prijs:opvangbak-10-ibc}'],
-            ['Generator (3 × 1.5 m)', '{prijs:opvangbak-starter-aggregaat}', '{prijs:opvangbak-aggregaat}'],
-            ['Tanker truck', '{prijs:opvangbak-starter-voertuigen-tankwagen}', '{prijs:opvangbak-voertuigen-tankwagen}'],
+            ['[Generator (3 × 1.5 m)](/flexibele-lekbak/voor-aggregaten/)', '{prijs:opvangbak-starter-aggregaat}', '{prijs:opvangbak-aggregaat}'],
+            ['[Tanker truck](/flexibele-lekbak/voor-voertuigen/)', '{prijs:opvangbak-starter-voertuigen-tankwagen}', '{prijs:opvangbak-voertuigen-tankwagen}'],
             ['Truck', '{prijs:opvangbak-starter-voertuigen-vrachtwagen}', '{prijs:opvangbak-voertuigen-vrachtwagen}']
           ],
           note: 'Prices per unit, excluding VAT and transport. Current prices are always shown with the product in the webshop.'
@@ -918,7 +918,7 @@ export default [
       },
       {
         h: 'Containment under the generator',
-        p: [`A generator can leak itself too, for example during a malfunction or when refilling. A [spill tray for generators](${L.opvang}) of 2.91 × 1.50 m holds 1,451 litres and moves with you to the next project.`],
+        p: [`A generator can leak itself too, for example during a malfunction or when refilling. A [spill tray for generators](/flexibele-lekbak/voor-aggregaten/) of 2.91 × 1.50 m holds 1,451 litres and moves with you to the next project.`],
         image: { src: IMG + 'opvangbak-aggregaat.jpg', alt: 'Generator in a flexible spill tray', caption: 'A generator in a flexible spill tray: 1,451 litres of containment capacity.' }
       },
       {

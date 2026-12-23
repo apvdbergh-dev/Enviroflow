@@ -25,11 +25,13 @@ const rawContent = {
   sectors: (await import('./src/content/nl/sectors.mjs')).default,
   articles: (await import('./src/content/nl/articles.mjs')).default,
   guides: (await import('./src/content/nl/guides.mjs')).default,
-  categoryGuides: (await import('./src/content/nl/category-guides.mjs')).default
+  categoryGuides: (await import('./src/content/nl/category-guides.mjs')).default,
+  topics: (await import('./src/content/nl/topics.mjs')).default
 };
 // Kennisbankartikelen zijn lange teksten: de Engelse versie staat als eigen bestand (zelfde slugs).
 const articlesEn = (await import('./src/content/en/articles.mjs')).default;
 const guidesEn = (await import('./src/content/en/guides.mjs')).default;
+const topicsEn = (await import('./src/content/en/topics.mjs')).default;
 const categoryGuidesEn = (await import('./src/content/en/category-guides.mjs')).default;
 const enTable = existsSync(join(root, 'src/i18n/en-data.json')) ? readJson('src/i18n/en-data.json') : {};
 const version = Date.now().toString(36);
@@ -94,6 +96,7 @@ for (const lang of LANGS) {
   const solutions = tr(rawContent.solutions), sectors = tr(rawContent.sectors), articles = lang === 'en' ? articlesEn : rawContent.articles;
   const guides = lang === 'en' ? guidesEn : rawContent.guides;
   const categoryGuides = lang === 'en' ? categoryGuidesEn : rawContent.categoryGuides;
+  const topics = lang === 'en' ? topicsEn : rawContent.topics;
   if (missing.size && process.env.I18N_ALLOW_MISSING === '1') {
     console.warn(`(ontwikkelmodus) ${missing.size} vertaling(en) ontbreken nog`);
   } else if (missing.size) {
@@ -103,7 +106,7 @@ for (const lang of LANGS) {
   const t = readJson(`src/i18n/${lang}.json`);
   const { groupById, categoryById } = catalog;
   const ctx = {
-    ...catalog, t, solutions, sectors, articles, categoryGuides, lang, version, inlineCss, cssHref,
+    ...catalog, t, solutions, sectors, articles, categoryGuides, topics, lang, version, inlineCss, cssHref,
     urls: {
       group: (g) => groupUrl(g),
       category: (c) => categoryUrl(c, groupById),
@@ -138,6 +141,7 @@ for (const lang of LANGS) {
   emit(shop.productsOverview(ctx));
   ctx.groups.forEach((g) => emit(shop.groupPage(g, ctx)));
   ctx.categories.forEach((c) => emit(shop.categoryPage(c, ctx)));
+  topics.forEach((x) => emit(shop.topicPage(x, ctx)));
   ctx.products.forEach((p) => emit(shop.productPage(p, ctx)));
   emit(shop.cartPage(ctx));
   emit(shop.checkoutPage(ctx));
@@ -187,6 +191,7 @@ for (const lang of LANGS) {
     ...solutions.filter((s) => !s.href).map((s) => ({ t: s.title, u: localPath(solutionUrl(s)), d: s.seoDescription, k: K.solution, x: s.tile })),
     ...sectors.map((s) => ({ t: s.name, u: localPath(`/sectoren/${s.slug}/`), d: s.intro, k: K.sector, x: s.liquids.join(' ') })),
     ...articles.map((a) => ({ t: a.title, u: localPath(`/kennisbank/${a.slug}/`), d: a.description, k: K.knowledge, x: '' })),
+    ...topics.map((x) => ({ t: x.h1, u: localPath(shop.topicUrl(x)), d: x.seoDescription, k: K.category || K.knowledge, x: x.tile })),
     ...guides.map((a) => ({ t: a.title, u: localPath(a.path), d: a.description, k: K.knowledge, x: '' }))
   ];
   writeFileSync(join(dist, `assets/data/search-index${suffix}.json`), JSON.stringify(searchIndex));
@@ -232,6 +237,11 @@ for (const lang of LANGS) {
 ## Producten
 
 ${cats.join('\n\n')}
+
+## Flexibele lekbak per toepassing
+
+- [Flexibele lekbak: alle maten en prijzen](${B}/flexibele-lekbak/)
+${topics.map((x) => `- [${x.h1}](${B}${shop.topicUrl(x)}): ${x.seoDescription}`).join('\n')}
 
 ## Kennisbank
 

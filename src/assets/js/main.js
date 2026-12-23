@@ -159,7 +159,7 @@
     item.addEventListener('pointerleave', function (e) {
       if (e.pointerType !== 'mouse' || !desktop.matches) return;
       clearTimeout(tIn);
-      tOut = setTimeout(function () { if (btn && btn.getAttribute('aria-expanded') === 'true' && !item.matches(':hover')) setPanel(btn, false); else markRest(); }, 260);
+      clearTimeout(tOut); tOut = setTimeout(function away() { if (!btn || btn.getAttribute('aria-expanded') !== 'true') return markRest(); if (item.matches(':hover')) tOut = setTimeout(away, 180); else setPanel(btn, false); }, 260); // meldt de browser nog 'erboven', dan straks opnieuw kijken
     });
     if (!btn) return;
     btn.addEventListener('click', function () { clearTimeout(tIn); var open = btn.getAttribute('aria-expanded') !== 'true'; closeSearch(); setPanel(btn, open); if (open && !desktop.matches) setTimeout(function () { panelOf(btn).querySelector('[data-panel-back]').focus({ preventScroll: true }); }, 60); });
