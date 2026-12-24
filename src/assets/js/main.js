@@ -397,11 +397,17 @@
   /** Hoeveel hoogte is er per hoofdstuk over naast de tekst? Daar komt het beeld; zo loopt tekst nooit door de machine. */
   function rooms(a) {
     if (!a.film) return; var H = a.box.offsetHeight; var y = function (el) { var t = 0; for (; el && el !== a.box; el = el.offsetParent) t += el.offsetTop; return t; };
-    var pic = a.el.querySelector('.scene__poster'), foot = 40;
+    var pic = a.el.querySelector('.scene__poster'), foot = 40 + over;
     var list = a.marks.map(function (p) { if (!p) return { p: 0, y0: y(pic) / H, y1: (y(pic) + pic.offsetHeight) / H }; var low = 0; a.steps.forEach(function (s) { if ((s.word ? p > .6 && p < .67 : p >= s.a && p <= s.b) && s.el.offsetHeight < H * .9) low = Math.max(low, y(s.el) + s.el.offsetHeight); }); return { p: p, y0: Math.min(.8, (low + 8) / H), y1: 1 - foot / H }; });
     var key = JSON.stringify(list); if (key === a.key) return; a.key = key; a.room = list; if (a.api) a.api.call('room', [list]);
   }
-  var remeasure = function () { hh = 0; actors.forEach(function (a) { a.measure(); }); run(); };
+  /** Op sommige telefoons is de knoppenbalk hoger (veegstreepje van de iPhone) en valt hij over het beeld: dan schuift de onderste regel mee omhoog. */
+  var over = 0; function cover() {
+    var bar = document.querySelector('.mobile-bar'), pin = root.classList.contains('v3d') && document.querySelector('.scene--pin .scene__pin'); if (!bar || !pin) return;
+    var o = phone.matches ? Math.max(0, Math.round(headerH() + pin.offsetHeight - bar.offsetTop)) : 0; if (o !== over) { over = o; root.style.setProperty('--over', o + 'px'); }
+  }
+  cover(); actors.forEach(function (a) { a.measure(); });
+  var remeasure = function () { hh = 0; cover(); actors.forEach(function (a) { a.measure(); }); run(); };
   function paintText(a, p) {
     a.steps.forEach(function (s) { var on = p >= s.a && p <= (!a.snap ? s.b : s.word ? .672 : s.b === .07 ? .025 : s.b) && !(a.snap && s.a === .86 && p < .95); /* telefoon: tekst pas in beeld als de machine eronder past */ if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (!s.word) return; if (a.snap) { if (s.near !== false) { s.near = false; s.el.style.transform = ''; } } else if (p > s.a - .05 && p < s.b + .05) { s.near = true; s.el.style.transform = 'translate3d(0,' + (((.5 - (p - s.a) / (s.b - s.a)) * 1.7 * innerHeight) - s.el.offsetHeight / 2).toFixed(1) + 'px,0)'; } else if (s.near) { s.near = false; s.el.style.transform = ''; } }); // wie snel doorscrolt, slaat een woord over: dan ook echt weg
     if (a.rail && a.steps.length) { a.rail.style.setProperty('--p', p.toFixed(3)); if (!a.steps.some(function (s) { return s.on; })) { var best = a.steps.filter(function (s) { return p > s.b; }).pop() || a.steps[0]; best.on = true; best.el.classList.add('is-on'); best.el.classList.remove('is-past'); best.past = undefined; } }

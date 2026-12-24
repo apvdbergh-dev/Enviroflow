@@ -412,7 +412,7 @@ export function layout(ctx, { path, altPath = path, title, description, body, cr
 <head>
 <meta charset="utf-8">
 <script>/* js: script aan. v3d: 3D mogelijk en geen voorkeur voor minder beweging. */(function(d){var c='js';try{if(window.WebGL2RenderingContext&&!matchMedia('(max-height: 480px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]no3d/.test(location.search))c+=' v3d'}catch(e){}d.className=c})(document.documentElement)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
