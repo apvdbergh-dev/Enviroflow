@@ -22,6 +22,8 @@
   --shadow-sm: none; --shadow: 0 14px 30px -18px rgba(6,39,29,.45); --shadow-lg: 0 30px 70px -24px rgba(6,39,29,.55);
   --ease-out: cubic-bezier(.2, .9, .25, 1); --ease-in-out: cubic-bezier(.7, 0, .2, 1); --ease-drawer: cubic-bezier(.3, .8, .1, 1);
   --container: 1360px; --gutter: 20px; --util-h: 0px; --header-h: 64px; --bar-h: 66px; --nav-h: 0px;
+  /* vaste ruimte voor de veegbalk van de telefoon; alleen 'bottom' beweegt mee, zo hoeft de browser tijdens het scrollen niets opnieuw in te delen */
+  --sab: env(safe-area-max-inset-bottom, 36px); --bar-low: calc(env(safe-area-inset-bottom, 0px) - var(--sab));
   --strap-img: linear-gradient(90deg, transparent 0 64px, var(--strap) 64px 82px) 0 0 / 82px 100%;
   interpolate-size: allow-keywords;
 }
@@ -485,7 +487,7 @@ html:not(.v3d) .film .scene__pin { align-items: start; }
 .subnav a { position: relative; display: flex; align-items: center; min-height: 54px; padding: 0 16px; white-space: nowrap; text-decoration: none; color: var(--ink-2); font-weight: 700; font-size: .9688rem; } .subnav li:first-child a { padding-left: 0; }
 .subnav a::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 5px; background: var(--strap); transform: scaleX(0); transition: transform 300ms var(--ease-out); transform-origin: left; } .subnav li:first-child a::after { left: 0; } .subnav a:hover, .subnav a.is-active { color: var(--deep); } .subnav a:hover::after, .subnav a.is-active::after { transform: none; }
 /* bestelbalk die in beeld komt zodra het bestelblok weg is */
-.buybar { position: fixed; opacity: .999; z-index: 96; left: 0; right: 0; bottom: 0; background: var(--rubber); color: #fff; transform: translateY(110%); visibility: hidden; transition: transform 420ms var(--ease-out), visibility 0s 420ms; padding-bottom: env(safe-area-inset-bottom, 0px); } .buybar.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out); } .buybar::before { content: ""; display: block; height: 7px; background: var(--strap-img); }
+.buybar { position: fixed; opacity: .999; z-index: 96; left: 0; right: 0; bottom: var(--bar-low); background: var(--rubber); color: #fff; transform: translateY(110%); visibility: hidden; transition: transform 420ms var(--ease-out), visibility 0s 420ms; padding-bottom: var(--sab); } .buybar.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out); } .buybar::before { content: ""; display: block; height: 7px; background: var(--strap-img); }
 .buybar__in { display: flex; align-items: center; gap: 12px 22px; min-height: 68px; padding-block: 8px; } .buybar__name { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: none; } .buybar .price { color: #fff; flex: 1; line-height: 1.15; } .buybar .price__vat, .buybar .price__alt { color: #C6CEC9; } .buybar .price__alt { display: none; } .buybar .price__vat { display: block; } @media (min-width: 760px) { .buybar__name { display: block; } .buybar .price { flex: none; } }
 @media (min-width: 960px) { .buybar .btn { min-width: 210px; } }
 
@@ -503,7 +505,9 @@ html:not(.v3d) .film .scene__pin { align-items: start; }
 .footer-bottom { border-top: 1px solid var(--line-dark); font-size: .875rem; } .footer-bottom__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; } .footer-bottom p { margin: 0; } .footer-bottom mark.placeholder { background: none; color: var(--accent); }
 .footer-legal { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; } .footer-legal a, .footer-legal button { color: var(--on-dark-2); font-size: .875rem; text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; } .footer-legal a:hover, .footer-legal button:hover { color: #fff; text-decoration: underline; }
 
-.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--rubber); opacity: .999; /* niet weghalen: anders knipt Chrome soms de bovenrand van het 3D-beeld eronder af */ transition: transform 300ms var(--ease-out); }
+.mobile-bar { position: fixed; left: 0; right: 0; bottom: var(--bar-low); z-index: 95; display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; padding: 8px 12px calc(8px + var(--sab)); background: var(--rubber); opacity: .999; /* niet weghalen: anders knipt Chrome soms de bovenrand van het 3D-beeld eronder af */ transition: transform 300ms var(--ease-out); }
+/* De balk loopt onzichtbaar door onder de schermrand. Schuift de browser zijn eigen balk weg, dan valt er nooit een gat onder de knoppen. */
+.mobile-bar::after, .buybar::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 180px; background: var(--rubber); pointer-events: none; }
 .mobile-bar__btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; font-weight: 700; text-decoration: none; color: #fff; border: 2px solid rgba(255,255,255,.4); } .mobile-bar__btn:hover { color: #fff; } .mobile-bar__btn--primary, .mobile-bar__btn--primary:hover { background: var(--strap); border-color: var(--strap); color: #160A04; }
 @media (min-width: 960px) { .mobile-bar { display: none; } }
 .has-buybar .buybar.is-on ~ .mobile-bar { transform: translateY(110%); }
