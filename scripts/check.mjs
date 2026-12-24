@@ -2,6 +2,7 @@
 // canonical naar zichzelf, kloppende hreflang, een volledige sitemap en geen doorverwijzingsketens.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const pages = [];
@@ -46,6 +47,8 @@ for (const file of pages) {
     const id = m[1]; if (!html.includes(`for="${id}"`) && !/type="(hidden|checkbox|radio)"/.test(m[0])) errors.push(`${rel}: input #${id} zonder label`);
   }
 }
+// een kapot script legt winkelwagen, menu en animaties stil: altijd eerst op schrijffouten controleren
+for (const f of readdirSync(join(dist, 'assets/js')).filter((x) => x.endsWith('.js'))) { try { execFileSync(process.execPath, ['--check', join(dist, 'assets/js', f)], { stdio: 'pipe' }); } catch (e) { errors.push(`/assets/js/${f}: schrijffout in het script (${String(e.stderr).split('\n').find((l) => /Error/.test(l))})`); } }
 for (const f of ['llms.txt', 'google-shopping.xml', 'sitemap.xml']) { const p = join(dist, f); if (existsSync(p) && /\{(?:prijs:[a-z0-9-]+|aantal|vanafprijs)\}/.test(readFileSync(p, 'utf8'))) errors.push(`/${f}: niet ingevulde verwijzing`); }
 // Hreflang: elke taalversie moet bestaan, indexeerbaar zijn en terugverwijzen (anders negeert Google de koppeling).
 for (const [rel, pg] of info) {
