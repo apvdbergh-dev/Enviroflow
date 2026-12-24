@@ -8,7 +8,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright'); const
 const out = new URL('../src/assets/img/scenes/', import.meta.url).pathname; mkdirSync(out, { recursive: true });
 const only = process.argv.slice(2); const cat = loadCatalog('nl'); const jobs = [];
 const ibc2 = sceneFor(cat.products.find((p) => p.id === 'opvangbak-2-ibc'));
-jobs.push(['home', 'home', { label: ['1.451 liter', '2,91 × 1,50 × 0,35 m'] }, 0, 1600, 900], ['home-m', 'home', { label: ['1.451 liter', ''] }, 0, 780, 1400], ['maatkiezer', 'picker', ibc2.spec, 1, 1200, 900]);
+jobs.push(['home', 'home', { label: ['1.451 liter', '2,91 × 1,50 × 0,35 m'] }, 0, 1600, 900], ['home-m', 'home', { label: ['1.451 liter', ''], phone: true }, 0, 1080, 900], ['maatkiezer', 'picker', ibc2.spec, 1, 1200, 900]);
 for (const p of cat.products) { const s = sceneFor(p); if (s) jobs.push([p.slug, s.kind, s.spec, POSE[s.kind], 1200, 900]); }
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const list = jobs.filter((j) => !only.length || only.includes(j[0])); const work = async () => { for (let j; (j = list.shift());) { const [name, kind, spec, p, w, h] = j; const pg = await b.newPage({ viewport: { width: w, height: h } });

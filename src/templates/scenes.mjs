@@ -12,7 +12,7 @@ const img = (name, alt, eager) => (file(poster(name)) ? `<img src="${poster(name
 /** Scène die blijft staan terwijl de stappen ernaast meelopen met het scrollen. */
 export function sceneBlock(sc, { id = 'beeld', title, name, alt, len = 340, next = '' }) {
   const pic = img(name, alt);
-  return `<section class="scene scene--pin scene--side scene--${sc.kind}" id="${id}" aria-labelledby="h-${id}" data-scene="${json({ kind: sc.kind, spec: sc.spec, readout: sc.readout, from: POSE[sc.kind] })}" style="--len:${len}">
+  return `<section class="scene scene--pin scene--side scene--${sc.kind}" id="${id}" aria-labelledby="h-${id}" data-scene="${json({ kind: sc.kind, spec: sc.spec, readout: sc.readout, from: POSE[sc.kind] })}" data-snaps="${sc.steps.map((s) => Math.min(1, s.to)).join(',')}" style="--len:${len};--n:${sc.steps.length}">
   <div class="scene__pin">
     ${pic.replace('<img ', '<img class="scene__poster" ')}
     <canvas class="scene__cv" aria-hidden="true"></canvas>

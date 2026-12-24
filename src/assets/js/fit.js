@@ -22,8 +22,8 @@
     paint(false);
     if (root.classList.contains('v3d') && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (api) api.see(seen); }).observe(stage);
-      var begin = function () { if (begin.d) return; begin.d = true; api = EF.stage(cv, 'picker', spec(cur), { goal: 1 }, function (m) { if (m.t === 'live') { stage.classList.add('is-live'); api.see(seen); } else if (m.t === 'lost' || m.t === 'fail') stage.classList.remove('is-live'); }); };
-      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); begin(); } }, { rootMargin: '300% 0px' });
+      var small = window.matchMedia('(max-width: 959px)').matches; var begin = function () { if (begin.d) return; if (small && !seen && EF.calm && !EF.calm()) { setTimeout(begin, 300); return; } begin.d = true; api = EF.stage(cv, 'picker', spec(cur), { goal: 1 }, function (m) { if (m.t === 'live') { stage.classList.add('is-live'); api.see(seen); } else if (m.t === 'lost' || m.t === 'fail') stage.classList.remove('is-live'); }); };
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); begin(); } }, { rootMargin: small ? '80% 0px' : '300% 0px' });
       var arm = function () { if (arm.d) return; arm.d = true; io.observe(stage); }; ['scroll', 'pointermove', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, { passive: true, once: true }); }); addEventListener('load', function () { setTimeout(arm, 1200); });
       // draaien met de muis of vinger
       var x0 = null, d0 = 0; stage.style.cursor = 'grab';

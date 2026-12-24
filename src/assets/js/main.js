@@ -362,7 +362,7 @@
   var canWorker = function () { if (canWorker.v === undefined) { try { canWorker.v = !!(window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen && new OffscreenCanvas(1, 1).getContext('webgl2')) && !/[?&]nowork/.test(location.search); } catch (e) { canWorker.v = false; } } return canWorker.v; };
   /** Start een scène op een canvas. on(bericht) krijgt 'live', 'row', 'pins', 'lost' en 'fail'. */
   EF.stage = function (cv, kind, spec, o, on) {
-    var base = { kind: kind, spec: spec || {}, w: cv.clientWidth, h: cv.clientHeight, ratio: window.devicePixelRatio || 1, small: Math.min(innerWidth, innerHeight) < 700, first: !!o.first, goal: o.goal || 0, from: o.from, pins: o.pins || [], assets: '/assets/3d/', ver: EF.v, font: '/assets/fonts/archivo-latin-wdth.woff2', full: FULL };
+    var base = { kind: kind, spec: spec || {}, w: cv.clientWidth, h: cv.clientHeight, ratio: window.devicePixelRatio || 1, small: Math.min(innerWidth, innerHeight) < 700, first: !!o.first, goal: o.goal || 0, from: o.from, room: o.room, pins: o.pins || [], assets: '/assets/3d/', ver: EF.v, font: '/assets/fonts/archivo-latin-wdth.woff2', full: FULL };
     var call, q = [];
     if (canWorker()) {
       var w = new Worker(sceneUrl); var off = cv.transferControlToOffscreen(); base.canvas = off; w.onmessage = function (e) { on(e.data); }; w.onerror = function (e) { on({ t: 'fail', why: e.message }); }; w.postMessage({ t: 'play', o: base }, [off]); call = function (t, a) { w.postMessage({ t: t, a: a }); };
@@ -374,43 +374,84 @@
   EF.no3d = function () { if (!root.classList.contains('v3d')) return; var y = document.elementFromPoint(innerWidth / 2, innerHeight / 2); root.classList.remove('v3d'); if (y && y.closest('.scene')) y.closest('.scene').scrollIntoView(); };
   var hh = 0; var headerH = function () { return hh || (hh = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64); };
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var actors = [];
+  var actors = []; var phone = window.matchMedia('(max-width: 959px)');
+  /* Op de telefoon gaat elke veeg precies één hoofdstuk verder, hoe hard er ook geveegd wordt: elk hoofdstuk heeft een vaste
+     stop (scroll-snap) en een vaste stand van de scène. De pagina bewaakt dan zelf het tempo, zodat tekst en beeld gelijk lopen.
+     De kop van een categorie speelt vanzelf af zodra hij in beeld is. */
   document.querySelectorAll('[data-scene]').forEach(function (el) {
     var cfg = JSON.parse(el.getAttribute('data-scene'));
     var a = { el: el, cfg: cfg, cv: el.querySelector('canvas'), box: el.querySelector('.scene__pin'), first: el.hasAttribute('data-first'), cur: 0, sent: -1, seen: false, near: false, api: null,
       steps: Array.prototype.map.call(el.querySelectorAll('[data-from]'), function (s) { return { el: s, a: parseFloat(s.getAttribute('data-from')), b: parseFloat(s.getAttribute('data-to')), word: s.classList.contains('film__word') }; }),
-      pins: Array.prototype.slice.call(el.querySelectorAll('[data-pin]')), rail: el.querySelector('.scene__steps'), read: el.querySelector('[data-readout]') };
+      pins: Array.prototype.slice.call(el.querySelectorAll('[data-pin]')), v: 0, t: 0, marks: (el.getAttribute('data-snaps') || '').split(',').filter(Boolean).map(Number), film: el.classList.contains('film'), rail: el.querySelector('.scene__steps'), read: el.querySelector('[data-readout]') };
     // plaats en hoogte één keer meten; tijdens het scrollen hoeft de browser dan niets uit te rekenen
-    a.measure = function () { if (!a.box) return; var r = el.getBoundingClientRect(); a.top = r.top + window.scrollY; a.run = Math.max(1, r.height - a.box.offsetHeight); a.wide = a.cv.clientWidth; };
-    a.goal = function () { return cfg.head !== undefined ? cfg.head + (1 - cfg.head) * clamp01(window.scrollY / Math.max(320, innerHeight * .7)) : clamp01((window.scrollY + headerH() - a.top) / a.run); };
+    a.measure = function () { if (!a.box) return; var r = el.getBoundingClientRect(); a.top = r.top + window.scrollY; a.run = Math.max(1, r.height - a.box.offsetHeight); a.wide = a.cv.clientWidth; a.snap = phone.matches && a.marks.length > 1; if (a.snap) rooms(a); };
+    a.own = function () { return a.snap || cfg.head !== undefined; }; // de pagina bepaalt het tempo, niet de scène
+    a.at = function () { return (window.scrollY + headerH() - a.top) / a.run * (a.marks.length - 1); };
+    a.goal = function () {
+      if (cfg.head !== undefined) return cfg.head; if (!a.snap) return clamp01((window.scrollY + headerH() - a.top) / a.run);
+      var x = a.at(), m = a.marks, n = m.length - 1; if (x <= 0) return a.film ? 0 : m[0] * clamp01(1 + x / .7); if (x >= n) return m[n]; var i = Math.floor(x); return m[i] + (m[i + 1] - m[i]) * (x - i);
+    };
+    if (a.marks.length > 1 && root.classList.contains('v3d')) a.marks.forEach(function (m, i) { var s = document.createElement('i'); s.className = 'scene__stop'; s.style.setProperty('--i', i); el.appendChild(s); });
     a.measure(); actors.push(a);
   });
+  /** Hoeveel hoogte is er per hoofdstuk over naast de tekst? Daar komt het beeld; zo loopt tekst nooit door de machine. */
+  function rooms(a) {
+    if (!a.film) return; var H = a.box.offsetHeight; var y = function (el) { var t = 0; for (; el && el !== a.box; el = el.offsetParent) t += el.offsetTop; return t; };
+    var pic = a.el.querySelector('.scene__poster'), foot = 40;
+    var list = a.marks.map(function (p) { if (!p) return { p: 0, y0: y(pic) / H, y1: (y(pic) + pic.offsetHeight) / H }; var low = 0; a.steps.forEach(function (s) { if ((s.word ? p > .6 && p < .67 : p >= s.a && p <= s.b) && s.el.offsetHeight < H * .9) low = Math.max(low, y(s.el) + s.el.offsetHeight); }); return { p: p, y0: Math.min(.8, (low + 8) / H), y1: 1 - foot / H }; });
+    var key = JSON.stringify(list); if (key === a.key) return; a.key = key; a.room = list; if (a.api) a.api.call('room', [list]);
+  }
   var remeasure = function () { hh = 0; actors.forEach(function (a) { a.measure(); }); run(); };
   function paintText(a, p) {
-    a.steps.forEach(function (s) { var on = p >= s.a && p <= s.b; if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (!s.word) return; if (p > s.a - .05 && p < s.b + .05) { s.near = true; s.el.style.transform = 'translate3d(0,' + (((.5 - (p - s.a) / (s.b - s.a)) * 1.7 * innerHeight) - s.el.offsetHeight / 2).toFixed(1) + 'px,0)'; } else if (s.near) { s.near = false; s.el.style.transform = ''; } }); // wie snel doorscrolt, slaat een woord over: dan ook echt weg
+    a.steps.forEach(function (s) { var on = p >= s.a && p <= (!a.snap ? s.b : s.word ? .672 : s.b === .07 ? .025 : s.b) && !(a.snap && s.a === .86 && p < .95); // telefoon: tekst pas in beeld als de machine eronder past if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); } var past = p > s.b; if (past !== s.past) { s.past = past; s.el.classList.toggle('is-past', past); } if (!s.word) return; if (a.snap) { if (s.near !== false) { s.near = false; s.el.style.transform = ''; } } else if (p > s.a - .05 && p < s.b + .05) { s.near = true; s.el.style.transform = 'translate3d(0,' + (((.5 - (p - s.a) / (s.b - s.a)) * 1.7 * innerHeight) - s.el.offsetHeight / 2).toFixed(1) + 'px,0)'; } else if (s.near) { s.near = false; s.el.style.transform = ''; } }); // wie snel doorscrolt, slaat een woord over: dan ook echt weg
     if (a.rail && a.steps.length) { a.rail.style.setProperty('--p', p.toFixed(3)); if (!a.steps.some(function (s) { return s.on; })) { var best = a.steps.filter(function (s) { return p > s.b; }).pop() || a.steps[0]; best.on = true; best.el.classList.add('is-on'); best.el.classList.remove('is-past'); best.past = undefined; } }
   }
   var running = false, lastT = 0;
   function frame(now) {
-    var dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; var busy = false;
+    var gap = Math.min(.25, (now - lastT) / 1000 || .016), dt = Math.min(.05, gap); lastT = now; var busy = false;
     actors.forEach(function (a) {
-      if (!a.seen) return; var g = a.goal(); if (a.api && g !== a.sent) { a.sent = g; a.api.goal(g); }
+      if (!a.seen) return; var g = a.goal();
+      if (a.own()) {
+        if (a.cfg.head !== undefined) { // stilstaand beeld → even terug naar het begin → rustig helemaal afspelen
+          if (!a.live) return; a.t += gap; var h = a.cfg.head, t = a.t; var ease = function (k) { k = clamp01(k); return k * k * (3 - 2 * k); };
+          g = t < .9 ? h : t < 1.8 ? h * (1 - ease((t - .9) / .9)) : ease((t - 1.9) / 7.5); if (t < 9.6) busy = true; if (g !== a.sent) { a.sent = g; a.api.call('jump', [g]); } return;
+        }
+        if (!a.film) { var x = Math.max(0, Math.min(a.marks.length - 1, Math.round(a.at()))); if (x !== a.step) { a.step = x; paintText(a, a.marks[x]); } }
+        // veer zonder doorschieten: rustig op gang, rustig tot stilstand
+        var far = Math.max(0, Math.abs(g - a.cur) - .3), w = 4.2 * (1 + 2.2 * far); // wie heel snel veegt, hoeft niet op het beeld te wachten
+        for (var left = gap; left > 0; left -= .02) { var st = Math.min(.02, left); a.v += (w * w * (g - a.cur) - 2 * w * a.v) * st; a.cur += a.v * st; }
+        if (Math.abs(g - a.cur) < .0006 && Math.abs(a.v) < .004) { a.cur = g; a.v = 0; } else busy = true;
+        a.moves = Math.abs(g - a.cur) > .01; if (a.live && a.cur !== a.sent) { a.sent = a.cur; a.api.call('jump', [a.cur]); }
+        if (a.film) { if (a.cur !== a.shown) { a.shown = a.cur; paintText(a, a.cur); } } else if (a.rail) a.rail.style.setProperty('--p', a.cur.toFixed(3)); return;
+      }
+      if (a.api && g !== a.sent) { a.sent = g; a.api.goal(g); }
       if (g === a.cur && a.drawn) return; a.drawn = true; a.cur += (g - a.cur) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - a.cur) < .0004) a.cur = g; else busy = true;
       if (a.cfg.head === undefined) paintText(a, a.cur);
     });
     if (busy && !document.hidden) requestAnimationFrame(frame); else running = false;
   }
   function run() { if (!running && !document.hidden) { running = true; lastT = performance.now(); requestAnimationFrame(frame); } }
+  // Komt het scrollen op de telefoon toch tussen twee hoofdstukken tot stilstand, dan rustig door in de richting van de veeg.
+  var held = false, from = 0, pull = 0, still; function settle() {
+    clearTimeout(still); if (held) return; still = setTimeout(function () { var d = Math.abs(window.scrollY - from) > 40 ? window.scrollY - from : Math.abs(pull) > 90 ? pull : 0; pull = 0; actors.forEach(function (a) {
+      if (held || !a.snap || !a.seen) return; var n = a.marks.length - 1, x = a.at(), rest = Math.abs(x - Math.round(x)) < .02; if (x < -.02 || x > n + .02 || rest && (!d || Math.abs(window.scrollY - from) > 40)) return; // staat al goed
+      var i = d > 0 ? Math.ceil(x + (rest ? .5 : -.02)) : d < 0 ? Math.floor(x - (rest ? .5 : -.02)) : Math.round(x); if (i < 0 || i > n) return;
+      window.scrollTo({ top: a.top - headerH() + i / n * a.run, behavior: 'smooth' });
+    }); }, 220);
+  }
+  ['touchstart', 'touchend', 'touchcancel'].forEach(function (ev) { addEventListener(ev, function (e) { held = e.touches.length > 0; if (ev === 'touchstart') from = window.scrollY; else pull = window.scrollY - from; settle(); }, { passive: true }); }); addEventListener('scroll', settle, { passive: true });
   // Eén voor één klaarzetten, ruim voordat de bezoeker er is.
   var queue = [], mounting = false, scrolledAt = -999; addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true });
+  EF.calm = function () { return !actors.some(function (a) { return a.seen && a.live && a.moves; }); }; // een lopende scène niet storen met het opbouwen van een volgende
   function mountNext() {
     if (mounting || !root.classList.contains('v3d')) return; queue.sort(function (x, y) { return (y.seen - x.seen) || (x.top || 0) - (y.top || 0); }); var a = queue[0]; if (!a) return;
     // niet opbouwen terwijl iemand scrolt, tenzij de scène al bijna in beeld is
     var close = a.first || a.seen || Math.abs((a.top || 0) - window.scrollY) < innerHeight * 2; if (!close && performance.now() - scrolledAt < 220) { clearTimeout(mountNext.t); mountNext.t = setTimeout(mountNext, 240); return; }
+    if (!a.seen && !EF.calm()) { clearTimeout(mountNext.t); mountNext.t = setTimeout(mountNext, 300); return; }
     queue.shift(); mounting = true;
     var done = function () { if (!done.d) { done.d = true; mounting = false; mountNext(); } }; setTimeout(done, 6000);
-    a.api = EF.stage(a.cv, a.cfg.kind, a.cfg.spec, { first: a.first, goal: a.goal ? a.goal() : 0, from: a.cfg.head !== undefined ? a.cfg.head : a.cfg.from, pins: a.pins.map(function (li) { return +li.getAttribute('data-pin'); }) }, function (m) {
-      if (m.t === 'live') { a.el.classList.add('is-live'); a.live = true; a.api.see(a.seen); a.sent = -1; run(); done(); }
+    a.api = EF.stage(a.cv, a.cfg.kind, a.cfg.spec, { first: a.first, room: a.room, goal: a.snap && a.cfg.from !== undefined ? a.cfg.from : a.goal(), from: a.cfg.head !== undefined ? a.cfg.head : a.cfg.from, pins: a.pins.map(function (li) { return +li.getAttribute('data-pin'); }) }, function (m) {
+      if (m.t === 'live') { a.el.classList.add('is-live'); a.live = true; if (a.snap) { a.cur = a.seen && !a.film ? a.cfg.from : a.goal(); a.v = 0; } if (a.room) a.api.call('room', [a.room]); a.api.see(a.seen); a.sent = -1; run(); done(); }
       else if (m.t === 'row' && a.read && a.cfg.readout) { a.read.firstElementChild.textContent = a.cfg.readout[m.row][0]; a.read.lastElementChild.textContent = a.cfg.readout[m.row][1]; }
       else if (m.t === 'pins') m.at.forEach(function (q, i) { var li = a.pins[i]; li.style.transform = 'translate3d(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px,0)'; li.classList.toggle('is-flip', q[0] > a.wide - 150); });
       else if (m.t === 'fail') { done(); if (a.cfg.head === undefined) EF.no3d(); }
@@ -420,7 +461,7 @@
   function want(a) { if (a.asked) return; a.asked = true; queue.push(a); mountNext(); }
   if (actors.length && root.classList.contains('v3d') && 'IntersectionObserver' in window) {
     var find = function (el) { return actors.filter(function (x) { return x.el === el; })[0]; };
-    var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = find(e.target); a.seen = e.isIntersecting; if (a.live) a.api.see(a.seen); if (a.seen) { a.drawn = false; run(); if (go.done) want(a); } }); });
+    var seeIO = new IntersectionObserver(function (es) { es.forEach(function (e) { var a = find(e.target); a.seen = e.isIntersecting; if (a.live) a.api.see(a.seen); if (a.seen && a.own()) { a.t = 0; a.v = 0; a.step = -1; if (a.live) a.cur = a.goal(); } if (a.seen) { a.drawn = false; run(); if (go.done) want(a); } }); });
     var nearIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var a = find(e.target); a.near = true; if (go.done) want(a); } }); }, { rootMargin: '300% 0px' });
     actors.forEach(function (a) { seeIO.observe(a.el); nearIO.observe(a.el); });
     // Meteen na het laden van de pagina beginnen; op de computer ook de scènes verderop alvast.

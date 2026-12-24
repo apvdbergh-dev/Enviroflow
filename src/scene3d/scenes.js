@@ -26,6 +26,7 @@ function dripper(x, y0, z, color, r = .032, n = 2) {
   return g;
 }
 
+const deg = (tan) => Math.atan(tan) * 360 / Math.PI;
 /* ================= HOMEPAGE: aggregaat → druppel → lekbak ================= */
 export function home(S, spec) {
   const L = 2.91, W = 1.5, H = .35, TOP = 9.2, R = .031;
@@ -35,11 +36,13 @@ export function home(S, spec) {
   const d = drop(R); S.scene.add(d); const sp = splash(C.oil, 1.25); S.scene.add(sp);
   // meetlat in de diepte: maakt de val voelbaar
   const ruler = new Group(); const rm = mat(0x2f7a5c, { roughness: .8 }); const ticks = []; for (let i = 0; i <= 90; i++) { const big = i % 10 === 0; ticks.push([new K.BoxGeometry(big ? .22 : i % 5 ? .06 : .12, .006, .006), big ? .11 : i % 5 ? .03 : .06, i * .1, 0]); } const tm = merged(ticks, rm); tm.castShadow = false; ruler.add(tm); ruler.position.set(.24, .3, -.42); S.scene.add(ruler);
-  const land = [0, .15]; const F = new Vector3(); const hitP = .672;
+  const land = [0, .15]; const F = new Vector3(); const hitP = .672; let was = 0, hit = null;
+  // telefoon: per hoofdstuk staat vast hoeveel ruimte er onder de tekst over is
+  const FULL = [{ p: 0, y0: 0, y1: 1 }]; const roomAt = (p) => { const q = S.room || FULL; let i = q.findIndex((x) => x.p >= p); if (i < 0) i = q.length - 1; if (!i) return q[0]; const a = q[i - 1], b = q[i], k = smooth(seg(p, a.p, b.p)); return { y0: lerp(a.y0, b.y0, k), y1: lerp(a.y1, b.y1, k) }; };
   return {
     pins: () => gen.parts,
     update(p, time) {
-      const narrow = S.cam.aspect < 1; const a = S.cam.aspect;
+      const narrow = S.cam.aspect < 1 || spec.phone; const room = narrow && S.frame(roomAt(p));
       const ex = track([[.05, 0], [.3, 1], [.42, 1], [.44, 1], [.84, 1], [.97, 0]], p); gen.fanSpin = p < .74 ? time * 2.2 : time * 6; gen.setExplode(ex); if (p < .6) { const away = smooth(seg(p, .335, .42)); gen.front.position.x -= 3.6 * away; gen.front.position.y -= .8 * away; gen.front.visible = p < .43; } else { gen.front.visible = true; const b = gen.parts[0]; b.position.y = b.userData.home.y; }
       const back = seg(p, .77, .95); const gy = p < .6 ? TOP : lerp(4.6, 0, outCubic(back)) + .02; gen.position.y = gy; gen.visible = p < .6 || p > .765;
       gen.rotation.y = p < .6 ? track([[0, -.5], [.3, -.2], [.42, 0]], p) + (1 - seg(p, .02, .25)) * Math.sin(time * .35) * .1 : 0;
@@ -49,22 +52,23 @@ export function home(S, spec) {
       d.visible = p > .355 && p < hitP; const fy = lerp(y0 - R * 1.05, surf + R, Math.pow(fall, 1.55)); d.position.set(lerp(p < .6 ? F.x : land[0], land[0], smooth(fall)), fall > 0 ? fy : y0 - R * grow * 1.05, lerp(p < .6 ? F.z : land[1], land[1], smooth(fall)));
       d.scale.setScalar(.15 + .85 * outCubic(grow)); d.setStretch(p < .44 ? grow * .85 : .85 - .55 * seg(p, .44, .5) + Math.sin(time * 9) * .02 * (1 - fall));
       // inslag en rimpels
-      const t = (p - hitP) / .075; const after = Math.max(0, p - .76) * 9; const rip = p > hitP ? [{ x: land[0], z: land[1], t: t * .95 }] : [];
+      if (p >= hitP && was < hitP && was > .44) hit = time; else if (p < hitP) hit = null; was = p; // de spetter speelt uit, ook als het scrollen stilstaat
+      const t = Math.max((p - hitP) / .075, narrow && hit !== null ? (time - hit) / .62 : 0); const after = Math.max(0, p - .76) * 9; const rip = p > hitP ? [{ x: land[0], z: land[1], t: t * .95 }] : [];
       if (p > .8) { const k = time % 3; rip.push({ x: 1.2, z: .3, t: k + .75 }, { x: -1.15, z: -.2, t: (time + 1.5) % 3 + .75 }); }
       lq.setDrops(rip); lq.u.uTime.value = time; lq.position.y = surf + .012 * seg(p, .68, .9); sp.set(land[0], surf, land[1], t * .62);
       tray.visible = lq.visible = p > .5; ruler.visible = p > .43 && p < .7; tray.setFold(1);
       // camera
-      const Rg = 1.75 + ex * .72; const fd = S.fit(Rg, 30, narrow ? 1 : .8, 1.16); const cy = TOP + .68 + ex * .28;
+      const Rg = 1.75 + ex * .72; const fd = narrow ? 4.7 + ex * 3 : S.fit(Rg, 30, .8, 1.16); const cy = TOP + .68 + ex * .28;
       const dive = smooth(seg(p, .33, .425)); const side = narrow ? 0 : .19 * (1 - smooth(seg(p, .1, .34)));
       if (p < .7) {
         const from = [fd * .52, cy + fd * .24, fd * .82]; const cam2 = [d.position.x + .55, d.position.y + .1, d.position.z + (narrow ? 1.25 : 1.05)]; const near = fall > 0 ? 1 : dive;
         const pull = smooth(seg(p, .6, .7)); const hold = [d.position.x + lerp(.55, 1.05, pull), d.position.y + lerp(.1, 1.25, pull), d.position.z + lerp(narrow ? 1.25 : 1.05, narrow ? 2.3 : 1.9, pull)];
-        const pos = from.map((v, i) => lerp(v, (fall > 0 ? hold : cam2)[i], near)); const tg = [0, cy - (narrow ? .1 : 0), 0].map((v, i) => lerp(v, [d.position.x, d.position.y + .02 * (1 - pull), d.position.z][i], near));
-        S.look(pos, tg, lerp(30, 34, near), [side * (1 - near) + (narrow ? 0 : .12 * dive * (1 - smooth(seg(p, .45, .56)))), narrow ? .06 + .175 * (1 - smooth(seg(p, .06, .24))) * (1 - near) : 0]); S.setShadow(3.4, 0, p < .6 ? TOP + .5 : .3, 0); S.floor.position.y = p < .55 ? -50 : 0;
+        const pos = from.map((v, i) => lerp(v, (fall > 0 ? hold : cam2)[i], near)); const tg = [0, cy, 0].map((v, i) => lerp(v, [d.position.x, d.position.y + .02 * (1 - pull), d.position.z][i], near));
+        S.look(pos, tg, narrow ? deg(lerp(room.tan, .306, near)) : lerp(30, 34, near), [side * (1 - near) + (narrow ? 0 : .12 * dive * (1 - smooth(seg(p, .45, .56)))), narrow ? room.y : 0]); S.setShadow(3.4, 0, p < .6 ? TOP + .5 : .3, 0); S.floor.position.y = p < .55 ? -50 : 0;
       } else {
-        const k = smooth(seg(p, .7, .84)); const Rb = 1.95; const fe = S.fit(Rb, 30, narrow ? 1.16 : .8, 1.12);
+        const k = smooth(seg(p, .7, .84)); const Rb = 1.95; const fe = narrow ? 5.4 : S.fit(Rb, 30, .8, 1.12);
         const pos = [lerp(land[0] + 1.05, fe * .5, k), lerp(surf + R + 1.25, fe * .36 + .55, k), lerp(land[1] + (narrow ? 2.3 : 1.9), fe * .82, k)]; const tg = [lerp(land[0], 0, k), lerp(surf + R, .62, k), lerp(land[1], 0, k)];
-        S.look(pos, tg, lerp(34, 30, k), [narrow ? 0 : -.2 * k * -1, narrow ? .17 * k : 0]); S.setShadow(3.4, 0, .5, 0); S.floor.position.y = 0;
+        S.look(pos, tg, narrow ? deg(lerp(.306, room.tan, k)) : lerp(34, 30, k), [narrow ? 0 : .2 * k, narrow ? room.y : 0]); S.setShadow(3.4, 0, .5, 0); S.floor.position.y = 0;
       }
     }
   };

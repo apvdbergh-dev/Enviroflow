@@ -55,9 +55,9 @@ export function home(ctx) {
   const reel = categories.filter((c) => c.imageSrc);
 
   const body = `
-<section class="scene scene--pin film on-dark" aria-labelledby="h-hero" data-scene="${esc(JSON.stringify({ kind: 'home', from: 0, spec: { label: [genTray.specs.capaciteit, genDim] } }))}" data-first style="--len:620">
+<section class="scene scene--pin film on-dark" aria-labelledby="h-hero" data-scene="${esc(JSON.stringify({ kind: 'home', from: 0, spec: { label: [genTray.specs.capaciteit, genDim] } }))}" data-first data-snaps="0,.3,.425,.63,.735,1" style="--len:620;--n:6">
   <div class="scene__pin">
-    <picture class="scene__poster"><source media="(max-width: 959px)" srcset="${poster('home-m')}" width="780" height="1400"><img src="${poster('home')}" alt="${T('Aggregaat waaruit een druppel olie valt, boven een flexibele lekbak', 'Generator leaking a drop of oil, above a flexible spill tray')}" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+    <picture class="scene__poster"><source media="(max-width: 959px)" srcset="${poster('home-m')}" width="1080" height="900"><img src="${poster('home')}" alt="${T('Aggregaat waaruit een druppel olie valt, boven een flexibele lekbak', 'Generator leaking a drop of oil, above a flexible spill tray')}" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
     <canvas class="scene__cv" aria-hidden="true"></canvas>
     <div class="container">
       <div class="film__intro is-on" data-from="-1" data-to="0.07">
@@ -71,9 +71,9 @@ export function home(ctx) {
       ${cap(.69, .775, 'caught', `<h2>${T('In de lekbak.', 'In the spill tray.')}</h2>`)}
       ${cap(.86, 2, 'end', `<h2>${T('Alles lekt een keer. Wij vangen het op.', 'Everything leaks someday. We catch it.')}</h2><p>${T(`In beeld: de lekbak voor een aggregaat, ${genDim}, met ruimte voor ${genTray.specs.capaciteit}.`, `Shown here: the spill tray for a generator, ${genDim}, with room for ${genTray.specs.capaciteit}.`)}</p><div class="btn-row"><a class="btn btn--accent btn--lg" href="${lekbakUrl}">${T('Alle lekbakken en prijzen', 'All spill trays and prices')} ${icon('arrow')}</a><a class="btn btn--outline-light btn--lg" href="${urls.product(genTray)}">${T('Bekijk deze lekbak', 'View this spill tray')}</a></div>`)}
     </div>
-    <p class="film__word" data-from="0.455" data-to="0.55">${T('Op de vloer?', 'On the floor?')}</p>
-    <p class="film__word" data-from="0.52" data-to="0.615">${T('In de bodem?', 'In the soil?')}</p>
-    <p class="film__word" data-from="0.585" data-to="0.68">${T('In het riool?', 'In the sewer?')}</p>
+    <p class="film__word" style="--w:0" data-from="0.455" data-to="0.55">${T('Op de vloer?', 'On the floor?')}</p>
+    <p class="film__word" style="--w:1" data-from="0.52" data-to="0.615">${T('In de bodem?', 'In the soil?')}</p>
+    <p class="film__word" style="--w:2" data-from="0.585" data-to="0.68">${T('In het riool?', 'In the sewer?')}</p>
     <ul class="film__pins" data-from="0.24" data-to="0.35" aria-hidden="true"><li data-pin="0"><span>${T('Brandstoftank', 'Fuel tank')}<small>${T('diesel', 'diesel')}</small></span></li><li data-pin="2"><span>${T('Oliefilter', 'Oil filter')}<small>${T('motorolie', 'engine oil')}</small></span></li><li data-pin="3"><span>${T('Radiateur', 'Radiator')}<small>${T('koelvloeistof', 'coolant')}</small></span></li></ul>
     <p class="film__hint is-on" data-from="-1" data-to="0.04" aria-hidden="true">${T('Scroll en volg de druppel', 'Scroll and follow the drop')}<i></i></p>
     <a class="scene__skip" href="#maatkiezer">${T('Direct naar de lekbakken', 'Straight to the spill trays')}</a>

@@ -11,7 +11,7 @@ const TIERS = [{ q: 1, sh: 1 }, { q: .82, sh: 1 }, { q: .68, sh: 1 }, { q: .55, 
 export async function play(o) {
   if (o.assets) setAssets(o.assets, o.ver); let S; const send = o.send || (() => {});
   if (o.font && typeof FontFace !== 'undefined') { try { const f = new FontFace('Archivo', `url(${o.font})`, { weight: '400 900', stretch: '100% 120%' }); (self.fonts || document.fonts).add(f); await Promise.race([f.load(), new Promise((r) => setTimeout(r, 1200))]); } catch (e) { /* dan de reserveletter */ } }
-  S = new Stage(o.canvas, { small: o.small }); let W = o.w, H = o.h, ratio = o.ratio || 1; S.size(W, H, ratio);
+  S = new Stage(o.canvas, { small: o.small }); S.room = o.room; let W = o.w, H = o.h, ratio = o.ratio || 1; S.size(W, H, ratio);
   const sc = KINDS[o.kind](S, o.spec || {}); const live = o.kind === 'picker'; if (live && o.spec?.l) { /* staat er al */ }
   await Promise.all([...loading]); // lukt dat niet, dan blijft het stilstaande beeld staan; mensen en textuur eerst binnen: er springt niets in beeld
   const t0 = performance.now() - 3000; // klok: het eerste beeld is gelijk aan het stilstaande beeld (tijd 3)
@@ -41,7 +41,7 @@ export async function play(o) {
   const start = () => { if (!run && seen && !lost) { run = true; last = performance.now(); force = 2; raf(tick); } };
   return {
     goal(p) { goal = clamp(p); }, jump(p) { goal = cur = clamp(p); }, see(v) { seen = v; if (intro) { intro = false; if (v) rate = 3.2; else cur = goal; } else if (v && Math.abs(goal - cur) > .25) cur = goal; if (v) start(); },
-    size(w, h, r) { W = w; H = h; ratio = r || ratio; force = 2; }, set(s) { sc.set?.(s); if (loading.size) Promise.all([...loading]).then(() => { force = 3; }); }, drag(d) { sc.drag = d; },
+    size(w, h, r) { W = w; H = h; ratio = r || ratio; force = 2; }, room(r) { S.room = r; force = 3; }, set(s) { sc.set?.(s); if (loading.size) Promise.all([...loading]).then(() => { force = 3; }); }, drag(d) { sc.drag = d; },
     still(p, time = 3) { cur = goal = p; force = 3; sc.update(p, time); S.r.shadowMap.needsUpdate = true; S.render(); }, info: () => ({ tier, dpr: S.dpr, calls: S.r.info.render.calls, tris: S.r.info.render.triangles })
   };
 }

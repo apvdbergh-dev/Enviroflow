@@ -228,6 +228,9 @@ export class Stage {
   }
   /** Afstand waarop een bol met straal R net in beeld past (ook op een smal scherm). */
   fit(R, fov = 32, fx = 1, fy = 1) { const v = MathUtils.degToRad(fov) / 2; const hz = Math.atan(Math.tan(v) * this.cam.aspect); return R / Math.min(Math.sin(v) * fy, Math.sin(hz) * fx); }
+  /** Kader op een smal scherm: het beeld krijgt precies de ruimte die de tekst overlaat. r = { y0, y1 } (deel van de hoogte), A = breedte/hoogte van het onderwerp.
+      Geeft de beeldhoek en de verschuiving; de camera zelf staat dan altijd even ver weg, dus een stilstaand beeld van A bij 1 past er precies op. */
+  frame(r, A = 1.2) { const sh = Math.max(60, Math.min((r.y1 - r.y0) * this.h, this.w / A)); return { tan: this.h / sh * Math.tan(MathUtils.degToRad(15)), y: (r.y0 + r.y1) / 2 - .5 }; }
   project(v) { const p = v.clone().project(this.cam); return [(p.x + 1) / 2 * this.w, (1 - p.y) / 2 * this.h, p.z < 1]; }
   render() { this.r.render(this.scene, this.cam); }
   dispose() { this.r.dispose(); this.r.forceContextLoss?.(); }
