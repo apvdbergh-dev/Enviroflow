@@ -43,7 +43,7 @@ function derToRaw(der) { let i = 2; if (der[1] & 0x80) i += der[1] & 0x7f; const
 async function challenge(db, kind, user) { return (await newToken(db, kind, { user, days: 5 / 1440 })).raw; }
 async function clientData(db, b, type, kind, request) {
   const cd = JSON.parse(new TextDecoder().decode(unb64u(b.clientData))); if (cd.type !== type || cd.origin !== new URL(request.url).origin) throw new Fail(400, 'Deze sleutel hoort niet bij deze app.');
-  const t = await useToken(db, kind, cd.challenge); if (!t) throw new Fail(400, 'De aanvraag is verlopen. Probeer het opnieuw.'); await db.prepare('DELETE FROM tokens WHERE hash = ?1').bind(t.hash).run(); return t;
+  const t = await useToken(db, kind, new TextDecoder().decode(unb64u(cd.challenge))); if (!t) throw new Fail(400, 'De aanvraag is verlopen. Probeer het opnieuw.'); await db.prepare('DELETE FROM tokens WHERE hash = ?1').bind(t.hash).run(); return t;
 }
 
 /** Alles onder /api/auth/… */
