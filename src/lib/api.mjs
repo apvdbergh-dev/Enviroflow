@@ -42,7 +42,8 @@ export function configFromEnv(env = {}) {
     resendKey: env.RESEND_API_KEY || '',
     resendApi: env.RESEND_API_URL || 'https://api.resend.com',
     mailFrom: env.MAIL_FROM || 'EnviroFlow <bestellingen@enviroflow.nl>',
-    notifyEmail: env.NOTIFY_EMAIL || ''
+    notifyEmail: env.NOTIFY_EMAIL || '',
+    appKey: env.APP_KEY || ''
   };
 }
 
@@ -147,9 +148,10 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
     }
     throw lastError;
   }
-  async function mail({ to, subject, text, html, replyTo, attachments }) {
+  async function mail({ to, subject, text, html, replyTo, attachments, from, bcc }) {
     if (!cfg.resendKey) return false;
-    const body = { from: cfg.mailFrom, to: [to], subject, text, html };
+    const body = { from: from || cfg.mailFrom, to: [to], subject, text, html };
+    if (bcc) body.bcc = [bcc];
     if (replyTo) body.reply_to = replyTo;
     if (attachments?.length) body.attachments = attachments;
     const r = await fetch(`${cfg.resendApi}/emails`, { method: 'POST', headers: { Authorization: `Bearer ${cfg.resendKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -389,6 +391,24 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
     return json(200, { orderId: order.id, status });
   }
 
+  /** Mail vanuit de eigen app (map app/): alleen met de gedeelde sleutel APP_KEY. Een kopie gaat naar de eigen mailbox. */
+  async function handleAppMail(request) {
+    const given = request.headers.get('x-app-key') || '';
+    let diff = given.length ^ cfg.appKey.length;
+    for (let i = 0; i < cfg.appKey.length; i++) diff |= cfg.appKey.charCodeAt(i) ^ (given.charCodeAt(i) || 0);
+    if (cfg.appKey.length < 32 || diff !== 0) return json(404, { error: 'Onbekend endpoint' });
+    if (!cfg.resendKey) return json(503, { error: 'Mail is nog niet ingesteld.' });
+    const b = await request.json();
+    const to = clean(b.to, 200), subject = clean(b.subject, 200).replace(/\s+/g, ' '), text = clean(b.text, 20000);
+    if (!isEmail(to) || !subject || !text) return json(400, { error: 'Vul een e-mailadres, onderwerp en bericht in.' });
+    const attachments = (Array.isArray(b.attachments) ? b.attachments : []).slice(0, 5).map((a) => ({ filename: clean(a.filename, 120).replace(/[\\/]/g, '-') || 'bijlage.pdf', content: String(a.content || '') }));
+    if (attachments.reduce((n, a) => n + a.content.length, 0) > 12e6) return json(413, { error: 'De bijlagen zijn samen te groot (maximaal 9 MB).' });
+    const body = escHtml(text).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, (u) => `<a href="${u}" style="color:#0A3B2C">${u}</a>`).replace(/\n/g, '<br>');
+    const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#141615">${body}</div>`;
+    try { await mail({ to, subject, text, html, replyTo: site.email, from: `EnviroFlow <${site.email}>`, bcc: to.toLowerCase() === site.email ? undefined : site.email, attachments }); } catch (e) { log.error('app-mail mislukt:', e.message); return json(502, { error: 'De mail kon niet worden verstuurd. Probeer het zo nog eens.' }); }
+    return json(200, { ok: true });
+  }
+
   /** Verwerkt /api/*-verzoeken. `waitUntil` laat meldingen na het antwoord doorlopen (Cloudflare). */
   return async function handle(request, { waitUntil } = {}) {
     const url = new URL(request.url);
@@ -401,6 +421,7 @@ export function createApi({ catalog, catalogEn = catalog, store, config, log = c
         if (url.pathname === '/api/contact') return await handleForm('contact', request, bg);
         if (url.pathname === '/api/order') return await handleOrder(request, base, bg);
         if (url.pathname === '/api/mollie-webhook') return await handleMollieWebhook(request);
+        if (url.pathname === '/api/app-mail') return await handleAppMail(request);
       }
       if (request.method === 'GET' && url.pathname === '/api/order-status') return await handleOrderStatus(url);
       if (request.method === 'GET' && url.pathname === '/api/status') return await handleStatus();
