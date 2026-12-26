@@ -4,7 +4,7 @@ import { isOrderable, hasRealPrice } from '../lib/catalog.mjs';
 import { leadDays, isoDateIn } from '../lib/catalog-core.mjs';
 import { T, isEn, getLang, localPath, numberLocale } from '../lib/i18n.mjs';
 import { sceneBlock, headScene, headAttr, fitTool, poster } from './scenes.mjs';
-import { sceneFor, bermSpec, CATEGORY_SCENE, POSE } from '../lib/scene-spec.mjs';
+import { sceneFor, applicationsFor, bermSpec, CATEGORY_SCENE, POSE } from '../lib/scene-spec.mjs';
 
 
 /* ================================================================ HOME */
@@ -516,6 +516,7 @@ export function productPage(p, ctx) {
 
   const practice = practiceBlock(p, c);
   const sc = sceneFor(p);
+  const apps = applicationsFor(p, c);
   const scene = sc ? sceneBlock(sc, { title: T('Zo werkt het', 'How it works'), name: p.slug, alt: `${p.name}: ${T('getekend op schaal', 'drawn to scale')}`, len: 300 + sc.steps.length * 20, next: '#toepassing' }) : '';
   const buybar = `<div class="buybar" data-buybar><div class="container buybar__in"><span class="buybar__name">${esc(p.name)}</span>${priceBlock(p, t, '', site.vatRate)}${orderable ? `<button class="btn btn--primary" type="button" data-add-to-cart="${esc(p.id)}" data-name="${esc(p.name)}">${icon('cart')}${t.addToCart}</button>` : `<a class="btn btn--primary" href="/offerte-aanvragen/?product=${encodeURIComponent(p.id)}">${T('Offerte aanvragen', 'Request a quote')}</a>`}</div></div>`;
   const body = `
@@ -566,7 +567,7 @@ ${scene}
     </section>
     ${p.sizes ? `<section id="uitvoeringen" class="pd-block"><h2>${T('Uitvoeringen', 'Versions')}</h2><div class="table-scroll"><table class="spec-table spec-table--grid"><caption class="sr-only">${T('Uitvoeringen', 'Versions')} ${esc(p.name)}</caption><thead><tr>${p.sizes.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${p.sizes.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${p.sizes.note ? `<p class="small muted">${esc(p.sizes.note)}</p>` : ''}</section>` : ''}
     <section id="geschikt" class="pd-block"><h2>${T('Geschikt voor', 'Suitable for')}</h2><ul class="check-list">${p.suitableFor.map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></section>
-    ${c.applications?.length ? `<section id="toepassingen" class="pd-block"><h2>${T('Toepassingen', 'Applications')}</h2><ul class="check-list">${c.applications.map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></section>` : ''}
+    ${apps?.length ? `<section id="toepassingen" class="pd-block"><h2>${T('Toepassingen', 'Applications')}</h2><ul class="check-list">${apps.map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></section>` : ''}
     ${practice}
     ${p.line === 'Starter' ? '' : compareBlock(c)}
     ${productFaqBlock(c, p)}

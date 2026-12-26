@@ -128,7 +128,7 @@
       data.items = EF.cart.items();
       submit.disabled = true; submit.textContent = L('Bezig met verwerken…', 'Processing…');
       fetch(co.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && !!j.orderId || r.ok && !!j.checkoutUrl, j: j }; }); })
         .then(function (res) {
           if (res.ok && res.j.checkoutUrl) { window.location.href = res.j.checkoutUrl; return; }
           if (res.ok) {
@@ -140,7 +140,7 @@
         })
         .catch(function (err) {
           status.hidden = false; status.className = 'form-status err';
-          status.textContent = (err && err.message ? err.message : L('Er ging iets mis.', 'Something went wrong.')) + L(' Probeer het opnieuw of bel ', ' Please try again or call ') + EF.phone.display + '.';
+          status.textContent = (err instanceof TypeError ? L('Er is geen verbinding met onze server.', 'There is no connection to our server.') : err && err.message ? err.message : L('Er ging iets mis.', 'Something went wrong.')) + L(' Probeer het opnieuw of bel ', ' Please try again or call ') + EF.phone.display + '.';
           submit.disabled = false; submit.textContent = L('Bestelling plaatsen en betalen', 'Place order and pay');
         });
     });

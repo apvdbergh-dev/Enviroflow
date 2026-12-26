@@ -19,6 +19,23 @@ export function bermSpec(p) {
   return { l: d[0], w: d[1], h: d[2] || .35, cap: a.capacityL, mat: p.line === 'Starter' ? 'pvc' : 'eva', load, n: a.ibcCount || a.drumCount || 1, label: [p.specs.capaciteit, p.specs.afmetingen.replace(/\s*\(.*$/, '')] };
 }
 
+/** Toepassingen per product. Bij lekbakken en wasmatten verschilt dat per uitvoering; elders geldt de lijst van de productgroep. */
+export function applicationsFor(p, c) {
+  const temp = T('Tijdelijke werkplekken en onderhoudslocaties', 'Temporary workplaces and maintenance sites');
+  if (p.category === 'flexibele-opvangbakken') {
+    if (p.slug === 'opvangbak-efb-mini') return [T('Opvang onder jerrycans, flessen en andere kleine verpakkingen', 'Containment under jerrycans, bottles and other small packaging'), T('Op een stelling, plank of werkbank', 'On a rack, shelf or workbench'), T('Druppels bij schenken en aftappen', 'Drips when pouring and tapping')];
+    const n = p.attributes?.ibcCount || p.attributes?.drumCount || 1;
+    const own = { ibc: [n === 1 ? T('Opvang onder één IBC van 1.000 liter', 'Containment under one 1,000 litre IBC') : T(`Opvang onder maximaal ${n} IBC's van 1.000 liter`, `Containment under up to ${n} IBCs of 1,000 litres`), T('Aftappen en overpompen op locatie', 'Tapping and pumping over on site')],
+      drum: [n === 1 ? T('Opvang onder één vat van 200 liter', 'Containment under one 200 litre drum') : T(`Opvang onder maximaal ${n} vaten van 200 liter`, `Containment under up to ${n} drums of 200 litres`), T('Aftappen en overschenken', 'Tapping and decanting')],
+      rack: [T('Opvang onder een stelling met vaten, jerrycans of kleine verpakkingen', 'Containment under a rack with drums, jerrycans or small packaging'), T('Opslag in magazijn en werkplaats', 'Storage in warehouses and workshops')],
+      gen: [T('Opvang onder machines, aggregaten en pompen', 'Containment under machinery, generators and pumps'), T('Lekkage tijdens draaien en onderhoud', 'Leaks while running and servicing')],
+      tank: [T('Opvang onder voertuigen en materieel', 'Containment under vehicles and equipment'), T('Lekkage bij laden, lossen en parkeren', 'Leaks when loading, unloading and parking')] };
+    own.truck = own.tank; const list = own[bermSpec(p)?.load]; return list ? [...list, temp] : c.applications;
+  }
+  if (p.category === 'wasmatten-voertuigen') return [p.slug === 'wasmat-motor' ? T('Wassen van motoren en andere tweewielers', 'Washing motorcycles and other two-wheelers') : p.slug === 'wasmat-op-maat' ? T('Wassen van vrachtwagens, bussen en landbouwvoertuigen', 'Washing lorries, buses and agricultural vehicles') : T("Wassen van auto's en bestelbussen op locatie", 'Washing cars and vans on site'), T('Tijdelijke wasplaats op projectlocaties', 'Temporary washing area on project sites')];
+  return c.applications;
+}
+
 export function sceneFor(p) {
   const size = String(p.specs?.afmetingen || '').replace(/\s*\([^)]*\)\s*$/, ''); const a = p.attributes || {};
   if (p.slug === 'opvangbak-efb-mini') return { kind: 'berm', spec: { l: 1.2, w: .5, h: .1, mat: 'eva', load: 'cans', n: 4, cap: 45 }, steps: [

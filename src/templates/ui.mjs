@@ -286,7 +286,7 @@ function header(ctx, path, altPath) {
   return `<header class="site-header" data-header>
   <div class="util"><div class="container util__in">
     <a href="tel:${site.phonePrimary.tel}">${icon('phone')}${site.phonePrimary.display}</a><a href="mailto:${site.email}">${icon('mail')}${site.email}</a>
-    <a class="util__push" href="/lekbak-berekenen/">${icon('ruler')}${T('Lekbak berekenen', 'Calculate your spill tray')}</a><a href="/projecten/">${t.projects}</a>
+    <a class="util__push" href="/lekbak-berekenen/">${icon('ruler')}${T('Lekbak berekenen', 'Calculate your spill tray')}</a>
     ${vatSwitch()}${langSwitch(altPath)}
   </div></div>
   <div class="bar"><div class="container bar__in">
@@ -353,7 +353,7 @@ function footer(ctx) {
     <div>
       <h2 class="footer-title">EnviroFlow</h2>
       <ul class="footer-list">
-        <li><a href="/oplossingen/">${T('Oplossingen', 'Solutions')}</a></li><li><a href="/sectoren/">${T('Sectoren', 'Sectors')}</a></li><li><a href="/projecten/">${T('Projecten', 'Projects')}</a></li>
+        <li><a href="/oplossingen/">${T('Oplossingen', 'Solutions')}</a></li><li><a href="/sectoren/">${T('Sectoren', 'Sectors')}</a></li>
         <li><a href="/kennisbank/">${T('Kennisbank', 'Knowledge base')}</a></li><li><a href="/over-ons/">${T('Over ons', 'About us')}</a></li><li><a href="/partners/">Partners</a></li><li><a href="/contact/">Contact</a></li>
       </ul>
     </div>
@@ -397,6 +397,8 @@ function localizeLd(value, base) {
   return value;
 }
 
+/** Google kapt een titel na ongeveer 60 tekens af en zet de sitenaam er zelf al bij. Is een titel langer, dan valt " | EnviroFlow" weg. */
+const shortTitle = (t, path) => (t.length > 60 && path !== '/' ? t.replace(/ \| EnviroFlow$/, '') : t);
 export function layout(ctx, { path, altPath = path, title, description, body, crumbs = [], jsonld = [], noindex = false, bodyClass = '', scripts = [], ogImage, ogAlt, ogType = 'website', ogExtra = '', preload = '' }) {
   const { site } = ctx;
   const canonical = site.baseUrl + path;
@@ -413,7 +415,7 @@ export function layout(ctx, { path, altPath = path, title, description, body, cr
 <meta charset="utf-8">
 <script>/* js: script aan. v3d: 3D mogelijk en geen voorkeur voor minder beweging. */(function(d){var c='js';try{if(window.WebGL2RenderingContext&&!matchMedia('(max-height: 480px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]no3d/.test(location.search))c+=' v3d'}catch(e){}d.className=c})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)}</title>
+<title>${esc(shortTitle(title, altPath))}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 ${altLinks}

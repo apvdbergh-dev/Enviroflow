@@ -83,7 +83,7 @@
         })
         .catch(function (err) {
           status.hidden = false; status.className = 'form-status err';
-          status.textContent = err.message + L(' Probeer het opnieuw, mail naar info@enviroflow.nl of bel ', ' Please try again, email info@enviroflow.nl or call ') + EF.phone.display + '.';
+          status.textContent = (err instanceof TypeError ? L('Er is geen verbinding met onze server.', 'There is no connection to our server.') : err.message) + L(' Probeer het opnieuw, mail naar info@enviroflow.nl of bel ', ' Please try again, email info@enviroflow.nl or call ') + EF.phone.display + '.';
           btn.disabled = false; btn.textContent = label;
         });
     });
