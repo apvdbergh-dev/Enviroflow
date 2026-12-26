@@ -1,7 +1,7 @@
 // Koppeling met Claude (Model Context Protocol). In Claude toe te voegen als 'aangepaste connector' met de geheime link uit Instellingen.
 import { json, clean, uid, now, todayNl } from './util.mjs';
 import { applyOps, get, list, TYPES } from './data.mjs';
-import { totals, open, addDays } from '../public/js/calc.js';
+import { totals, open, addDays, withDiscount } from '../public/js/calc.js';
 
 const FIELDS = `Velden per soort (alles is optioneel, tenzij anders vermeld; datums als JJJJ-MM-DD, tijden als UU:MM, bedragen in euro excl. btw):
 company (bedrijf): name*, kind (klant|prospect|leverancier|partner), sector, email, phone, website, street, postcode, city, country, kvk, vat, source, tags[], notes, invoiceEmail, payDays, owner
@@ -32,7 +32,7 @@ const TOOLS = [
 
 async function call(name, a, env, token, catalog) {
   const db = env.DB;
-  if (name === 'producten') { const z = clean(a.zoek).toLowerCase(); return catalog.products.filter((p) => !z || `${p.name} ${p.id} ${p.category}`.toLowerCase().includes(z)).slice(0, 60); }
+  if (name === 'producten') { const z = clean(a.zoek).toLowerCase(); const korting = (await get(db, 'instellingen'))?.buyDiscount; return catalog.products.map((p) => withDiscount(p, korting)).filter((p) => !z || `${p.name} ${p.id} ${p.category}`.toLowerCase().includes(z)).slice(0, 60); }
   if (name === 'lijst') { if (!TYPES.includes(a.soort)) throw new Error(`Onbekende soort. Kies uit: ${TYPES.join(', ')}`); const l = await list(db, a.soort); const v = Math.max(0, Number(a.vanaf) || 0); return { totaal: l.length, records: l.slice(v, v + 100).map(slim) }; }
   if (name === 'zoeken') { const w = clean(a.tekst, 200).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6); if (!w.length) return []; const cond = w.map((_, i) => `LOWER(data) LIKE ?${i + 1}`).join(' AND '); const { results } = await db.prepare(`SELECT id, type, data FROM records WHERE deleted = 0 ${TYPES.includes(a.soort) ? `AND type = '${a.soort}'` : ''} AND ${cond} ORDER BY rev DESC LIMIT 40`).bind(...w.map((x) => `%${x.replace(/[%_]/g, '')}%`)).all(); return results.map((r) => slim({ ...JSON.parse(r.data), id: r.id, type: r.type })); }
   if (name === 'bekijk') { const r = await get(db, clean(a.id, 64)); if (!r) throw new Error('Niet gevonden.'); const { results } = await db.prepare('SELECT id, type, data FROM records WHERE deleted = 0 AND id <> ?1 AND data LIKE ?2 ORDER BY rev DESC LIMIT 80').bind(r.id, `%"${r.id}"%`).all(); return { ...slim(r), gekoppeld: results.map((x) => slim({ ...JSON.parse(x.data), id: x.id, type: x.type })) }; }

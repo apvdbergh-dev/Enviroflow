@@ -15,3 +15,5 @@ export function totals(doc) {
 export const paid = (inv) => r2((inv.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0));
 export const open = (inv) => r2(totals(inv).total - paid(inv));
 export const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** Inkoopprijs = lijstprijs van de leverancier min de korting uit Instellingen; zonder instelling blijft de standaard staan. */
+export const withDiscount = (p, pct) => (p.list != null && typeof pct === 'number' ? { ...p, cost: r2(p.list * (1 - pct / 100)) } : p);
