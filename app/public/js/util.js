@@ -18,7 +18,7 @@ export const clock = (iso) => new Intl.DateTimeFormat(NL, { hour: '2-digit', min
 export const hm = () => clock(new Date().toISOString());
 export const dur = (m) => { m = Math.round(m || 0); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
 export const id = () => Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => (b % 36).toString(36)).join('');
-export const initials = (s) => { const w = String(s || '?').replace(/\b(b\.?v\.?|n\.?v\.?|v\.?o\.?f\.?|de|het|van|der|den)\b/gi, ' ').trim().split(/\s+/).filter(Boolean); return ((w[0]?.[0] || String(s || '?')[0]) + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+export const initials = (s) => { const w = String(s || '?').replace(/\(.*?\)/g, ' ').replace(/\b(b\.?v\.?|n\.?v\.?|v\.?o\.?f\.?|de|het|van|der|den)\b/gi, ' ').trim().split(/\s+/).filter(Boolean); return ((w[0]?.[0] || String(s || '?')[0]) + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
 export const hue = (s) => { let n = 0; for (const c of String(s || '')) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n % 360; };
 export const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const match = (q, ...f) => { const h = norm(f.flat().join(' ')); return norm(q).split(/\s+/).every((w) => h.includes(w)); };
