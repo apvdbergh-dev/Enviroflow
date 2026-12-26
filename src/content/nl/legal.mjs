@@ -26,7 +26,7 @@ function company(site) {
   const a = site.address;
   return `${esc(site.name)}, ${esc(a.street)}, ${esc(a.postalCode)} ${esc(a.city)}, ingeschreven bij de Kamer van Koophandel onder nummer ${esc(site.kvk)}, btw-nummer ${esc(site.vatNumber)}`;
 }
-const contactLine = (site) => `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a> of ${esc(site.phonePrimary.display)}`;
+const contactLine = (site) => `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a> of <a href="tel:${esc(site.phonePrimary.tel)}">${esc(site.phonePrimary.display)}</a>`;
 
 export function legalPages(site) {
   if (isEn()) return legalPagesEn(site, LEGAL_CHOICES);

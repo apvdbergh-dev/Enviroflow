@@ -168,7 +168,8 @@
 .filters__toggle { width: 100%; }
 .filters__body { display: none; margin-top: 12px; }
 .filters.open .filters__body { display: block; animation: fadeUp 300ms var(--ease-out); }
-@media (min-width: 960px) { .filters__toggle { display: none; } .filters__body { display: block; margin: 0; position: sticky; top: calc(var(--header-h) + var(--nav-h) + 24px); } }
+@media (min-width: 960px) { .filters__toggle { display: none; } /* blijft in beeld naast de producten; is de lijst langer dan het scherm, dan schuift hij zelf */
+  .filters__body { display: block; margin: 0; padding-right: 12px; position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100vh - var(--header-h) - 48px); max-height: calc(100dvh - var(--header-h) - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } }
 .filters__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; padding-bottom: 12px; }
 .filters__title { font-size: 1rem; margin: 0; color: var(--ink-3); }
 .filters__head .linklike { font-size: .8125rem; color: var(--link); }

@@ -51,14 +51,14 @@
   if (cartPage) {
     var itemsEl = cartPage.querySelector('[data-cart-items]');
     var sumEl = cartPage.querySelector('[data-cart-summary]');
-    var checkoutLink = cartPage.querySelector('[data-checkout-link]');
+    var checkoutLink = cartPage.querySelector('[data-checkout-link]'), quoteLink = cartPage.querySelector('.cart__summary [data-cart-to-quote]');
     var render = function () {
       EF.catalog().then(function (cat) {
         var ls = lines(cat);
         if (!ls.length) {
           itemsEl.innerHTML = '<div class="cart-empty"><h2>' + L('Uw winkelwagen is leeg', 'Your shopping cart is empty') + '</h2><p>' + L('Bekijk onze producten of vraag direct een offerte aan.', 'View our products or request a quote straight away.') + '</p><div class="btn-row" style="justify-content:center"><a class="btn btn--primary" href="' + U('/producten/') + '">' + L('Bekijk producten', 'View products') + '</a><a class="btn btn--ghost" href="' + U('/offerte-aanvragen/') + '">' + L('Offerte aanvragen', 'Request a quote') + '</a></div></div>';
           sumEl.innerHTML = totalsHtml(totals([]));
-          checkoutLink.setAttribute('aria-disabled', 'true'); checkoutLink.classList.add('is-disabled'); checkoutLink.removeAttribute('href');
+          checkoutLink.hidden = quoteLink.hidden = true; // niets om af te rekenen: dan ook geen knop die niets doet
           return;
         }
         itemsEl.innerHTML = '<h2 class="sr-only">' + L('Producten in uw winkelwagen', 'Products in your shopping cart') + '</h2><ul class="cart-lines" style="list-style:none;padding:0;margin:0">' + ls.map(function (l) {
@@ -72,8 +72,7 @@
         }).join('') + '</ul>';
         var t = totals(ls);
         sumEl.innerHTML = totalsHtml(t);
-        if (t.hasPlaceholder) { checkoutLink.setAttribute('aria-disabled', 'true'); checkoutLink.removeAttribute('href'); }
-        else { checkoutLink.removeAttribute('aria-disabled'); checkoutLink.setAttribute('href', U('/afrekenen/')); }
+        checkoutLink.hidden = !!t.hasPlaceholder; quoteLink.hidden = false;
       });
     };
     cartPage.addEventListener('click', function (e) {

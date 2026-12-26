@@ -1,13 +1,13 @@
 // API van de EnviroFlow-app. Draait op Cloudflare Pages (functions/) en lokaal (dev.mjs) met dezelfde code.
 import { json, Fail, clean, uid, now, isEmail, yearNl, todayNl, safeEq } from './util.mjs';
-import { applyOps, pull, get, list, meta, put } from './data.mjs';
+import { applyOps, handedOver, pull, get, list, meta, put, seesAll } from './data.mjs';
 import { currentUser, authRoutes, newToken, useToken } from './auth.mjs';
 import { pullWebsite, quoteNumber } from './website.mjs';
-import { notify, vapid, isPushHost } from './push.mjs';
+import { notify, tellOwners, vapid, isPushHost } from './push.mjs';
 import { quotePage, acceptQuote } from './quote-page.mjs';
 import { mcp } from './mcp.mjs';
 import { ics } from './ics.mjs';
-import { totals, open, addDays } from '../public/js/calc.js';
+import { open, addDays } from '../public/js/calc.js';
 
 const FILE_TYPES = /^(image\/(jpeg|png|webp|gif|heic)|application\/pdf|text\/(plain|csv|vcard)|application\/(vnd\.openxmlformats-officedocument\.[\w.]+|msword|vnd\.ms-excel|zip))$/;
 
@@ -22,12 +22,13 @@ export function createApp({ catalog }) {
     if (!user) throw new Fail(401, 'Log eerst in.');
 
     if (path === 'sync' && post) {
-      const b = await request.json(); const ops = Array.isArray(b.ops) ? b.ops.slice(0, 200) : []; if (ops.length) await applyOps(db, ops, user.id);
+      const b = await request.json(); const ops = Array.isArray(b.ops) ? b.ops.slice(0, 200) : []; if (ops.length) { const given = await handedOver(db, ops, user.id); await applyOps(db, ops, user.id, user); if (Object.keys(given).length) ctx.waitUntil(tellOwners(env, given, user.name.split(' ')[0]).catch((e) => console.error('melding', e.message))); }
       if (!ops.length) ctx.waitUntil(pullWebsite(env).catch((e) => console.error('website', e.message)));
-      const p = await pull(db, Number(b.since) || 0); return json(200, `{"rev":${p.rev},"more":${p.more},"records":[${p.list}]}`);
+      // Zijn iemands rechten veranderd, dan haalt zijn app alles opnieuw op.
+      const same = b.epoch === undefined || Number(b.epoch) === user.epoch; const p = await pull(db, same ? Number(b.since) || 0 : 0, 1500, user); return json(200, `{"rev":${p.rev},"more":${p.more},"epoch":${user.epoch},"records":[${p.list}]}`);
     }
     if (path === 'catalog') return json(200, catalogJson);
-    if (path === 'history') { const { results } = await db.prepare('SELECT seq, patch, deleted, by_user, at FROM changes WHERE record_id = ?1 ORDER BY seq DESC LIMIT 60').bind(clean(url.searchParams.get('id'), 64)).all(); return json(200, results.map((r) => ({ ...r, patch: JSON.parse(r.patch) }))); }
+    if (path === 'history') { if (!seesAll(user) && !(await get(db, clean(url.searchParams.get('id'), 64), user))) throw new Fail(404, 'Niet gevonden.'); const { results } = await db.prepare('SELECT seq, patch, deleted, by_user, at FROM changes WHERE record_id = ?1 ORDER BY seq DESC LIMIT 60').bind(clean(url.searchParams.get('id'), 64)).all(); return json(200, results.map((r) => ({ ...r, patch: JSON.parse(r.patch) }))); }
     if (path === 'website' && post) return json(200, await pullWebsite(env, { force: true }));
     if (path === 'number' && post) {
       const { series } = await request.json(); if (series === 'OF') return json(200, { number: await quoteNumber(env) }); if (!['F', 'C', 'B'].includes(series)) throw new Fail(400, 'Onbekende reeks.');
@@ -50,7 +51,8 @@ export function createApp({ catalog }) {
     }
     if (path === 'push' && post) { const b = await request.json(); if (!isPushHost(b.endpoint)) throw new Fail(400, 'Meldingen worden op dit apparaat niet ondersteund.'); if (b.off) await db.prepare('DELETE FROM push WHERE endpoint = ?1').bind(b.endpoint).run(); else await db.prepare('INSERT OR REPLACE INTO push (endpoint, user_id, created_at, agent) VALUES (?1, ?2, ?3, ?4)').bind(b.endpoint, user.id, now(), clean(request.headers.get('user-agent'), 200)).run(); if (!b.off) await notify(env, { title: 'Meldingen staan aan', body: 'Je krijgt een seintje bij nieuwe aanvragen en taken.', url: '/' }, { userId: user.id }); return json(200, { ok: true }); }
     if (path === 'push-key') return json(200, { key: (await vapid(db)).pub });
-    if (path === 'push-last') return json(200, JSON.parse((await meta.get(db, 'push:last')) || '{}'));
+    if (path === 'push-last') return json(200, JSON.parse((await meta.get(db, 'push:last:' + user.id)) || '{}'));
+    if ((path === 'backups' || path === 'backup') && !seesAll(user)) throw new Fail(403, 'Back-ups zijn alleen voor de eigenaar van de app.');
     if (path === 'backups') { const l = await env.APP_FILES.list({ prefix: 'backup:' }); return json(200, l.keys.map((k) => ({ key: k.name, ...k.metadata })).reverse()); }
     if (path === 'backup') { const v = await env.APP_FILES.get('backup:' + clean(url.searchParams.get('d'), 10)); if (!v) throw new Fail(404, 'Geen back-up gevonden.'); return new Response(v, { headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="enviroflow-backup-${clean(url.searchParams.get('d'), 10)}.json"`, 'Cache-Control': 'no-store' } }); }
     if (path === 'ping') return json(200, { ok: true, user: user.id });
@@ -61,11 +63,12 @@ export function createApp({ catalog }) {
   async function cron(env) {
     const db = env.DB; const out = await pullWebsite(env, { force: true }).catch((e) => ({ fout: e.message })); const t = todayNl(); const hm = new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }).format(new Date());
     if (hm >= '02:00' && (await meta.get(db, 'backup:day')) !== t) { await meta.set(db, 'backup:day', t); const p = await pull(db, 0, 20000); await env.APP_FILES.put('backup:' + t, `{"app":"enviroflow","at":"${now()}","records":[${p.list}]}`, { metadata: { day: t, n: p.list ? p.list.split('"ca":').length - 1 : 0 }, expirationTtl: 60 * 86400 }); out.backup = t; }
-    const users = (await db.prepare('SELECT id, name FROM users WHERE disabled = 0').all()).results; const tasks = (await list(db, 'task')).filter((x) => !x.done && x.due); const sent = JSON.parse((await meta.get(db, 'reminded')) || '{}'); let ch = false;
-    for (const x of tasks) { const k = x.id + x.due + (x.time || ''); if (x.time && x.due === t && x.time <= hm && !sent[k]) { sent[k] = t; ch = true; const late = (Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3))) - (Number(x.time.slice(0, 2)) * 60 + Number(x.time.slice(3))); if (late < 90) await notify(env, { title: x.title, body: `Vandaag om ${x.time}`, url: '/#/taken' }, x.owner ? { userId: x.owner } : {}); } }
+    const users = (await db.prepare('SELECT id, name, role FROM users WHERE disabled = 0 AND pending = 0').all()).results; const tasks = (await list(db, 'task')).filter((x) => !x.done && x.due); const sent = JSON.parse((await meta.get(db, 'reminded')) || '{}'); let ch = false;
+    for (const x of tasks) { const k = x.id + x.due + (x.time || ''); if (x.time && x.due === t && x.time <= hm && !sent[k]) { sent[k] = t; ch = true; const late = (Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3))) - (Number(x.time.slice(0, 2)) * 60 + Number(x.time.slice(3))); if (late < 90) await notify(env, { title: x.title, body: `Vandaag om ${x.time}`, url: '/#/taken/' + x.id }, x.owner ? { userId: x.owner } : {}); } }
     if (hm >= '08:00' && hm < '12:00' && (await meta.get(db, 'digest:day')) !== t && ![0, 6].includes(new Date(t + 'T12:00:00Z').getUTCDay())) {
-      await meta.set(db, 'digest:day', t); const late = (await list(db, 'invoice')).filter((i) => i.status === 'verstuurd' && i.due && i.due < t && open(i) > 0).length; const wait = (await list(db, 'quote')).filter((q) => q.status === 'verstuurd' && q.sentAt && addDays(q.sentAt.slice(0, 10), 5) <= t).length;
-      for (const u of users) { const n = tasks.filter((x) => x.due <= t && (!x.owner || x.owner === u.id)).length; const parts = [n && `${n} ${n === 1 ? 'taak' : 'taken'}`, wait && `${wait} ${wait === 1 ? 'offerte' : 'offertes'} opvolgen`, late && `${late} ${late === 1 ? 'factuur' : 'facturen'} te laat`].filter(Boolean); if (parts.length) await notify(env, { title: `Goedemorgen ${u.name.split(' ')[0]}`, body: 'Vandaag: ' + parts.join(', ') + '.', url: '/' }, { userId: u.id }); }
+      await meta.set(db, 'digest:day', t); const late = (await list(db, 'invoice')).filter((i) => i.status === 'verstuurd' && !i.credit && i.due && i.due < t && open(i) > 0); const wait = (await list(db, 'quote')).filter((q) => q.status === 'verstuurd' && q.sentAt && (!q.validUntil || q.validUntil >= t) && addDays(q.sentAt.slice(0, 10), 5) <= t);
+      // Ieder krijgt alleen zijn eigen werk te horen. Wat van niemand is, hoort bij de eigenaar.
+      for (const u of users) { const own = (x) => (x.owner ? x.owner === u.id : u.role === 'eigenaar'); const n = tasks.filter((x) => x.due <= t && (!x.owner || x.owner === u.id)).length, w = wait.filter(own).length, l = late.filter(own).length; const parts = [n && `${n} ${n === 1 ? 'taak' : 'taken'}`, w && `${w} ${w === 1 ? 'offerte' : 'offertes'} opvolgen`, l && `${l} ${l === 1 ? 'factuur' : 'facturen'} te laat`].filter(Boolean); if (parts.length) await notify(env, { title: `Goedemorgen ${u.name.split(' ')[0]}`, body: 'Vandaag: ' + parts.join(', ') + '.', url: '/' }, { userId: u.id }); }
     }
     if (ch) await meta.set(db, 'reminded', JSON.stringify(Object.fromEntries(Object.entries(sent).filter(([, d]) => d >= addDays(t, -3)))));
     await db.batch([db.prepare('DELETE FROM sessions WHERE expires_at < ?1').bind(now()), db.prepare('DELETE FROM tokens WHERE expires_at < ?1').bind(now()), db.prepare('DELETE FROM attempts WHERE until < ?1').bind(now())]);
@@ -79,8 +82,8 @@ export function createApp({ catalog }) {
       if (p.startsWith('/o/_/')) return env.ASSETS ? env.ASSETS.fetch(new URL(p.slice(4), url)) : new Response('Niet gevonden', { status: 404 }); // lettertype, logo en rekenhulp voor de offertepagina
       if (p.startsWith('/o/')) { const t = await useToken(env.DB, 'quote', p.slice(3)); if (!t) return quotePage(null, env); return request.method === 'POST' ? await acceptQuote(t, request, env) : await quotePage(t, env); }
       if (p.startsWith('/ics/')) { const t = await useToken(env.DB, 'ics', p.slice(5).replace(/\.ics$/, '')); if (!t) return new Response('Niet gevonden', { status: 404 }); return ics(env, t); }
-      if (p.startsWith('/mcp/')) { const t = await useToken(env.DB, 'claude', p.slice(5)); if (!t) return new Response('Niet gevonden', { status: 404 }); ctx.waitUntil(env.DB.prepare('UPDATE tokens SET last_used = ?1 WHERE hash = ?2').bind(now(), t.hash).run()); return await mcp(request, env, t, catalog); }
+      if (p.startsWith('/mcp/')) { const t = await useToken(env.DB, 'claude', p.slice(5)); if (!t) return new Response('Niet gevonden', { status: 404 }); ctx.waitUntil(env.DB.prepare('UPDATE tokens SET last_used = ?1 WHERE hash = ?2').bind(now(), t.hash).run()); return await mcp(request, env, t, catalog, ctx); }
       return json(404, { error: 'Onbekend adres.' });
-    } catch (e) { if (!(e instanceof Fail)) console.error(e); return json(e.status || 500, { error: e instanceof Fail ? e.message : 'Er ging iets mis op de server. Probeer het zo nog eens.' }); }
+    } catch (e) { if (!(e instanceof Fail)) console.error(e); return json(e.status || 500, { error: e instanceof Fail ? e.message : 'Er ging iets mis op de server. Probeer het zo nog eens.', ...(e.extra || {}) }, e.extra?.gone && p === '/api/auth/state' ? { 'Set-Cookie': 'ef_s=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' } : {}); }
   };
 }

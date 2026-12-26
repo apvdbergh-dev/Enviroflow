@@ -8,7 +8,7 @@ function company(site) {
   const a = site.address;
   return `${esc(site.name)}, ${esc(a.street)}, ${esc(a.postalCode)} ${esc(a.city)}, the Netherlands, registered with the Dutch Chamber of Commerce (KvK) under number ${esc(site.kvk)}, VAT number ${esc(site.vatNumber)}`;
 }
-const contactLine = (site) => `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a> or ${esc(site.phonePrimary.display)}`;
+const contactLine = (site) => `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a> or <a href="tel:${esc(site.phonePrimary.tel)}">${esc(site.phonePrimary.display)}</a>`;
 
 export function legalPagesEn(site, K) {
   const updated = `<p class="small muted">Last updated: ${K.updatedEn}</p>

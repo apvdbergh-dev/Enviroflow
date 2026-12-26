@@ -24,12 +24,14 @@ export const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replac
 export const match = (q, ...f) => { const h = norm(f.flat().join(' ')); return norm(q).split(/\s+/).every((w) => h.includes(w)); };
 export const by = (k, dir = 1) => (a, b) => { const x = typeof k === 'function' ? k(a) : a[k], y = typeof k === 'function' ? k(b) : b[k]; if (x == null || x === '') return y == null || y === '' ? 0 : 1; if (y == null || y === '') return -1; return (typeof x === 'string' ? x.localeCompare(y, 'nl', { numeric: true, sensitivity: 'base' }) : x - y) * dir; };
 export const sum = (a, f) => a.reduce((s, x) => s + (Number(f(x)) || 0), 0); export const group = (a, f) => { const m = {}; for (const x of a) (m[f(x)] ||= []).push(x); return m; };
-export const tel = (s) => { const d = String(s || '').replace(/[^\d+]/g, ''); return d.startsWith('00') ? '+' + d.slice(2) : d.startsWith('0') ? '+31' + d.slice(1) : d; };
+export const tel = (s) => { const d = String(s || '').replace(/\(0\)/g, '').replace(/[^\d+]/g, ''); return d.startsWith('00') ? '+' + d.slice(2) : d.startsWith('0') ? '+31' + d.slice(1) : d; };
 export const url = (s) => (s ? (/^https?:\/\//i.test(s) ? s : 'https://' + s) : ''); export const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`; export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
-export const download = (data, name, type = 'application/octet-stream') => { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); };
-/** Delen via het deelmenu van de telefoon (Mail, WhatsApp, …); anders gewoon downloaden. */
-export async function shareFile(bytes, name, type, text) { const file = new File([bytes], name, { type }); if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ files: [file], ...(text ? { text } : {}) }); return true; } catch (e) { if (e.name === 'AbortError') return false; } } download(file, name, type); return true; }
+/** Telefoon of tablet (bediend met de vinger), of een laptop met muis. */
+export const phone = () => matchMedia('(pointer: coarse)').matches;
+const save = (data, name, type = 'application/octet-stream') => { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); };
+/** Bestand meegeven. Op de telefoon via het deelmenu (Mail, WhatsApp, Bestanden, …), op de laptop als download. Geeft false als je annuleert. */
+export async function shareFile(data, name, type, text) { const file = new File([data], name, { type }); if (phone() && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], ...(text ? { text } : {}) }); return true; } catch (e) { if (e.name === 'AbortError') return false; if (e.name === 'NotAllowedError') { const x = new Error('Tik nog een keer om te delen.'); x.again = true; throw x; } } } save(file, name, type); return true; }
 
 const DAYS = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag']; const MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 /** "Garage Jansen bellen morgen 10:00 !" → { title, due, time, prio }. Begrijpt gewone Nederlandse zinnen. */
