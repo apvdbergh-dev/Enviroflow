@@ -1,4 +1,4 @@
-import { html, useData, Page, Card, Btn, Icon, A, Avatar, Badge, useState, useEffect, toast, fail, formSheet, copy, ask, go, Area, Field, FileBtn, openSheet, Sheet, Empty } from '../ui.js';
+import { html, useData, Page, Card, Btn, Icon, A, Avatar, Badge, useState, useEffect, toast, fail, formSheet, copy, ask, go, Area, Field, FileBtn, openSheet, Sheet, Empty, useMedia } from '../ui.js';
 import { all, get, add, save, app, api, settings, setSettings, wipe, hello, count, pending, trash, restore, remove, sync } from '../store.js';
 import { templates, TEMPLATES, stages } from '../model.js'; import { CO } from './documenten.js'; import { rel, today, download, plural, clock, by } from '../util.js'; import { deriveNew, deriveKey, addPasskey, canPasskey } from '../login.js'; import { exportCsv } from './relaties.js';
 
@@ -34,7 +34,7 @@ Regels:
 Is het te veel voor één antwoord? Geef dan eerst de helft en vraag of je door mag gaan. Zet onder het codeblok in gewone taal wat er ontbreekt of wat je niet zeker weet.`;
 export default function Instellingen({ id = '' }) {
   useData(); const T = { '': Jij, bedrijf: Bedrijf, verkoop: Verkoop, sjablonen: Sjablonen, claude: Claude, koppelingen: Koppel, gegevens: Gegevens, app: Installeren }[id] || Jij;
-  return html`<${Page} title="Instellingen"><div class="grid g12"><${Card} cls="flush"><nav class="lst" aria-label="Instellingen">${TABS.map(([k, l, i]) => html`<${A} key=${k} class="row" style=${{ minHeight: '50px', fontWeight: k === id ? 800 : 600 }} aria-current=${k === id ? 'page' : undefined} to=${'instellingen' + (k ? '/' + k : '')}><${Icon} n=${i} />${l}<//>`)}</nav><//><div class="grid" key=${id}><${T} /></div></div><//>`;
+  const small = useMedia('(max-width: 999px)'); const sub = small && id && TABS.find(([k]) => k === id); return html`<${Page} title=${sub ? sub[1] : 'Instellingen'} back=${sub ? 'instellingen' : undefined}><div class="grid g12">${!sub && html`<${Card} cls="flush"><nav class="lst" aria-label="Instellingen">${TABS.map(([k, l, i]) => html`<${A} key=${k} class="row" style=${{ minHeight: '50px', fontWeight: k === id ? 800 : 600 }} aria-current=${k === id ? 'page' : undefined} to=${'instellingen' + (k ? '/' + k : '')}><${Icon} n=${i} />${l}<//>`)}</nav><//>`}<div class="grid" key=${id}><${T} /></div></div><//>`;
 }
 const useDevices = () => { const [d, set] = useState(null); const load = () => api('auth/devices').then(set).catch(fail); useEffect(() => { load(); }, []); return [d, load]; };
 const agent = (s) => { const o = /iPhone/.test(s) ? 'iPhone' : /iPad/.test(s) ? 'iPad' : /Android/.test(s) ? 'Android' : /Mac OS X/.test(s) ? 'Mac' : /Windows/.test(s) ? 'Windows' : 'Apparaat'; const b = /Edg\//.test(s) ? 'Edge' : /CriOS|Chrome\//.test(s) ? 'Chrome' : /Firefox/.test(s) ? 'Firefox' : /Safari/.test(s) ? 'Safari' : ''; return [o, b].filter(Boolean).join(', '); };
