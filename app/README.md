@@ -11,12 +11,33 @@ Klanten, kansen, offertes, bestellingen, facturen, taken, agenda, kosten en uren
 - Klanten zien offertes op `www.enviroflow.nl/o/<code>`; `functions/o/` van de website geeft die pagina door.
 - Mail gaat via `/api/app-mail` van de website, met de gedeelde sleutel `APP_KEY`.
 
+### Kaart
+- `views/kaart.js`: klein kaartje op Vandaag en de grote kaart (`#/kaart`, of `#/kaart/<bedrijf>`). Ondergrond: OpenFreeMap met MapLibre in onze eigen kleuren, met Nederlandse plaatsnamen. Geen internet of een oud toestel? Dan tekent de app de landen zelf (`js/wereld.js`, gemaakt met `tools/wereld.mjs`).
+- Elk bedrijf krijgt `lat`, `lng` en `geo` (`adres`, `plaats` of `land`: hoe zeker de plek is). Zonder land is het Nederland. Landen en hun namen: `js/landen.js`.
+
+### Relaties die zichzelf aanvullen
+- `server/plek.mjs`: staat er geen adres, dan zoekt de server het op de eigen website van het bedrijf (ook via het e-mailadres). Alleen lege velden worden gevuld, `adresBron` onthoudt waar het vandaan komt. Een Nederlands adres telt pas als het Kadaster (PDOK) het kent. Het buitenland gaat via OpenStreetMap (Nominatim, anders Photon).
+- Een aanvraag of bestelling van de website wordt vanzelf een relatie met contactpersoon (`koppel` in `server/website.mjs`), behalve als het reclame is.
+- Claude en ChatGPT voegen via de koppeling nieuwe relaties toe.
+
+### Chat en praten
+- `views/chat.js` en `server/vraag.mjs`: iemand vraagt wat de ander heeft gedaan. `server/weten.mjs` zoekt de feiten erbij, `server/ai.mjs` laat Workers AI daar een antwoord van schrijven, met een link naar elke bron. Staat het er niet in, dan gaat de vraag door naar de ander: melding op de telefoon, en zichtbaar voor zijn of haar Claude of ChatGPT.
+- Een medewerker hoort wat een ander voor een klant heeft gedáán, niet wat die nog moet doen. Dat kan alleen die ander zelf aanzetten (Instellingen, Claude en ChatGPT; `deel:<gebruiker>` in `meta`).
+- Praten: `js/spreek.js` neemt op, `/api/spraak` maakt er tekst van (Whisper). De opname wordt niet bewaard. Voorlezen doet het toestel zelf.
+- Workers AI geeft 10.000 'neurons' per dag gratis. De app stopt zelf bij 9.000, dus er ontstaan nooit kosten. Is het op, dan geeft de chat de losse feiten.
+
+### Claude en ChatGPT
+- `/mcp/<code>` (`server/mcp.mjs`): koppeling voor Claude en ChatGPT, per persoon, met precies de rechten van die persoon.
+- `/lees/<code>` (`server/lees.mjs`): leeslink, een pagina met de laatste stand voor een ChatGPT-abonnement dat geen eigen koppelingen toestaat. Alleen lezen.
+- Alle codes staan alleen als hash in de database en zijn in Instellingen in te trekken.
+
 ## Lokaal
 ```
 node app/build.mjs                       # maakt app/dist
 node --no-warnings app/dev.mjs           # http://localhost:8790, startcode TEST, gegevens alleen in het geheugen
 node --no-warnings app/test/api.mjs      # servertests
 node --no-warnings app/test/jan.mjs      # wie ziet wat, en taken uit een chat
+node --no-warnings app/test/chat.mjs     # chat, spraak, ChatGPT, leeslink, relaties aanvullen en de kaart
 ```
 
 ### Klikrobot
@@ -34,13 +55,13 @@ De gegevens zijn verzonnen (`test/klik/proefdata.mjs`) en de server is nageboots
 
 ## Online
 Pages-project `enviroflow-app`, zelfde repository en productiebranch, root `app`, bouwopdracht `node build.mjs`, map `dist`.
-Bindings: `DB` (D1 `enviroflow-app`), `APP_FILES` (KV), `EF_DATA` (KV van de website). Geheimen: `SETUP_CODE` (alleen voor het eerste account) en `APP_KEY` (ook op het websiteproject). Variabelen: `PUBLIC_URL`, `WEBSITE`, `NODE_VERSION`.
-De mini-worker `enviroflow-app-klok` roept elke tien minuten `/api/cron` aan: website ophalen, herinneringen, 's nachts een back-up (60 dagen bewaard).
+Bindings: `DB` (D1 `enviroflow-app`), `APP_FILES` (KV), `EF_DATA` (KV van de website), `AI` (Workers AI). Geheimen: `SETUP_CODE` (alleen voor het eerste account) en `APP_KEY` (ook op het websiteproject). Variabelen: `PUBLIC_URL`, `WEBSITE`, `NODE_VERSION`.
+De mini-worker `enviroflow-app-klok` roept elke tien minuten `/api/cron` aan: website ophalen, herinneringen, 's nachts een back-up (60 dagen bewaard). Daarna `/api/cron?plek`: één relatie aanvullen en op de kaart zetten.
 Nieuwe tabel of kolom nodig? Pas `schema.sql` aan en voer hem uit op D1.
 
 ## Voor Claude: in de gegevens werken
-Gebruik de MCP-koppeling (Instellingen, Claude in de app): `overzicht`, `zoeken`, `lijst`, `bekijk`, `opslaan`, `verwijderen`, `producten`. Geef bij elke taak en afspraak `voor` mee. Schrijf niet rechtstreeks in `records`: gebruik `applyOps` (server/data.mjs), anders komt een wijziging niet op de andere apparaten aan.
+Gebruik de MCP-koppeling (Instellingen, Claude en ChatGPT in de app): `overzicht`, `gedaan`, `verslag`, `zoeken`, `lijst`, `bekijk`, `opslaan`, `vraag_collega`, `antwoord`, `verwijderen`, `producten`. Is er iets voor een klant gedaan, schrijf dat dan op met `verslag`: daar antwoordt de chat uit. Geef bij elke taak en afspraak `voor` mee. Schrijf niet rechtstreeks in `records`: gebruik `applyOps` (server/data.mjs), anders komt een wijziging niet op de andere apparaten aan.
 Zet nooit klantgegevens, codes of sleutels in deze repository. Verzin geen klantgegevens.
 
 ## Licenties
-Preact (MIT, © Jason Miller) en htm (Apache-2.0, © Google) zitten in `public/js/ui-kern.js`. De pdf-lezer pdf.js 4.10.38 (Apache-2.0, © Mozilla) staat in `public/pdfjs/`. Lettertype Archivo: SIL Open Font License. Kaart en adressen: PDOK, Kadaster (CC BY 4.0).
+Preact (MIT, © Jason Miller) en htm (Apache-2.0, © Google) zitten in `public/js/ui-kern.js`. De pdf-lezer pdf.js 4.10.38 (Apache-2.0, © Mozilla) staat in `public/pdfjs/`. Lettertype Archivo: SIL Open Font License. Kaart en adressen: PDOK, Kadaster (CC BY 4.0). MapLibre GL JS 6.22.0 (BSD-3-Clause, © MapLibre contributors) staat in `public/maplibre/`; de naam van de worker is aangepast naar `.js`. Kaartgegevens: OpenFreeMap, OpenMapTiles en OpenStreetMap (ODbL), met bronvermelding op de kaart. Landgrenzen in `js/wereld.js`: Natural Earth (vrij van rechten).
