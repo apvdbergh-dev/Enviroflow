@@ -107,7 +107,7 @@ export async function feiten(db, user, { vraag = '', companyId = null, over = nu
   }
   // 5. Belangrijkste eerst inkorten, daarna op tijd zetten en nummeren.
   const l = F.map((f, i) => ({ ...f, i })).sort((a, b) => b.w - a.w || (a.at < b.at ? 1 : a.at > b.at ? -1 : a.i - b.i)).filter((f) => (ruimte -= f.tekst.length) > 0).slice(0, max).sort((a, b) => (a.w === 3 ? 0 : 1) - (b.w === 3 ? 0 : 1) || (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
-  return { feiten: l.map((f, i) => ({ n: i + 1, tekst: f.tekst, src: f.src })), co, bedrijven: co.map(bedrijf), wie, wieNaam: naam(wie), periode: p, vandaag: t };
+  return { feiten: l.map((f, i) => ({ n: i + 1, tekst: f.tekst, src: f.src })), co, bedrijven: co.map(bedrijf), wie, wieNaam: naam(wie), periode: p, vandaag: t, dicht: !alles && !!over && !deel[over] };
 }
 const kortDag = (iso) => { const d = nlDag(iso); return d ? `${+d.slice(8, 10)} ${MND[+d.slice(5, 7) - 1].slice(0, 3)}` : ''; };
 

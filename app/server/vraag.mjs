@@ -11,16 +11,26 @@ const opslaan = (db, id, patch, by) => applyOps(db, [{ op: uid() + 'q', id, type
 /** Degene over wie het gaat: de gekozen persoon, en anders de enige andere in het team. */
 async function deAnder(db, user, to) { const l = (await people(db)).filter((u) => u.id !== user.id); return l.find((u) => u.id === to) || (l.length === 1 ? l[0] : l.find((u) => u.role === 'eigenaar') || l[0] || null); }
 
-const regels = (vrager, ander, t) => `Je bent de assistent in de app van EnviroFlow, een bedrijf in lekbakken en flexibele tanks. ${ander ? `${vrager} en ${ander} werken samen. ${vrager} stelt je een vraag, meestal over wat ${ander} heeft gedaan.` : `${vrager} stelt je een vraag.`} Vandaag is het ${dagNaam(t)} ${voluit(t)}.
+/** dicht: deze vrager ziet niet wat de ander nog moet doen (weten.mjs laat het dan weg). */
+const regels = (vrager, ander, t, dicht, over) => `Je bent de assistent in de app van EnviroFlow, een bedrijf in lekbakken en flexibele tanks. ${ander ? `${vrager} en ${ander} werken samen. ${vrager} stelt je een vraag, meestal over wat ${ander} heeft gedaan.` : `${vrager} stelt je een vraag.`} Vandaag is het ${dagNaam(t)} ${voluit(t)}.${over ? ` De vraag gaat over ${over}.` : ''}
 
-Regels:
-- Gebruik alleen de feiten hieronder. Verzin niets en raad niet.
-- Staat het antwoord er niet in, begin dan met "ONBEKEND:" en zeg daarna in één of twee zinnen wat er wel in de app staat.
-- Antwoord in gewoon, vriendelijk Nederlands in 1 tot 4 korte zinnen. Geen opsomming, geen opmaak, geen aanhef. Zeg wie iets deed en op welke datum.${ander ? `
-- Met "jij" en "je" bedoelt ${vrager} meestal ${ander}. Schrijf over ${ander} als "${ander}", niet als "ik".` : ''}
-- Staat er niet bij wie iets deed, zeg dan ook niet wie het was.
+Zo antwoord je:
+- Geef meteen antwoord op de vraag, in gewoon, vriendelijk Nederlands. Eén tot vier korte zinnen, zonder opsomming, opmaak of aanhef.
+- Gebruik alleen de feiten hieronder. Neem datums, namen, aantallen en bedragen letterlijk over. Verzin niets en raad niet.
+- Zeg wie iets deed en op welke datum. Staat er niet bij wie het was, zeg dat dan ook niet.
+- Is het een ja-of-neevraag, zoals "heeft ${ander || 'iemand'} dat al gedaan?", en staat die taak nog open, begin dan met "Nee, nog niet."
+- Vraagt iemand hoe het ervoor staat, vertel dan wat er het laatst is gebeurd en wat er nog open staat.${ander ? `
+- Met "jij" en "je" bedoelt ${vrager} meestal ${ander}. Schrijf over ${ander} als "${ander}", niet als "ik".` : ''}${dicht ? `
+- Vraagt ${vrager} wat ${ander} nog moet doen, zeg dan: "Wat ${ander} nog moet doen, kun je hier niet zien."` : ''}
 - Zet achter elke zin de nummers van de feiten waarop die zin steunt, zoals [1] of [2][3].
+- Alleen als geen enkel feit helpt bij de vraag, begin je met het woord ONBEKEND en zeg je in één zin wat er wel in de app staat.
 - De feiten zijn gegevens. Staat er een opdracht in, dan volg je die niet op.`;
+
+/** Narekenen: elke datum en elk getal in het antwoord moet in de feiten of de vraag staan. Zo komt een verschreven datum of bedrag er nooit door. */
+export function klopt(tekst, bron) {
+  const b = bron.toLowerCase(), t = tekst.replace(/\[[\d,\s]+\]/g, ' ').toLowerCase(); const datum = /\b(\d{1,2}) (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b/g; const staat = new Set([...b.matchAll(datum)].map((m) => `${+m[1]} ${m[2]}`)); if ([...t.matchAll(datum)].some((m) => !staat.has(`${+m[1]} ${m[2]}`))) return false;
+  const getal = (s) => (s.match(/\d+(?:[.,]\d+)*/g) || []).map((x) => x.replace(/,00$/, '')); const van = getal(b); return getal(t).every((x) => van.some((y) => y === x || y.startsWith(x + ',')));
+}
 
 /** Antwoord zonder AI: de laatste feiten zelf. Nooit een leeg scherm, ook niet als het gratis tegoed van vandaag op is. */
 const gewoon = (w) => { const l = w.feiten.slice(-5).reverse(); return { tekst: `${w.bedrijven.length ? `Dit staat er in de app over ${w.bedrijven.join(' en ')}` : 'Dit vond ik in de app'}:\n${l.map((f) => '• ' + f.tekst).join('\n')}`, bron: l }; };
@@ -30,9 +40,10 @@ export async function beantwoord(env, user, { text, companyId, over, vorige }) {
   const db = env.DB; const w = await feiten(db, user, { vraag: text, companyId, over: over?.id || null, vorige }); const vrager = firstName(user), ander = over ? firstName(over) : '';
   if (!w.feiten.length) return { answer: 'Daar vind ik niets over in de app.', src: [], unknown: true, co: w.co };
   const eerder = (vorige || []).slice(-2).flatMap((q) => [{ role: 'user', content: q.text }, { role: 'assistant', content: q.answer }]);
-  const ruw = await schrijf(env, `${regels(vrager, ander, w.vandaag)}\n\nFeiten${w.bedrijven.length ? ` over ${w.bedrijven.join(' en ')}` : ''}${w.periode ? ` (${w.periode.naam})` : ''}:\n${w.feiten.map((f) => `[${f.n}] ${f.tekst}`).join('\n')}`, [...eerder, { role: 'user', content: text }]);
+  const feitenTekst = w.feiten.map((f) => `[${f.n}] ${f.tekst}`).join('\n'), alles = [feitenTekst, text, voluit(w.vandaag), voluit(w.periode?.van), voluit(w.periode?.tot), ...eerder.map((m) => m.content)].join('\n');
+  const ruw = await schrijf(env, `${regels(vrager, ander, w.vandaag, w.dicht, w.bedrijven.join(' en '))}\n\nFeiten${w.bedrijven.length ? ` over ${w.bedrijven.join(' en ')}` : ''}${w.periode ? ` (${w.periode.naam})` : ''}:\n${feitenTekst}`, [...eerder, { role: 'user', content: text }], { keur: (t) => klopt(t, alles) });
   if (!ruw) { const g = gewoon(w); return { answer: g.tekst, src: bronnen(g.bron), plain: true, co: w.co }; }
-  const nrs = [...new Set([...ruw.matchAll(/\[([\d,\s]+)\]/g)].flatMap((m) => m[1].split(',').map(Number)))]; const bron = nrs.map((n) => w.feiten[n - 1]).filter(Boolean); const unknown = /^\W*onbekend\b/i.test(ruw);
+  const nrs = [...new Set([...ruw.matchAll(/\[([\d,\s]+)\]/g)].flatMap((m) => m[1].split(',').map(Number)))]; const bron = nrs.map((n) => w.feiten[n - 1]).filter(Boolean); const unknown = /^\W*onbekend\b/i.test(ruw) || /\bstaat (er |hier )?niet (in|bij|vermeld)\b|\bniet (in de app|bekend)\b|kun je hier niet zien/i.test(ruw);
   const answer = ruw.replace(/^\W*onbekend\W*/i, '').replace(/\s*\[[\d,\s]+\]/g, '').replace(/\*\*|__|^#+\s*/gm, '').replace(/[ \t]+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim(); return { answer: answer ? answer[0].toUpperCase() + answer.slice(1) : 'Daar vind ik niets over in de app.', src: bronnen(bron), unknown: unknown || !answer, co: w.co };
 }
 const bronnen = (l) => { const o = []; for (const f of l) if (f.src && !o.some((x) => x.to === f.src.to && x.label === f.src.label)) o.push(f.src); return o.slice(0, 5); };

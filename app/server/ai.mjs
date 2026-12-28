@@ -3,8 +3,8 @@
 import { Fail, b64u } from './util.mjs';
 
 const PER_DAG = 9000; const dag = () => 'ai:' + new Date().toISOString().slice(0, 10);
-/** Tekstmodellen, het beste eerst. in/uit: neurons per miljoen tokens (prijslijst van Cloudflare). Denkstappen staan uit: dat is sneller en het antwoord blijft kort. */
-const MODELLEN = [['@cf/google/gemma-4-26b-a4b-it', 9091, 27273], ['@cf/zai-org/glm-4.7-flash', 5500, 36400]];
+/** Tekstmodellen, het beste eerst: naam, neurons per miljoen tokens in en uit (prijslijst van Cloudflare), en wat het model extra nodig heeft. Lang nadenken staat uit: dat is sneller en het antwoord blijft kort. */
+const MODELLEN = [['@cf/google/gemma-4-26b-a4b-it', 9091, 27273, () => ({ chat_template_kwargs: { enable_thinking: false } })], ['@cf/openai/gpt-oss-120b', 31818, 68182, (max) => ({ reasoning_effort: 'low', max_tokens: max + 500 })], ['@cf/mistralai/mistral-small-3.1-24b-instruct', 31876, 50488, () => ({})]];
 const SPRAAK = '@cf/openai/whisper-large-v3-turbo', PER_MINUUT = 47;
 
 const verbruik = async (db) => Number((await db.prepare('SELECT value FROM meta WHERE key = ?1').bind(dag()).first())?.value) || 0;
@@ -13,14 +13,14 @@ const tel = (db, n) => db.prepare('INSERT INTO meta (key, value) VALUES (?1, ?2)
 export const kanAi = async (env) => !!env.AI && (await verbruik(env.DB)) < PER_DAG;
 export const ruimAi = (db) => db.prepare("DELETE FROM meta WHERE key LIKE 'ai:%' AND key < ?1").bind(dag()).run();
 
-/** Laat de AI een tekst schrijven. Geeft null als het niet lukt; wie dit gebruikt heeft altijd een gewoon antwoord achter de hand. */
-export async function schrijf(env, systeem, berichten, { max = 420 } = {}) {
+/** Laat de AI een tekst schrijven. keur(tekst) controleert hem; klopt er iets niet, dan probeert het volgende model het. Geeft null als het niet lukt; wie dit gebruikt heeft altijd een gewoon antwoord achter de hand. */
+export async function schrijf(env, systeem, berichten, { max = 420, keur } = {}) {
   if (!(await kanAi(env))) return null;
-  for (const [model, i, u] of MODELLEN) {
+  for (const [model, i, u, extra] of MODELLEN) {
     try {
-      const r = await env.AI.run(model, { messages: [{ role: 'system', content: systeem }, ...berichten], max_tokens: max, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
+      const r = await env.AI.run(model, { messages: [{ role: 'system', content: systeem }, ...berichten], max_tokens: max, temperature: 0, ...extra(max) });
       const tekst = String(r?.response ?? r?.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim(); const g = r?.usage || {}; await tel(env.DB, ((g.prompt_tokens || systeem.length / 3) * i + (g.completion_tokens || tekst.length / 3) * u) / 1e6);
-      if (tekst) return tekst;
+      if (tekst && (!keur || keur(tekst))) return tekst; if (tekst) console.warn('ai', model, 'afgekeurd');
     } catch (e) { console.error('ai', model, e.message); if (/3036|daily free/i.test(e.message)) { await tel(env.DB, PER_DAG); return null; } }
   } return null;
 }
