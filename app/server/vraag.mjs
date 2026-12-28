@@ -18,7 +18,7 @@ Zo antwoord je:
 - Geef meteen antwoord op de vraag, in gewoon, vriendelijk Nederlands. Eén tot vijf korte zinnen, zonder opsomming, opmaak of aanhef.
 - Gebruik alleen de feiten hieronder. Neem datums, namen, aantallen en bedragen letterlijk over. Verzin niets en raad niet.
 - Zeg wie iets deed en op welke datum. Staat er niet bij wie het was, noem dan geen naam.
-- Staan er veel dingen in de feiten, noem dan eerst wat er met klanten is gebeurd en vat de rest in één zin samen. Som geen lange rijen namen op.
+- Bij een mail, gesprek of bezoek zeg je ook kort waar het over ging. Staan er veel dingen in de feiten, noem dan eerst wat er met klanten en leveranciers is gebeurd en vat de rest in één zin samen. Som geen lange rijen namen op.
 - Is het een ja-of-neevraag, zoals "heeft ${ander || 'iemand'} dat al gedaan?", kijk dan of precies dat in de feiten staat. Staat het er als gedaan, begin dan met "Ja". Staat het er als "Nog open", begin dan met "Nee, nog niet." Staat het er niet, dan weet je het niet: zeg geen ja of nee, maar begin met ONBEKEND en vertel in één zin wat er het laatst wel is gebeurd, met de datum.
 - Vraagt iemand wat er is gedaan of hoe iets is gegaan, vertel dan kort elke stap op volgorde van datum, ook wat misging, en eindig met hoe het er nu voor staat.
 - Vraagt iemand hoe het ervoor staat, vertel dan wat er het laatst is gebeurd en wat er nog open staat.${ander ? `
@@ -49,8 +49,9 @@ export async function beantwoord(env, user, { text, companyId, over, vorige }) {
   const ruw = await schrijf(env, `${regels(vrager, ander, w.vandaag, w.dicht, w.bedrijven.join(' en '))}\n\nFeiten${w.bedrijven.length ? ` over ${w.bedrijven.join(' en ')}` : ''}${w.periode ? ` (${w.periode.naam})` : ''}:\n${feitenTekst}`, [...eerder, { role: 'user', content: text }], { keur: (t) => klopt(t, alles) });
   if (!ruw) { const g = gewoon(w); return { answer: g.tekst, src: bronnen(g.bron), plain: true, co: w.co }; }
   const nrs = [...new Set([...ruw.matchAll(/\[([\d,\s]+)\]/g)].flatMap((m) => m[1].split(',').map(Number)))]; const bron = nrs.map((n) => w.feiten[n - 1]).filter(Boolean); const unknown = /^\W*onbekend\b/i.test(ruw) || /\bstaat (er |hier )?niet (in|bij|vermeld)\b|\bniet (in de app|bekend)\b|kun je hier niet zien/i.test(ruw);
-  const answer = ruw.replace(/^\W*onbekend\W*/i, '').replace(/\s*\[[\d,\s]+\]/g, '').replace(/\*\*|__|^#+\s*/gm, '').replace(/[ \t]+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim(); const kaal = /^\W*onbekend\b/i.test(ruw) && !/\b(niet|niets|geen|nergens)\b/i.test(answer); const l = kaal ? laatste(w) : null; if (l) return { answer: `Dat weet ik niet. ${l.tekst}`, src: bronnen([l.bron]), unknown: true, co: w.co };
-  return { answer: answer ? (kaal ? 'Dat weet ik niet. ' : '') + answer[0].toUpperCase() + answer.slice(1) : 'Daar vind ik niets over in de app.', src: bronnen(bron), unknown: unknown || !answer, co: w.co };
+  const answer = ruw.replace(/^\W*onbekend\W*/i, '').replace(/\s*\[[\d,\s]+\]/g, '').replace(/\*\*|__|^#+\s*/gm, '').replace(/[ \t]+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim(); const groot = (t) => t[0].toUpperCase() + t.slice(1), weetNiet = /^\W*onbekend\b/i.test(ruw), kaal = weetNiet && !/\b(niet|niets|geen|nergens)\b/i.test(answer); const l = weetNiet ? laatste(w) : null;
+  if (l) return { answer: `${kaal || !answer ? 'Dat weet ik niet.' : groot(answer.split(/(?<=[.!?])\s+/)[0])} ${l.tekst}`, src: bronnen([l.bron]), unknown: true, co: w.co };
+  return { answer: answer ? (kaal ? 'Dat weet ik niet. ' : '') + groot(answer) : 'Daar vind ik niets over in de app.', src: bronnen(bron), unknown: unknown || !answer, co: w.co };
 }
 const bronnen = (l) => { const o = []; for (const f of l) if (f.src && !o.some((x) => x.to === f.src.to && x.label === f.src.label)) o.push(f.src); return o.slice(0, 5); };
 
@@ -58,7 +59,7 @@ const bronnen = (l) => { const o = []; for (const f of l) if (f.src && !o.some((
 export async function vraagRoutes(path, request, env, user, ctx) {
   const db = env.DB;
   if (path === 'spraak') {
-    const type = (request.headers.get('content-type') || '').split(';')[0]; if (!/^(audio|video)\/[\w.+-]+$/.test(type)) throw new Fail(415, 'Dit is geen opname.'); const buf = await request.arrayBuffer(); if (buf.byteLength < 800) throw new Fail(422, 'De opname was te kort. Houd de knop aan terwijl je praat.'); if (buf.byteLength > 6e6) throw new Fail(413, 'De opname is te lang. Houd het onder de twee minuten.');
+    const type = (request.headers.get('content-type') || '').split(';')[0]; if (!/^(audio|video)\/[\w.+-]+$/.test(type)) throw new Fail(415, 'Dit is geen opname.'); const buf = await request.arrayBuffer(); if (buf.byteLength < 800) throw new Fail(422, 'De opname was te kort. Tik op de microfoon en stel dan je vraag.'); if (buf.byteLength > 6e6) throw new Fail(413, 'De opname is te lang. Houd het onder de twee minuten.');
     const { results } = await db.prepare("SELECT json_extract(data, '$.name') AS n FROM records WHERE type IN ('company', 'contact') AND deleted = 0 ORDER BY rev DESC LIMIT 45").all(); return { text: await verstaan(env, buf, [...(await people(db)).map(firstName), 'EXFLO', 'Waterbase', ...results.map((r) => r.n)]) };
   }
   const b = await request.json().catch(() => ({}));
