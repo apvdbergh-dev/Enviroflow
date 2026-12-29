@@ -19,6 +19,7 @@ Klanten, kansen, offertes, bestellingen, facturen, taken, agenda, kosten en uren
 - `server/plek.mjs`: staat er geen adres, dan zoekt de server het op de eigen website van het bedrijf (ook via het e-mailadres). Alleen lege velden worden gevuld, `adresBron` onthoudt waar het vandaan komt. Een Nederlands adres telt pas als het Kadaster (PDOK) het kent. Het buitenland gaat via OpenStreetMap (Nominatim, anders Photon).
 - Een aanvraag of bestelling van de website wordt vanzelf een relatie met contactpersoon (`koppel` in `server/website.mjs`), behalve als het reclame is.
 - Claude en ChatGPT voegen via de koppeling nieuwe relaties toe.
+- Een dagelijkse taak in Claude (connectors EnviroFlow en Microsoft 365) loopt de mail na, voegt nieuwe relaties toe en schrijft contactmomenten op. `mail_stand` onthoudt tot waar, en `mailId` voorkomt dat dezelfde mail er twee keer in komt. Is niet te zien wie van ons een mail uit de gedeelde mailbox stuurde, dan staat er `by: 'mailbox'` in plaats van een gok.
 
 ### Chat en praten
 - `views/chat.js` en `server/vraag.mjs`: iemand vraagt wat de ander heeft gedaan. `server/weten.mjs` zoekt de feiten erbij, `server/ai.mjs` laat Workers AI daar een antwoord van schrijven, met een link naar elke bron. Staat het er niet in, dan gaat de vraag door naar de ander: melding op de telefoon, en zichtbaar voor zijn of haar Claude of ChatGPT.
@@ -60,7 +61,7 @@ De mini-worker `enviroflow-app-klok` roept elke tien minuten `/api/cron` aan: we
 Nieuwe tabel of kolom nodig? Pas `schema.sql` aan en voer hem uit op D1.
 
 ## Voor Claude: in de gegevens werken
-Gebruik de MCP-koppeling (Instellingen, Claude en ChatGPT in de app): `overzicht`, `gedaan`, `verslag`, `zoeken`, `lijst`, `bekijk`, `opslaan`, `vraag_collega`, `antwoord`, `verwijderen`, `producten`. Is er iets voor een klant gedaan, schrijf dat dan op met `verslag`: daar antwoordt de chat uit. Geef bij elke taak en afspraak `voor` mee. Schrijf niet rechtstreeks in `records`: gebruik `applyOps` (server/data.mjs), anders komt een wijziging niet op de andere apparaten aan.
+Gebruik de MCP-koppeling (Instellingen, Claude en ChatGPT in de app): `overzicht`, `gedaan`, `verslag`, `zoeken`, `lijst`, `bekijk`, `opslaan`, `vraag_collega`, `antwoord`, `verwijderen`, `producten`, `mail_stand` (alleen de eigenaar). Is er iets voor een klant gedaan, schrijf dat dan op met `verslag`: daar antwoordt de chat uit. Geef bij elke taak en afspraak `voor` mee. Schrijf niet rechtstreeks in `records`: gebruik `applyOps` (server/data.mjs), anders komt een wijziging niet op de andere apparaten aan.
 Zet nooit klantgegevens, codes of sleutels in deze repository. Verzin geen klantgegevens.
 
 ## Licenties
