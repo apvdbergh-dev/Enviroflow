@@ -28,7 +28,7 @@ export const trash = () => [...recs.values()].filter((r) => r.x).map((r) => ({ .
 export const seesAll = () => app.user?.role === 'eigenaar'; export const others = () => app.users.filter((u) => u.id !== app.user?.id);
 /** Van mij: staat op mijn naam, of op niemand en ik ben de eigenaar. */
 export const isMine = (x) => (x.owner ? x.owner === app.user?.id : true);
-export const userName = (id) => app.users.find((u) => u.id === id)?.name?.split(' ')[0] || { website: 'Website', klant: 'De klant', claude: 'Claude', mailbox: 'Mailbox' }[id] || '';
+export const userName = (id) => app.users.find((u) => u.id === id)?.name?.split(' ')[0] || { website: 'Website', klant: 'De klant', claude: 'Claude', mailbox: 'Mailbox', ontvangen: 'Ontvangen' }[id] || '';
 export const settings = () => { const d = get('instellingen') || {}; return { stages: DEFAULT_STAGES, quoteDays: 30, payDays: 14, kmRate: 0.23, rotDays: 14, ...d }; };
 export const DEFAULT_STAGES = [{ id: 'nieuw', name: 'Nieuw', prob: 10 }, { id: 'contact', name: 'Contact gehad', prob: 25 }, { id: 'offerte', name: 'Offerte', prob: 50 }, { id: 'onderhandeling', name: 'Onderhandeling', prob: 75 }, { id: 'gewonnen', name: 'Gewonnen', prob: 100 }, { id: 'verloren', name: 'Verloren', prob: 0 }];
 
