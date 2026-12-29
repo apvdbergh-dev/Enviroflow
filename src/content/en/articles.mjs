@@ -754,6 +754,106 @@ export default [
   },
 
   {
+    slug: 'bluswater-zonder-brandkraan',
+    kicker: 'Fire safety',
+    title: 'Fire water without a hydrant: what do you need to arrange?',
+    seoTitle: 'Fire water without a hydrant: what to arrange | EnviroFlow',
+    description: 'No hydrant nearby, or too little water? Read how much fire water you may need in the Netherlands, which solutions there are and how to arrange it.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    image: { src: IMG + 'waterbase-f-3.jpg', alt: 'Flexible fire water tank on a business site' },
+    intro: 'Is there no hydrant near your business, or does it deliver too little water? Then the Dutch fire service may ask you to provide your own fire water. This page explains how much water it can be, which solutions there are and which steps to take.',
+    takeaways: [
+      'A hydrant nearby is no guarantee of enough water.',
+      'Expect tens to hundreds of m³. The safety region advises how much is needed.',
+      'You can choose a drilled well, open water or your own supply in a tank.',
+      'Ask the fire service for advice first, and only then buy something.'
+    ],
+    sections: [
+      {
+        h: 'Why a hydrant is not always enough',
+        p: [
+          'Hydrants are connected to the drinking water network. That network is built for drinking water, not for fighting a large fire. Water company Dunea, for example, states that it does not guarantee how much fire water a hydrant delivers. When pipes are replaced, a hydrant can also disappear or come back with less water.',
+          'In the countryside and at the edge of a business park, the nearest hydrant is often far away. Then too, you may need your own supply.'
+        ]
+      },
+      {
+        h: 'How much fire water do you need?',
+        p: ['That differs per safety region and per building. As an example, this is what two Dutch guidelines assume. The supply is the number of m³ per hour times the number of hours.'],
+        table: {
+          head: ['Purpose', 'Water per hour', 'For how long', 'Supply'],
+          rows: [
+            ['First response, Groningen', '30 to 60 m³', '1 hour', '30 to 60 m³'],
+            ['First response, six southern regions', '60 m³', '1 hour', '60 m³'],
+            ['Longer response, six southern regions', '60 m³', '4 hours', '240 m³'],
+            ['Longer response, Groningen', '90 m³', '4 hours', '360 m³']
+          ],
+          note: 'The six regions are Brabant-Noord, Brabant-Zuidoost, Midden- en West-Brabant, Gelderland-Midden, Zeeland and Zuid-Limburg. Some values differ for Zeeland and Zuid-Limburg. This is an example, not advice: your safety region determines what applies to you.'
+        }
+      },
+      {
+        h: 'Which solutions are there?',
+        list: [
+          '**Drilled well:** a good fit if there is enough groundwater and you want something permanent. The well must deliver enough water per hour and be checked regularly.',
+          '**Pond, ditch or canal:** a good fit if there is already water nearby. It must be deep enough, also in a dry summer, and within reach of the fire engine.',
+          `**[Fire water tank](${L.brandwater}):** a good fit if drilling or digging is not possible. You need a level spot, and electricity for the heating in winter.`,
+          `**[Open tank](${L.open}):** a good fit if you need water temporarily. The supply is smaller: 5 to 25 m³ per tank.`
+        ],
+        callout: { t: 'To be fair', d: 'Is a good well possible at your site? Then have that option looked into as well. A tank is mainly useful if a well is not possible, or if the water only needs to be there temporarily.' }
+      },
+      {
+        h: 'How to arrange it in five steps',
+        steps: [
+          { t: 'Ask for advice', d: 'Call or email your municipality or safety region. Ask how many m³ per hour are needed, for how long, and how far from the building the water may be.' },
+          { t: 'See what is already there', d: 'Is there a hydrant, ditch or pond? Ask whether it counts and how much water it really delivers.' },
+          { t: 'Choose a spot', d: 'The fire engine must be able to get close. A tank needs a level surface without sharp stones.' },
+          { t: 'Present your plan', d: 'Let the fire service look at it before you buy anything. Also ask the municipality whether you need a permit.' },
+          { t: 'Agree on maintenance', d: 'On your own site you are usually responsible yourself. Check regularly that the tank is full and the couplings work.' }
+        ]
+      },
+      {
+        h: 'When does a flexible fire water tank fit?',
+        p: [`A [flexible fire water tank](${L.brandwater}) is a closed pillow tank made of strong fabric. It is available from 50 to 300 m³. Heating mats under the tank keep the water usable in winter. The couplings are Storz 110.`],
+        table: {
+          head: ['Supply you need', 'Matching tank'],
+          rows: [
+            ['50 m³', '1 tank of 50 m³'],
+            ['60 m³', '1 tank of 100 m³'],
+            ['240 m³', '1 tank of 250 m³'],
+            ['360 m³', '2 tanks of 200 m³']
+          ]
+        },
+        after: [
+          'Good to know: a flexible tank is not listed as a standard solution in every guideline. So always discuss it with your safety region first. The tank certificate is Polish (CNBOP) and not a Dutch approval. We send you the technical data so you can present it.',
+          'How the tank works and how large it is, is explained in [fire water supply with a flexible tank](/kennisbank/bluswatervoorziening-met-een-flexibele-tank/).'
+        ],
+        image: { src: IMG + 'waterbase-f-2.jpg', alt: 'Flexible fire water tank next to a commercial building', caption: 'A fixed supply of fire water on your own site.' }
+      },
+      {
+        h: 'Temporarily no fire water due to maintenance?',
+        p: [
+          'Is your fire pond being cleaned or your fixed tank being repaired? Then you have no supply for a few weeks. Discuss in good time with the fire service and your insurer what needs to be in place during those weeks.',
+          'You can buy a large flexible tank and use it again later. Renting is sometimes possible too, from four weeks. Ask us about the conditions.'
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Am I obliged to arrange fire water myself?', a: 'That depends on your location, your building and your permit. The municipality decides, with advice from the safety region. Ask them before you buy anything.' },
+      { q: 'How much water comes out of a hydrant?', a: 'That differs per place. Safety region Groningen assumes at least 30 m³ per hour. Ask your municipality or water company about the hydrant near you.' },
+      { q: 'Can I use a ditch or pond as fire water?', a: 'Sometimes. It must hold enough water all year round and the fire service must be able to reach it. Safety region Groningen, for example, asks for a depth of at least 1 metre.' },
+      { q: 'Do I need a permit for a fire water tank?', a: 'Possibly. It depends on the rules of your municipality and on how long the tank stays in place. Use the permit check in the Dutch Omgevingsloket or ask your municipality.' },
+      { q: 'What does a fire water tank cost?', a: 'That depends on the capacity, the connections and the transport. Send us the fire service’s advice and your postcode and we will make a proposal.' }
+    ],
+    categories: ['brandwatertanks', 'open-zelfdragende-tanks'],
+    products: ['exflo-waterbase-f', 'exflo-hydronion'],
+    sources: [
+      { label: 'Safety region Groningen – Fire water supply and accessibility policy 2025 (in Dutch)', url: 'https://veiligheidsregiogroningen.nl/app/uploads/2025/10/Beleid-bluswatervoorziening-en-bereikbaarheid-veiligheidsregio-Groningen-2025.pdf' },
+      { label: 'Interregional guideline on fire water supply and accessibility 2025, six safety regions (in Dutch)', url: 'https://open.vrmwb.nl/public/download/9219fb89-002c-4ab6-a2ce-69681c05397b/Interregionaal%20adviesleidraad%20Bluswatervoorziening%20en%20Bereikbaarheid%202025.pdf' },
+      { label: 'Dunea – Hydrant policy (in Dutch)', url: 'https://www.dunea.nl/zakelijk/-/media/bestanden/zakelijk/dunea---folder-brandkranenbeleid.ashx' }
+    ]
+  },
+
+  {
     slug: 'bluswatervoorziening-met-een-flexibele-tank',
     kicker: 'Fire safety',
     title: 'Arranging a fire water supply with a flexible fire water tank',
@@ -814,7 +914,7 @@ export default [
       }
     ],
     faq: [
-      { q: 'How much fire water do I need?', a: 'The fire service or safety region advises on this based on your building and situation. Include that advice in your request and we will find a suitable tank.' },
+      { q: 'How much fire water do I need?', a: 'The fire service or safety region advises on this based on your building and situation. Include that advice in your request and we will find a suitable tank. Examples of quantities are listed under [fire water without a hydrant](/kennisbank/bluswater-zonder-brandkraan/).' },
       { q: 'Does the fire water tank have a certificate?', a: 'According to the manufacturer, the Waterbase F has a CNBOP approval certificate (no. 4983/2023). That is a Polish certificate, not a Dutch approval. Discuss with the fire service whether it is sufficient for your situation.' },
       { q: 'How long is the warranty?', a: 'The manufacturer gives a 2-year warranty, extendable to 10 years with an annual authorised inspection.' },
       { q: 'What does a fire water tank cost?', a: 'That depends on the capacity, the connections and the accessories. Request a quote and you will receive a tailored proposal.' }

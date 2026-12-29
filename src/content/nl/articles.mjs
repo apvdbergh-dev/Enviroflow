@@ -766,6 +766,107 @@ export default [
   },
 
   {
+    slug: 'bluswater-zonder-brandkraan',
+    kicker: 'Brandveiligheid',
+    // Vraag: "wat moet ik regelen als er geen (goede) brandkraan is?" De tank zelf staat in bluswatervoorziening-met-een-flexibele-tank.
+    title: 'Bluswater zonder brandkraan: wat moet u zelf regelen?',
+    seoTitle: 'Bluswater zonder brandkraan: wat regelt u zelf? | EnviroFlow',
+    description: 'Geen brandkraan in de buurt, of te weinig water? Lees hoeveel bluswater u nodig kunt hebben, welke oplossingen er zijn en hoe u het regelt.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    image: { src: IMG + 'waterbase-f-3.jpg', alt: 'Flexibele bluswatertank op een bedrijfsterrein' },
+    intro: 'Staat er geen brandkraan bij uw bedrijf, of komt er te weinig water uit? Dan kan de brandweer u vragen om zelf voor bluswater te zorgen. Op deze pagina leest u om hoeveel water het kan gaan, welke oplossingen er zijn en welke stappen u zet.',
+    takeaways: [
+      'Een brandkraan in de buurt is geen garantie voor genoeg water.',
+      'Reken op tientallen tot honderden m³. De veiligheidsregio adviseert hoeveel er nodig is.',
+      'U kunt kiezen uit een geboorde put, open water of een eigen voorraad in een tank.',
+      'Vraag eerst advies aan de brandweer en koop daarna pas iets.'
+    ],
+    sections: [
+      {
+        h: 'Waarom een brandkraan niet altijd genoeg is',
+        p: [
+          'Brandkranen zitten op het drinkwaternet. Dat net is gemaakt voor drinkwater, niet voor het blussen van een grote brand. Drinkwaterbedrijf Dunea laat bijvoorbeeld weten dat het niet garandeert hoeveel bluswater er uit een brandkraan komt. Bij het vervangen van leidingen kan een brandkraan ook verdwijnen, of terugkomen met minder water.',
+          'In het buitengebied en aan de rand van een bedrijventerrein is de afstand tot een brandkraan vaak groot. Ook dan is een eigen voorziening soms nodig.'
+        ]
+      },
+      {
+        h: 'Hoeveel bluswater heeft u nodig?',
+        p: ['Dat verschilt per veiligheidsregio en per gebouw. Als voorbeeld ziet u hieronder waar twee adviezen van uitgaan. De voorraad is het aantal m³ per uur keer het aantal uren.'],
+        table: {
+          head: ['Waar het voor is', 'Water per uur', 'Hoe lang', 'Voorraad'],
+          rows: [
+            ['Eerste inzet, Groningen', '30 tot 60 m³', '1 uur', '30 tot 60 m³'],
+            ['Eerste inzet, zes zuidelijke regio’s', '60 m³', '1 uur', '60 m³'],
+            ['Langere inzet, zes zuidelijke regio’s', '60 m³', '4 uur', '240 m³'],
+            ['Langere inzet, Groningen', '90 m³', '4 uur', '360 m³']
+          ],
+          note: 'De zes regio’s zijn Brabant-Noord, Brabant-Zuidoost, Midden- en West-Brabant, Gelderland-Midden, Zeeland en Zuid-Limburg. Voor Zeeland en Zuid-Limburg gelden deels andere waarden. Dit is een voorbeeld, geen advies: uw veiligheidsregio bepaalt wat voor u geldt.'
+        }
+      },
+      {
+        h: 'Welke oplossingen zijn er?',
+        list: [
+          '**Geboorde put:** goed als er genoeg grondwater is en u iets vasts zoekt. De put moet genoeg water per uur geven en regelmatig worden gecontroleerd.',
+          '**Vijver, sloot of kanaal:** goed als er al water dichtbij is. Het moet diep genoeg zijn, ook in een droge zomer, en de brandweerwagen moet erbij kunnen.',
+          `**[Bluswatertank](${L.brandwater}):** goed als boren of graven niet kan. U heeft een vlakke plek nodig, en stroom voor de verwarming in de winter.`,
+          `**[Open tank](${L.open}):** goed als u tijdelijk water nodig heeft. De voorraad is kleiner: 5 tot 25 m³ per tank.`
+        ],
+        callout: { t: 'Eerlijk is eerlijk', d: 'Kan er bij u een goede put komen? Laat die mogelijkheid dan ook uitzoeken. Een tank is vooral handig als een put niet kan, of als het water er maar tijdelijk hoeft te staan.' }
+      },
+      {
+        h: 'Zo regelt u het in vijf stappen',
+        steps: [
+          { t: 'Vraag advies', d: 'Bel of mail uw gemeente of veiligheidsregio. Vraag hoeveel m³ per uur er nodig is, hoe lang, en hoe ver het water van het gebouw mag staan.' },
+          { t: 'Kijk wat er al is', d: 'Is er een brandkraan, sloot of vijver? Vraag of die meetelt en hoeveel water er echt uitkomt.' },
+          { t: 'Kies een plek', d: 'De brandweerwagen moet er dichtbij kunnen komen. Voor een tank is een vlakke ondergrond nodig, zonder scherpe stenen.' },
+          { t: 'Leg uw plan voor', d: 'Laat de brandweer meekijken voordat u iets koopt. Vraag de gemeente ook of u een vergunning nodig heeft.' },
+          { t: 'Spreek het onderhoud af', d: 'Op eigen terrein bent u meestal zelf verantwoordelijk. Controleer regelmatig of de tank vol is en de koppelingen goed werken.' }
+        ]
+      },
+      {
+        h: 'Wanneer past een flexibele bluswatertank?',
+        p: [`Een [flexibele bluswatertank](${L.brandwater}) is een gesloten kussentank van sterk doek. Hij is er van 50 tot 300 m³. Onder de tank liggen verwarmingsmatten, zodat het water ook in de winter bruikbaar blijft. De koppelingen zijn Storz 110.`],
+        table: {
+          head: ['Voorraad die u nodig heeft', 'Tank die daarbij past'],
+          rows: [
+            ['50 m³', '1 tank van 50 m³'],
+            ['60 m³', '1 tank van 100 m³'],
+            ['240 m³', '1 tank van 250 m³'],
+            ['360 m³', '2 tanks van 200 m³']
+          ]
+        },
+        after: [
+          'Belangrijk om te weten: een flexibele tank staat niet in elk advies als standaardoplossing. Bespreek hem daarom altijd vooraf met uw veiligheidsregio. Het certificaat van de tank is Pools (CNBOP) en geen Nederlandse goedkeuring. Wij sturen u de technische gegevens, zodat u die kunt voorleggen.',
+          'Hoe de tank werkt en hoe groot hij is, leest u in [bluswatervoorziening met een flexibele tank](/kennisbank/bluswatervoorziening-met-een-flexibele-tank/).'
+        ],
+        image: { src: IMG + 'waterbase-f-2.jpg', alt: 'Flexibele bluswatertank naast een bedrijfsgebouw', caption: 'Een vaste voorraad bluswater op eigen terrein.' }
+      },
+      {
+        h: 'Tijdelijk geen bluswater door onderhoud?',
+        p: [
+          'Wordt uw blusvijver schoongemaakt of uw vaste tank gerepareerd? Dan heeft u een paar weken geen voorraad. Overleg op tijd met de brandweer en uw verzekeraar wat er in die weken moet staan.',
+          'Een grote flexibele tank kunt u kopen en later opnieuw gebruiken. Huren is soms ook mogelijk, vanaf vier weken. Vraag ons naar de voorwaarden.'
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Ben ik verplicht om zelf bluswater te regelen?', a: 'Dat hangt af van uw locatie, uw gebouw en uw vergunning. De gemeente beslist, met advies van de veiligheidsregio. Vraag het daar na voordat u iets koopt.' },
+      { q: 'Hoeveel water komt er uit een brandkraan?', a: 'Dat verschilt per plek. Veiligheidsregio Groningen gaat uit van minimaal 30 m³ per uur. Vraag uw gemeente of waterbedrijf naar de brandkraan bij u in de buurt.' },
+      { q: 'Mag ik een sloot of vijver gebruiken als bluswater?', a: 'Soms. Er moet het hele jaar genoeg water in staan en de brandweer moet er goed bij kunnen. Veiligheidsregio Groningen vraagt bijvoorbeeld een diepte van minimaal 1 meter.' },
+      { q: 'Heb ik een vergunning nodig voor een bluswatertank?', a: 'Dat kan. Het hangt af van de regels van uw gemeente en van hoe lang de tank blijft staan. Doe de Vergunningcheck in het Omgevingsloket of vraag het aan uw gemeente.' },
+      { q: 'Wat kost een bluswatertank?', a: 'Dat hangt af van de inhoud, de aansluitingen en het transport. Stuur ons het advies van de brandweer en uw postcode, dan maken wij een voorstel.' }
+    ],
+    categories: ['brandwatertanks', 'open-zelfdragende-tanks'],
+    products: ['exflo-waterbase-f', 'exflo-hydronion'],
+    sources: [
+      { label: 'Veiligheidsregio Groningen – Beleid bluswatervoorziening en bereikbaarheid 2025', url: 'https://veiligheidsregiogroningen.nl/app/uploads/2025/10/Beleid-bluswatervoorziening-en-bereikbaarheid-veiligheidsregio-Groningen-2025.pdf' },
+      { label: 'Interregionale adviesleidraad Bluswatervoorziening en Bereikbaarheid 2025 (zes veiligheidsregio’s)', url: 'https://open.vrmwb.nl/public/download/9219fb89-002c-4ab6-a2ce-69681c05397b/Interregionaal%20adviesleidraad%20Bluswatervoorziening%20en%20Bereikbaarheid%202025.pdf' },
+      { label: 'Dunea – Brandkranenbeleid', url: 'https://www.dunea.nl/zakelijk/-/media/bestanden/zakelijk/dunea---folder-brandkranenbeleid.ashx' }
+    ]
+  },
+
+  {
     slug: 'bluswatervoorziening-met-een-flexibele-tank',
     kicker: 'Brandveiligheid',
     title: 'Bluswatervoorziening regelen met een flexibele brandwatertank',
@@ -826,7 +927,7 @@ export default [
       }
     ],
     faq: [
-      { q: 'Hoeveel bluswater heb ik nodig?', a: 'Dat adviseert de brandweer of veiligheidsregio op basis van uw gebouw en situatie. Neem dat advies mee in uw aanvraag, dan zoeken wij een passende tank.' },
+      { q: 'Hoeveel bluswater heb ik nodig?', a: 'Dat adviseert de brandweer of veiligheidsregio op basis van uw gebouw en situatie. Neem dat advies mee in uw aanvraag, dan zoeken wij een passende tank. Voorbeelden van hoeveelheden staan bij [bluswater zonder brandkraan](/kennisbank/bluswater-zonder-brandkraan/).' },
       { q: 'Heeft de brandwatertank een certificaat?', a: 'Volgens de fabrikant heeft de Waterbase F een CNBOP-goedkeuringscertificaat (nr. 4983/2023). Dat is een Pools certificaat, geen Nederlandse goedkeuring. Bespreek met de brandweer of dit voor uw situatie voldoet.' },
       { q: 'Hoe lang is de garantie?', a: 'De fabrikant geeft 2 jaar garantie, uit te breiden tot 10 jaar bij een jaarlijkse geautoriseerde inspectie.' },
       { q: 'Wat kost een bluswatertank?', a: 'Dat hangt af van de inhoud, de aansluitingen en de toebehoren. Vraag een offerte aan, dan ontvangt u een voorstel op maat.' }
