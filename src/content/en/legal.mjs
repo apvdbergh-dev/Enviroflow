@@ -183,7 +183,8 @@ export function legalPagesEn(site, K) {
 <li><strong>Selection guide</strong> (<code>ef-keuzehulp</code>): your answers in the selection guide, only while the tab is open.</li>
 <li><strong>Fire water tank drawing</strong> (<code>ef-terrein</code>): your address and the drawing, only while the tab is open.</li>
 </ul>
-<p>This data stays on your own device and is not shared with us or with others. You can delete it via your browser settings.</p>
+<p>This data stays on your own device. We only receive it when you send an order or request. You can delete it via your browser settings.</p>
+<p>For the fire water tank drawing, your address goes to PDOK. This is the Dutch government’s service for maps and aerial photos. We use it to show your site from above.</p>
 <h2>Visitor statistics</h2>
 <p>To see how our website is used, we use Cloudflare Web Analytics. This service places no cookies, stores nothing on your device and does not track you across other websites. We only see totals, such as the number of visits per page, where visitors come from (for example a search engine) and the type of device. We only use this data to improve the website.</p>`;
 

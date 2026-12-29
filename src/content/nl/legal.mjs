@@ -202,7 +202,8 @@ export function legalPages(site) {
 <li><strong>Keuzehulp</strong> (<code>ef-keuzehulp</code>): uw antwoorden in de keuzehulp, alleen zolang het tabblad open is.</li>
 <li><strong>Tekening bluswatertank</strong> (<code>ef-terrein</code>): uw adres en de tekening, alleen zolang het tabblad open is.</li>
 </ul>
-<p>Deze gegevens blijven op uw eigen apparaat en worden niet met ons of met anderen gedeeld. U kunt ze verwijderen via de instellingen van uw browser.</p>
+<p>Deze gegevens blijven op uw eigen apparaat. Wij krijgen ze pas als u een bestelling of aanvraag verstuurt. U kunt ze verwijderen via de instellingen van uw browser.</p>
+<p>Bij de tekening van de bluswatertank gaat uw adres naar PDOK. Dat is de dienst van de overheid voor kaarten en luchtfoto’s. Daarmee laten wij uw terrein van bovenaf zien.</p>
 <h2>Bezoekersstatistieken</h2>
 <p>Om te zien hoe onze website wordt gebruikt, gebruiken wij Cloudflare Web Analytics. Deze dienst plaatst geen cookies, slaat niets op uw apparaat op en volgt u niet over andere websites. Wij zien alleen totalen, zoals het aantal bezoeken per pagina, de herkomst van bezoekers (bijvoorbeeld een zoekmachine) en het type apparaat. Wij gebruiken deze gegevens alleen om de website te verbeteren.</p>`;
 
