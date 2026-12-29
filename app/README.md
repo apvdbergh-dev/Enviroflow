@@ -19,12 +19,13 @@ Klanten, kansen, offertes, bestellingen, facturen, taken, agenda, kosten en uren
 - `server/plek.mjs`: staat er geen adres, dan zoekt de server het op de eigen website van het bedrijf (ook via het e-mailadres). Alleen lege velden worden gevuld, `adresBron` onthoudt waar het vandaan komt. Een Nederlands adres telt pas als het Kadaster (PDOK) het kent. Het buitenland gaat via OpenStreetMap (Nominatim, anders Photon).
 - Een aanvraag of bestelling van de website wordt vanzelf een relatie met contactpersoon (`koppel` in `server/website.mjs`), behalve als het reclame is.
 - Claude en ChatGPT voegen via de koppeling nieuwe relaties toe.
-- Een dagelijkse taak in Claude (connectors EnviroFlow en Microsoft 365) loopt de mail na, voegt nieuwe relaties toe en schrijft contactmomenten op. `mail_stand` onthoudt tot waar, en `mailId` voorkomt dat dezelfde mail er twee keer in komt. Is niet te zien wie van ons een mail uit de gedeelde mailbox stuurde, dan staat er `by: 'mailbox'` in plaats van een gok.
+- Een dagelijkse taak in Claude (connectors EnviroFlow en Microsoft 365) loopt de mail na, voegt nieuwe relaties toe en schrijft contactmomenten op. `mail_stand` onthoudt tot waar, en `mailId` voorkomt dat dezelfde mail er twee keer in komt. Staat er bij die klant rond dezelfde tijd al iets zonder kenmerk (zelf opgeschreven met `verslag`), dan slaat de koppeling niets op en vraagt eerst of het dezelfde mail is. Is niet te zien wie van ons een mail uit de gedeelde mailbox stuurde, dan staat er `by: 'mailbox'` in plaats van een gok.
 
 ### Chat en praten
 - `views/chat.js` en `server/vraag.mjs`: iemand vraagt wat de ander heeft gedaan. `server/weten.mjs` zoekt de feiten erbij, `server/ai.mjs` laat Workers AI daar een antwoord van schrijven, met een link naar elke bron. Staat het er niet in, dan gaat de vraag door naar de ander: melding op de telefoon, en zichtbaar voor zijn of haar Claude of ChatGPT.
 - Een medewerker hoort wat een ander voor een klant heeft gedáán, niet wat die nog moet doen. Dat kan alleen die ander zelf aanzetten (Instellingen, Claude en ChatGPT; `deel:<gebruiker>` in `meta`).
-- Praten: `js/spreek.js` neemt op, `/api/spraak` maakt er tekst van (Whisper). De opname wordt niet bewaard. Voorlezen doet het toestel zelf.
+- "Wat is mijn belangrijkste taak?" of "waar moet ik beginnen?" gaat over het eigen werk. `opVolgorde` in `weten.mjs` zet taken, wachtende aanvragen, stille offertes en late facturen op volgorde, met bij elk punt waarom het daar staat.
+- Praten: `js/spreek.js` neemt op, `/api/spraak` maakt er tekst van (Whisper). De opname wordt niet bewaard. Voorlezen doet het toestel zelf. `js/stilte.js` bepaalt wanneer iemand klaar is met praten: na 3,5 tellen stilte, of 6 als er nog maar een paar woorden zijn gezegd. Komt er toch maar een begin door ("Ik wil"), dan blijft dat in het veld staan om af te maken.
 - Workers AI geeft 10.000 'neurons' per dag gratis. De app stopt zelf bij 9.000, dus er ontstaan nooit kosten. Is het op, dan geeft de chat de losse feiten.
 
 ### Claude en ChatGPT
