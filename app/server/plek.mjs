@@ -95,8 +95,8 @@ export async function vulAan(env, id) {
   if (!n.lat || !n.geo || n.street !== c.street) { const { stad, ...p } = (await plekVan(n)) || {}; if (p.lat) n = { ...n, plekLater: null, ...p }; else if (n.lat != null && !n.lat) n.lat = null; } n.zocht = now();
   const patch = Object.fromEntries(Object.entries(n).filter(([k, v]) => (c[k] ?? null) !== (v ?? null))); await applyOps(db, [{ op: uid() + 'p', id, type: 'company', patch }], 'app'); return { id, ...patch };
 }
-/** Bij elke ronde van de klok een paar bedrijven waar nog niet naar gezocht is. 'zocht' wordt leeg zodra iemand het adres, de website of het e-mailadres verandert (data.mjs). */
+/** Bij elke ronde van de klok een paar bedrijven waar nog niet naar gezocht is; wie nog niet op de kaart staat, gaat voor. 'zocht' wordt leeg zodra iemand het adres, de website of het e-mailadres verandert (data.mjs). */
 export async function zoekPlekken(env, max = 2) {
-  const { results } = await env.DB.prepare(`SELECT r.id, r.data, ${MAIL} FROM records r WHERE r.type = 'company' AND r.deleted = 0 AND json_extract(r.data, '$.zocht') IS NULL ORDER BY r.rev DESC LIMIT 50`).all(); let n = 0;
+  const { results } = await env.DB.prepare(`SELECT r.id, r.data, ${MAIL} FROM records r WHERE r.type = 'company' AND r.deleted = 0 AND json_extract(r.data, '$.zocht') IS NULL ORDER BY json_extract(r.data, '$.lat') IS NOT NULL, r.rev DESC LIMIT 50`).all(); let n = 0;
   for (const r of results) { const c = JSON.parse(r.data); if (!siteVan(c, r.mail) && !c.city && !c.postcode && !c.country) continue; await vulAan(env, r.id).catch((e) => console.error('plek', e.message)); if (++n >= max) break; } return n;
 }
