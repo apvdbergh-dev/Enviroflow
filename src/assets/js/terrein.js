@@ -1,6 +1,6 @@
 /* "Past een bluswatertank op uw terrein?": adres zoeken bij PDOK, luchtfoto tonen, tanks op schaal slepen en draaien.
-   Een tank is een middelpunt op aarde, een draaihoek en een maat. Pas bij het tekenen worden dat pixels: zo blijft hij
-   bij schuiven en zoomen op zijn plek en op schaal. Het rekenwerk staat in terrein-reken.js. */
+   Een tank is een middelpunt op aarde, een draaihoek en een maat; pas bij het tekenen worden dat pixels. Zo blijft hij
+   op zijn plek en op schaal. Rekenwerk: terrein-reken.js. */
 (() => {
   'use strict';
   const { EF, EFTerrein: K } = window, { L } = EF, zoek = document.querySelector('[data-zoek]'), box = document.querySelector('[data-terrein]');
@@ -73,8 +73,8 @@
       else t.stand = 'fout';
       teken();
     };
-    t.stand = 'laadt'; t.keer++; bezig++; img.crossOrigin = 'anonymous'; // anoniem, anders mag de tekening niet worden opgeslagen
-    img.src = `${FOTO}${k}.jpeg`; img.decode().then(() => klaar(true), () => klaar(false));
+    t.stand = 'laadt'; t.keer++; bezig++; img.crossOrigin = 'anonymous'; // anders mag de tekening niet worden opgeslagen
+    img.src = `${FOTO}${k}.jpeg`; img.decode().then(() => klaar(true), () => klaar(img.width > 0));
     for (const [s, oud] of tegels) if (tegels.size > 180 && oud.stand !== 'laadt') tegels.delete(s);
     return t;
   }
@@ -183,6 +183,7 @@
   function herlaad() { leegSinds = 0; for (const [k, t] of tegels) if (!t.img && t.stand !== 'laadt') tegels.delete(k); teken(); }
   function meet() { B = vlak.clientWidth; H = vlak.clientHeight; ratio = Math.min(3, devicePixelRatio); if (B) { doek.width = Math.round(B * ratio); doek.height = Math.round(H * ratio); beeld(); } }
   new ResizeObserver(meet).observe(vlak); bij(window, 'online', herlaad); bij(fotostuk.querySelector('button'), 'click', herlaad);
+  for (const ev of ['pageshow', 'visibilitychange']) bij(window, ev, meet); // Safari toont de kaart na 'terug' anders leeg
 
   /** De plek op aarde onder een punt van het scherm, en andersom: zet het beeld zo dat die plek daar ligt. */
   function onder(x, y) { const m = K.naarPx(zicht, zicht.zoom); return K.naarGraden(m.x + x - B / 2, m.y + y - H / 2, zicht.zoom); }
@@ -330,7 +331,7 @@
   }
   bij(q('[data-offerte]'), 'click', offerte); bij(document.querySelector('.mobile-bar__btn--primary'), 'click', offerte); // ook de vaste knop op de telefoon neemt de tekening mee
   // geen paginaovergang: na zwaar tekenwerk breekt de browser die af met een foutmelding
-  bij(window, 'pageswap', (e) => { if (e.viewTransition) e.viewTransition.skipTransition(); });
+  bij(window, 'pageswap', ({ viewTransition: t }) => { if (t) { t.ready.catch(() => {}); t.skipTransition(); } });
   // terug vanuit het formulier, of de pagina vernieuwd: ga verder waar de klant was
   if (/back|reload/.test((performance.getEntriesByType('navigation')[0] || {}).type)) {
     try { const o = JSON.parse(sessionStorage.getItem('ef-terrein')); if (o) { ({ tanks, nu, vrij } = o); veld.value = o.adres; tipGehad = true; toonKaart(o.adres, o.zicht); } } catch (e) { /* begin dan opnieuw */ }
