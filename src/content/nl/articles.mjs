@@ -819,7 +819,7 @@ export default [
         steps: [
           { t: 'Vraag advies', d: 'Bel of mail uw gemeente of veiligheidsregio. Vraag hoeveel m³ per uur er nodig is, hoe lang, en hoe ver het water van het gebouw mag staan.' },
           { t: 'Kijk wat er al is', d: 'Is er een brandkraan, sloot of vijver? Vraag of die meetelt en hoeveel water er echt uitkomt.' },
-          { t: 'Kies een plek', d: 'De brandweerwagen moet er dichtbij kunnen komen. Voor een tank is een vlakke ondergrond nodig, zonder scherpe stenen.' },
+          { t: 'Kies een plek', d: 'De brandweerwagen moet er dichtbij kunnen komen. Voor een tank is een vlakke ondergrond nodig, zonder scherpe stenen. Leg [de tank op een luchtfoto van uw terrein](/bluswatertank-op-uw-terrein/) en kijk of hij past.' },
           { t: 'Leg uw plan voor', d: 'Laat de brandweer meekijken voordat u iets koopt. Vraag de gemeente ook of u een vergunning nodig heeft.' },
           { t: 'Spreek het onderhoud af', d: 'Op eigen terrein bent u meestal zelf verantwoordelijk. Controleer regelmatig of de tank vol is en de koppelingen goed werken.' }
         ]
@@ -913,7 +913,8 @@ export default [
             ['250 m³', '18,85 × 11,86 m', '22,5 kW'],
             ['300 m³', '20,50 × 11,86 m', '26,1 kW']
           ]
-        }
+        },
+        after: ['Past zo’n tank bij u? [Leg hem op schaal op de luchtfoto van uw terrein](/bluswatertank-op-uw-terrein/).']
       },
       {
         h: 'Ook in de winter bruikbaar',

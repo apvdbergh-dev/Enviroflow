@@ -9,6 +9,8 @@ export const LEGAL_CHOICES = {
   draft: false,              // true = toont "Conceptversie" bovenaan de juridische pagina's
   updated: '17 oktober 2026',
   updatedEn: '17 October 2026', // zelfde datum voor de Engelse vertaling
+  updatedPrivacy: '29 december 2026', // privacybeleid: tool "Past een bluswatertank op uw terrein?" toegevoegd
+  updatedPrivacyEn: '29 December 2026',
   offerValidDays: 30,        // geldigheid van offertes
   paymentTermDays: 14,       // betaaltermijn bij betaling op factuur
   complaintHours: 24,        // gebreken/schade melden na levering of ontdekking
@@ -113,7 +115,7 @@ export function legalPages(site) {
 <li>Geschillen worden voorgelegd aan de bevoegde rechter van de ${esc(K.court)}, tenzij de wet anders voorschrijft.</li>
 </ol>`;
 
-  const privacy = `${updated}
+  const privacy = `${updated.replace(K.updated, K.updatedPrivacy)}
 <p>EnviroFlow gaat zorgvuldig om met uw persoonsgegevens. In dit privacybeleid leest u welke gegevens wij verwerken, waarom, en welke rechten u heeft.</p>
 
 <h2>Wie is verantwoordelijk?</h2>
@@ -145,6 +147,7 @@ export function legalPages(site) {
 <li><strong>Microsoft</strong> – onze zakelijke e-mail.</li>
 </ul>
 <p>Voor de levering delen wij de noodzakelijke gegevens (naam, adres, telefoonnummer) met de vervoerder of leverancier. Sommige dienstverleners zijn gevestigd buiten de Europese Economische Ruimte. In dat geval gebeurt de doorgifte op basis van de waarborgen die de AVG voorschrijft, zoals het EU-VS Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie.</p>
+<p>Bij de tool “<a href="/bluswatertank-op-uw-terrein/">Past een bluswatertank op uw terrein?</a>” gaan het adres dat u intypt en uw IP-adres naar PDOK, de kaartdienst van de overheid; wij krijgen het adres pas als u een aanvraag verstuurt.</p>
 
 <h2>Hoe lang bewaren wij gegevens?</h2>
 <ul>

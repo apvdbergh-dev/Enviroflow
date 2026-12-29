@@ -12,6 +12,7 @@ import { layout, solutionUrl } from './src/templates/ui.mjs';
 import * as shop from './src/templates/pages-shop.mjs';
 import * as content from './src/templates/pages-content.mjs';
 import { calculatorPage } from './src/templates/pages-tools.mjs';
+import { terreinPage, TERREIN } from './src/templates/pages-terrein.mjs';
 import { bermSpec } from './src/lib/scene-spec.mjs';
 import { legalPages, LEGAL_CHOICES } from './src/content/nl/legal.mjs';
 
@@ -151,6 +152,7 @@ for (const lang of LANGS) {
   emit(shop.thanksPage(ctx));
   emit(shop.keuzehulpPage(ctx));
   emit(calculatorPage(ctx));
+  emit(terreinPage(ctx));
 
   // Content
   emit(content.solutionsOverview(ctx));
@@ -250,6 +252,7 @@ ${[...articles, ...guides].map((a) => `- [${a.title}](${B}${a.path || `/kennisba
 ## Meer informatie
 
 - [Waarom flexibel? Flexibele, stalen en kunststof lekbakken vergeleken](${B}/waarom-flexibel/)
+- [Past een bluswatertank op uw terrein?](${B}${TERREIN}): gratis tool om een tank op schaal op de luchtfoto van een Nederlands adres te leggen
 - [Offerte of advies aanvragen](${B}/offerte-aanvragen/)
 - [Maatwerk aanvragen](${B}/maatwerk-aanvragen/)
 - [Levering en verzending](${B}/levering-en-verzending/)
@@ -323,7 +326,7 @@ writeFileSync(join(dist, '_headers'), `/*
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self' https://www.mollie.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://service.pdok.nl; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://api.pdok.nl; form-action 'self' https://www.mollie.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'
 /assets/css/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/js/*

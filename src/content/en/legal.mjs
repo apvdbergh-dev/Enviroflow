@@ -96,7 +96,7 @@ export function legalPagesEn(site, K) {
 <li>Disputes are submitted to the competent court of the ${esc(COURT_EN[K.court] || K.court)}, unless the law prescribes otherwise.</li>
 </ol>`;
 
-  const privacy = `${updated}
+  const privacy = `${updated.replace(K.updatedEn, K.updatedPrivacyEn)}
 <p>EnviroFlow handles your personal data with care. In this privacy policy you can read which data we process, why, and what rights you have.</p>
 
 <h2>Who is responsible?</h2>
@@ -128,6 +128,7 @@ export function legalPagesEn(site, K) {
 <li><strong>Microsoft</strong> – our business email.</li>
 </ul>
 <p>For delivery, we share the necessary details (name, address, phone number) with the carrier or supplier. Some service providers are established outside the European Economic Area. In that case, the transfer takes place on the basis of the safeguards prescribed by the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses of the European Commission.</p>
+<p>With the tool “<a href="/bluswatertank-op-uw-terrein/">Does a fire water tank fit on your site?</a>”, the address you type and your IP address go to PDOK, the map service of the Dutch government; we only receive the address when you send a request.</p>
 
 <h2>How long do we keep data?</h2>
 <ul>

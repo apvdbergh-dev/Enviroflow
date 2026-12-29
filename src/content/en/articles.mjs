@@ -806,7 +806,7 @@ export default [
         steps: [
           { t: 'Ask for advice', d: 'Call or email your municipality or safety region. Ask how many m³ per hour are needed, for how long, and how far from the building the water may be.' },
           { t: 'See what is already there', d: 'Is there a hydrant, ditch or pond? Ask whether it counts and how much water it really delivers.' },
-          { t: 'Choose a spot', d: 'The fire engine must be able to get close. A tank needs a level surface without sharp stones.' },
+          { t: 'Choose a spot', d: 'The fire engine must be able to get close. A tank needs a level surface without sharp stones. Place [the tank on an aerial photo of your site](/bluswatertank-op-uw-terrein/) and see whether it fits.' },
           { t: 'Present your plan', d: 'Let the fire service look at it before you buy anything. Also ask the municipality whether you need a permit.' },
           { t: 'Agree on maintenance', d: 'On your own site you are usually responsible yourself. Check regularly that the tank is full and the couplings work.' }
         ]
@@ -900,7 +900,8 @@ export default [
             ['250 m³', '18.85 × 11.86 m', '22.5 kW'],
             ['300 m³', '20.50 × 11.86 m', '26.1 kW']
           ]
-        }
+        },
+        after: ['Does a tank like this fit on your site? [Place it to scale on the aerial photo](/bluswatertank-op-uw-terrein/).']
       },
       {
         h: 'Usable in winter too',

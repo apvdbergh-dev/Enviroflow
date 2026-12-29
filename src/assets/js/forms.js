@@ -49,6 +49,24 @@
         note.hidden = false; note.textContent = L('Uw antwoorden uit de keuzehulp zijn alvast ingevuld. Vul uw gegevens aan en verstuur de aanvraag.', 'Your answers from the selection guide have already been filled in. Add your details and send the request.');
       }
     }
+    if (bron === 'terrein') { // tekening uit "Past een bluswatertank op uw terrein?" (terrein.js)
+      var plan = null;
+      try { plan = JSON.parse(sessionStorage.getItem('ef-terrein') || 'null'); } catch (e) { plan = null; }
+      if (plan && plan.text) {
+        // na 'terug' en 'vooruit' vult de browser het formulier soms zelf al in: dan niet dubbel toevoegen
+        if (remarks.value.indexOf(plan.text) < 0) addRemark(L('Mijn tekening op de luchtfoto:', 'My drawing on the aerial photo:') + '\n' + plan.text);
+        quote.querySelector('[name="liquid"]').value = L('Bluswater', 'Fire water');
+        quote.querySelector('[name="quantity"]').value = plan.quantity;
+        var added = false, input = quote.querySelector('[name="files"]');
+        try { // lukt de bijlage niet, dan gaan de gegevens gewoon zonder afbeelding mee
+          var raw = atob(plan.image.split(',')[1]), bytes = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+          var dt = new DataTransfer(); dt.items.add(new File([bytes], L('bluswatertank-op-terrein.jpg', 'fire-water-tank-on-site.jpg'), { type: 'image/jpeg' }));
+          input.files = dt.files; added = input.files.length === 1;
+        } catch (e) { added = false; }
+        note.hidden = false; note.textContent = L('De gegevens van uw tekening zijn alvast ingevuld' + (added ? ' en de afbeelding zit als bijlage bij uw aanvraag.' : '.') + ' Vul uw gegevens aan en verstuur de aanvraag.', 'The details of your drawing have already been filled in' + (added ? ' and the image is attached to your request.' : '.') + ' Add your details and send the request.');
+      }
+    }
   }
 
   /* ---------- verzenden ---------- */
@@ -74,7 +92,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.j.error || L('Versturen is niet gelukt.', 'Sending failed.'));
-          try { sessionStorage.removeItem('ef-keuzehulp'); } catch (e) { /* */ }
+          try { sessionStorage.removeItem('ef-keuzehulp'); sessionStorage.removeItem('ef-terrein'); } catch (e) { /* */ }
           var box = document.createElement('div');
           box.className = 'form-status ok'; box.setAttribute('role', 'status'); box.tabIndex = -1;
           box.innerHTML = '<p><strong>' + EF.esc(EF.t.formThanks) + '</strong></p>';

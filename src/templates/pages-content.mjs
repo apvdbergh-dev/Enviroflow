@@ -2,6 +2,7 @@
 import { esc, ph, icon, fmtEUR, media, CARD_SIZES, adviceBlock, ctaBand, productCard, categoryCard, field, honeypot, formStatus, faqBlock, fillPrices, faqWithPrices, insightFields, inline, plain, slugify, sectionHtml, readLabel, articleCard, solutionUrl } from './ui.mjs';
 import { hasRealPrice } from '../lib/catalog.mjs';
 import { stepsList } from './pages-shop.mjs';
+import { terreinHint } from './pages-terrein.mjs';
 import { T, numberLocale } from '../lib/i18n.mjs';
 
 const H = { name: 'Home', url: '/' };
@@ -29,7 +30,7 @@ export function solutionPage(s, ctx) {
   const body = `
 <section class="page-head"><div class="container page-head__grid"><div><p class="eyebrow">${T('Oplossing', 'Solution')}</p><h1>${esc(s.title)}</h1>${s.problem.map((p, i) => `<p class="${i ? '' : 'lead'}">${esc(p)}</p>`).join('')}<a class="btn btn--primary" href="/offerte-aanvragen/?type=advies">${T('Bespreek uw situatie', 'Discuss your situation')}</a></div>${media(heroImg(cats, s.title), '4-3', true)}</div></section>
 <section class="section section--tight section--grey"><div class="container split"><div><h2>${T('Waar let u op?', 'What to look out for')}</h2><ul class="check-list">${s.attention.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul>${s.more ? `<p>${inline(s.more)}</p>` : ''}</div>${sourcesBlock(s.sources)}</div></section>
-${s.sections?.length ? `<section class="section section--tight"><div class="container split split--top">${s.sections.map((x) => `<div><h2>${esc(x.h)}</h2>${(x.p || []).map((p) => `<p>${inline(p)}</p>`).join('')}${x.list ? `<ul class="check-list">${x.list.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul>` : ''}${x.after ? `<p>${inline(x.after)}</p>` : ''}</div>`).join('')}</div></section>` : ''}
+${s.sections?.length ? `<section class="section section--tight"><div class="container split split--top">${s.sections.map((x) => `<div><h2>${esc(x.h)}</h2>${(x.p || []).map((p) => `<p>${inline(p)}</p>`).join('')}${x.list ? `<ul class="check-list">${x.list.map((a) => `<li>${icon('check')}${esc(a)}</li>`).join('')}</ul>` : ''}${x.after ? `<p>${inline(x.after)}</p>` : ''}</div>`).join('')}</div></section>` : ''}${s.slug === 'bluswatervoorziening' ? terreinHint() : ''}
 <section class="section section--tight"><div class="container"><h2>${T('Mogelijke oplossingen', 'Possible solutions')}</h2><div class="cat-grid">${cats.map((c) => categoryCard(c, ctx)).join('')}</div></div></section>
 ${prods.length ? `<section class="section section--tight"><div class="container"><h2>${T('Passende producten', 'Suitable products')}</h2><div class="product-grid product-grid--3">${prods.map((p) => productCard(p, ctx)).join('')}</div></div></section>` : ''}
 ${ctaBand({ title: T('Bespreek uw situatie', 'Discuss your situation'), text: T('Elke situatie is anders. Vertel ons wat u nodig heeft, dan denken wij mee.', 'Every situation is different. Tell us what you need and we will think along with you.'), buttons: [{ label: T('Bespreek uw situatie', 'Discuss your situation'), href: '/offerte-aanvragen/?type=advies', cls: 'btn--accent' }, { label: ctx.site.phonePrimary.display, href: `tel:${ctx.site.phonePrimary.tel}`, cls: 'btn--outline-light', icon: 'phone' }] })}`;

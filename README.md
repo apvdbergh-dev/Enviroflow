@@ -12,6 +12,7 @@ Nederlandstalige B2B-website met hybride webshop (online bestellen én offerte a
 npm run build      # genereert ./dist
 npm start          # serveert ./dist + API op http://localhost:8080
 npm run check      # build + controle: één H1, unieke titles/descriptions, JSON-LD, dode links, labels
+npm run test:terrein  # rekent na of de bluswatertank op de luchtfoto op schaal staat
 ```
 
 Instellingen (omgevingsvariabelen; op Cloudflare onder *Settings → Variables and Secrets*, lokaal als env):
@@ -92,6 +93,16 @@ De hele site bestaat ook in het Engels onder `/en/` (zelfde Nederlandse URL's, m
 - **Juridische pagina's**: `src/content/en/legal.mjs` (vertaling; de Nederlandse tekst gaat voor). Pas bij een wijziging beide talen aan.
 - **Bestellen in het Engels**: de klant krijgt de bevestigingsmail en de PDF-orderbevestiging in het Engels, en de Mollie-betaalpagina in het Engels. De mail aan EnviroFlow blijft Nederlands, met de regel *Taal: Engels*.
 - **Landen in de checkout**: lijst `countries` in `checkoutPage` (`src/templates/pages-shop.mjs`).
+
+## Bluswatertank op uw terrein (`/bluswatertank-op-uw-terrein/`)
+
+De bezoeker typt een Nederlands adres en legt tot drie tanks (Waterbase F) op schaal op de luchtfoto. De tekening gaat met één knop mee naar het offerteformulier.
+
+- **Bestanden**: `src/templates/pages-terrein.mjs` (pagina en teksten), `src/assets/js/terrein.js` (kaart, tekening, bediening) en `src/assets/js/terrein-reken.js` (rekenwerk, los te testen met `npm run test:terrein`). Geen kaartbibliotheek.
+- **Tankmaten** komen uit `sizes.rows` van `exflo-waterbase-f` in `products.json`. Is een rij niet te lezen, dan stopt de build.
+- **Bronnen**: adressen en luchtfoto van PDOK (gratis, zonder sleutel). De bronvermelding *Luchtfoto: Beeldmateriaal Nederland via PDOK, CC BY 4.0* moet zichtbaar blijven, op de kaart en op de afbeelding.
+- **Beveiliging**: de adressen van PDOK staan in de Content-Security-Policy op twee plekken: `build.mjs` (`_headers`) en `server.mjs`.
+- **Privacy**: er gaat pas iets naar PDOK als de bezoeker typt. Het adres staat nooit in de URL; het gaat via `sessionStorage` (`ef-terrein`) naar het formulier en wordt na het versturen gewist.
 
 ## Techniek & kwaliteit
 
