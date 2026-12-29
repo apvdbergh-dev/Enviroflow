@@ -9,7 +9,7 @@ export const LEGAL_CHOICES = {
   draft: false,              // true = toont "Conceptversie" bovenaan de juridische pagina's
   updated: '17 oktober 2026',
   updatedEn: '17 October 2026', // zelfde datum voor de Engelse vertaling
-  updatedPrivacy: '29 december 2026', // privacybeleid: tool "Past een bluswatertank op uw terrein?" toegevoegd
+  updatedPrivacy: '29 december 2026', // privacy- en cookiebeleid: tool "Past een bluswatertank op uw terrein?" toegevoegd
   updatedPrivacyEn: '29 December 2026',
   offerValidDays: 30,        // geldigheid van offertes
   paymentTermDays: 14,       // betaaltermijn bij betaling op factuur
@@ -193,13 +193,14 @@ export function legalPages(site) {
 <h2>Beschadigd of verkeerd geleverd?</h2>
 <p>Meld dit binnen ${K.complaintHours} uur na levering, bij voorkeur met foto’s. Dan lossen wij het kosteloos voor u op met herstel, vervanging of terugbetaling.</p>`;
 
-  const cookies = `${updated}
+  const cookies = `${updated.replace(K.updated, K.updatedPrivacy)}
 <p>Deze website gebruikt geen tracking- of advertentiecookies. Wij slaan alleen gegevens in uw browser op die nodig zijn om de website te laten werken:</p>
 <ul>
 <li><strong>Winkelwagen</strong> (<code>ef-cart</code>): de producten in uw winkelwagen.</li>
 <li><strong>Prijsweergave</strong> (<code>ef-vat</code>): of u prijzen inclusief of exclusief btw wilt zien.</li>
 <li><strong>Cookiekeuze</strong> (<code>ef-consent</code>): uw keuze in de cookiemelding.</li>
 <li><strong>Keuzehulp</strong> (<code>ef-keuzehulp</code>): uw antwoorden in de keuzehulp, alleen zolang het tabblad open is.</li>
+<li><strong>Tekening bluswatertank</strong> (<code>ef-terrein</code>): uw adres en de tekening, alleen zolang het tabblad open is.</li>
 </ul>
 <p>Deze gegevens blijven op uw eigen apparaat en worden niet met ons of met anderen gedeeld. U kunt ze verwijderen via de instellingen van uw browser.</p>
 <h2>Bezoekersstatistieken</h2>

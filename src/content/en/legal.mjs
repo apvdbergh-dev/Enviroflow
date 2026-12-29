@@ -174,13 +174,14 @@ export function legalPagesEn(site, K) {
 <h2>Damaged or delivered incorrectly?</h2>
 <p>Report this within ${K.complaintHours} hours of delivery, preferably with photos. We will then resolve it free of charge by repair, replacement or refund.</p>`;
 
-  const cookies = `${updated}
+  const cookies = `${updated.replace(K.updatedEn, K.updatedPrivacyEn)}
 <p>This website does not use tracking or advertising cookies. We only store data in your browser that is needed for the website to work:</p>
 <ul>
 <li><strong>Shopping cart</strong> (<code>ef-cart</code>): the products in your shopping cart.</li>
 <li><strong>Price display</strong> (<code>ef-vat</code>): whether you want to see prices including or excluding VAT.</li>
 <li><strong>Cookie choice</strong> (<code>ef-consent</code>): your choice in the cookie notice.</li>
 <li><strong>Selection guide</strong> (<code>ef-keuzehulp</code>): your answers in the selection guide, only while the tab is open.</li>
+<li><strong>Fire water tank drawing</strong> (<code>ef-terrein</code>): your address and the drawing, only while the tab is open.</li>
 </ul>
 <p>This data stays on your own device and is not shared with us or with others. You can delete it via your browser settings.</p>
 <h2>Visitor statistics</h2>
