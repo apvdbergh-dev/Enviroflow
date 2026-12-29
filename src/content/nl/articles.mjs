@@ -779,7 +779,7 @@ export default [
     takeaways: [
       'Een brandkraan in de buurt is geen garantie voor genoeg water.',
       'Reken op tientallen tot honderden m³. De veiligheidsregio adviseert hoeveel er nodig is.',
-      'U kunt kiezen uit een geboorde put, open water of een eigen voorraad in een tank.',
+      'Met een tank heeft u een eigen voorraad op uw terrein, vast of tijdelijk.',
       'Vraag eerst advies aan de brandweer en koop daarna pas iets.'
     ],
     sections: [
@@ -807,12 +807,12 @@ export default [
       {
         h: 'Welke oplossingen zijn er?',
         list: [
-          '**Geboorde put:** goed als er genoeg grondwater is en u iets vasts zoekt. De put moet genoeg water per uur geven en regelmatig worden gecontroleerd.',
           '**Vijver, sloot of kanaal:** goed als er al water dichtbij is. Het moet diep genoeg zijn, ook in een droge zomer, en de brandweerwagen moet erbij kunnen.',
           `**[Bluswatertank](${L.brandwater}):** goed als boren of graven niet kan. U heeft een vlakke plek nodig, en stroom voor de verwarming in de winter.`,
-          `**[Open tank](${L.open}):** goed als u tijdelijk water nodig heeft. De voorraad is kleiner: 5 tot 25 m³ per tank.`
+          `**[Open tank](${L.open}):** goed als u tijdelijk water nodig heeft. De voorraad is kleiner: 5 tot 25 m³ per tank.`,
+          '**Geboorde put:** een diepe buis waarmee de brandweer grondwater oppompt. Dit doet een boorbedrijf, wij niet.'
         ],
-        callout: { t: 'Eerlijk is eerlijk', d: 'Kan er bij u een goede put komen? Laat die mogelijkheid dan ook uitzoeken. Een tank is vooral handig als een put niet kan, of als het water er maar tijdelijk hoeft te staan.' }
+        callout: { t: 'Wanneer is een tank handig?', d: 'Als u niet kunt of wilt boren of graven, als er geen open water dichtbij is, of als het water er maar tijdelijk hoeft te staan. U kunt de tank later leegmaken, opvouwen en ergens anders neerleggen.' }
       },
       {
         h: 'Zo regelt u het in vijf stappen',

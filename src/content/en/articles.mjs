@@ -766,7 +766,7 @@ export default [
     takeaways: [
       'A hydrant nearby is no guarantee of enough water.',
       'Expect tens to hundreds of m³. The safety region advises how much is needed.',
-      'You can choose a drilled well, open water or your own supply in a tank.',
+      'With a tank you have your own supply on site, permanent or temporary.',
       'Ask the fire service for advice first, and only then buy something.'
     ],
     sections: [
@@ -794,12 +794,12 @@ export default [
       {
         h: 'Which solutions are there?',
         list: [
-          '**Drilled well:** a good fit if there is enough groundwater and you want something permanent. The well must deliver enough water per hour and be checked regularly.',
           '**Pond, ditch or canal:** a good fit if there is already water nearby. It must be deep enough, also in a dry summer, and within reach of the fire engine.',
           `**[Fire water tank](${L.brandwater}):** a good fit if drilling or digging is not possible. You need a level spot, and electricity for the heating in winter.`,
-          `**[Open tank](${L.open}):** a good fit if you need water temporarily. The supply is smaller: 5 to 25 m³ per tank.`
+          `**[Open tank](${L.open}):** a good fit if you need water temporarily. The supply is smaller: 5 to 25 m³ per tank.`,
+          '**Drilled well:** a deep pipe through which the fire service pumps up groundwater. This is done by a drilling company, not by us.'
         ],
-        callout: { t: 'To be fair', d: 'Is a good well possible at your site? Then have that option looked into as well. A tank is mainly useful if a well is not possible, or if the water only needs to be there temporarily.' }
+        callout: { t: 'When is a tank useful?', d: 'If you cannot or do not want to drill or dig, if there is no open water nearby, or if the water only needs to be there temporarily. You can empty the tank later, fold it up and use it somewhere else.' }
       },
       {
         h: 'How to arrange it in five steps',
