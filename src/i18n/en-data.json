@@ -43,10 +43,6 @@
   "nl": "Diameter 94 cm; lengte 5 m, 10 m, 15 m",
   "en": "Diameter 94 cm; length 5 m, 10 m, 15 m"
  },
- "02e44e0dd34f": {
-  "nl": "EVA is sterker, tegen veel meer stoffen bestand (geschikt voor diesel; benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies.",
-  "en": "EVA is stronger, resistant to many more substances (suitable for diesel; petrol: up to 6 months of contact) and comes with a 7-year manufacturer's warranty. PVC is more economical and suitable for short-term contact with, for example, engine oil, antifreeze and battery acid. In doubt? Choose EVA or ask us for advice."
- },
  "02e495a6aec9": {
   "nl": "412 liter",
   "en": "412 litres"
@@ -711,6 +707,10 @@
   "nl": "Flexibele retentietank Waterbase R, 10 tot 250 m³ | EnviroFlow",
   "en": "Flexible retention tank Waterbase R, 10 to 250 m³ | EnviroFlow"
  },
+ "1fdb43f5f40d": {
+  "nl": "7 jaar op materiaal- en productiefouten en 2 jaar op chemische bestendigheid (onder voorwaarden), vanaf de leverdatum (fabrieksgarantie)",
+  "en": "7 years on material and manufacturing defects and 2 years on chemical resistance (conditions apply), from the date of delivery (manufacturer's warranty)"
+ },
  "2062d96b79ec": {
   "nl": "Gemeenten en waterschappen",
   "en": "Municipalities and water boards"
@@ -947,6 +947,10 @@
   "nl": "UAN-tank in een opvangmembraan als tweede tankwand",
   "en": "UAN tank in a containment membrane as a second tank wall"
  },
+ "2aa7ddab42eb": {
+  "nl": "Haal gelekte vloeistof zo snel mogelijk weg, uiterlijk binnen 72 uur, en maak de bak daarna schoon. Een opvangbak is geen tank en niet bedoeld om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan.",
+  "en": "Remove leaked liquid as soon as possible, within 72 hours at the latest, and then clean the berm. A berm is not a tank and is not meant for storing liquid. Follow the safety data sheet of the substance and do not leave rainwater in the berm either."
+ },
  "2ac6bdfbbe75": {
   "nl": "Een wasmat vangt het waswater op zodat u het kunt afvoeren of verwerken. U legt hem neer waar u hem nodig heeft en ruimt hem daarna weer op.",
   "en": "A wash mat collects the wash water so you can dispose of or treat it. You lay it down where you need it and pack it away afterwards."
@@ -1135,6 +1139,10 @@
   "nl": "UAN-tanks / vloeibare meststoffen",
   "en": "UAN tanks / liquid fertilisers"
  },
+ "34f077a578eb": {
+  "nl": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker en breder chemisch bestendig. Op materiaal- en productiefouten zit bij de Starter 24 maanden garantie en bij de Plus 7 jaar.",
+  "en": "The sizes and construction are the same. The difference is the fabric. The Starter is made of polyester fabric with a PVC coating of 900 g/m²: economical and light, intended for short-term contact with chemicals. The Plus is made of heavier fabric with an EVA coating of 1,365 g/m²: stronger and chemically resistant to a wider range of substances. On material and manufacturing defects, the Starter has a 24-month warranty and the Plus 7 years."
+ },
  "351817466803": {
   "nl": "Lekbak voor 4 vaten in EVA, 412 liter | EnviroFlow",
   "en": "Spill tray for 4 drums in EVA, 412 litres | EnviroFlow"
@@ -1198,10 +1206,6 @@
  "3802eb413081": {
   "nl": "Vloeibare meststoftank (UAN) van 10 tot 265 m³ | EnviroFlow",
   "en": "Liquid fertiliser tank (UAN) from 10 to 265 m³ | EnviroFlow"
- },
- "3815a1c7bdd1": {
-  "nl": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg het veiligheidsinformatieblad van de stof en laat ook regenwater niet in de bak staan.",
-  "en": "Remove spilled liquid as soon as possible. A berm is meant to catch leaks, not to store liquid. Follow the safety data sheet of the substance and do not leave rainwater in the berm either."
  },
  "381f88d34f52": {
   "nl": "Flexibele lekbak Starter (PVC) voor aggregaat (3 × 1,5 m)",
@@ -1291,10 +1295,6 @@
   "nl": "Vul-/aftapaansluiting 3\" draad (1 st. standaard); ontluchting 2\" draad",
   "en": "Fill/drain connection 3\" thread (1 pc as standard); vent 2\" thread"
  },
- "3bf078b394be": {
-  "nl": "7 jaar vanaf de aankoopdatum, op materiaal- en productiefouten (fabrieksgarantie)",
-  "en": "7 years from the date of purchase, on material and manufacturing defects (manufacturer's warranty)"
- },
  "3c0da51025b4": {
   "nl": "1,89 × 1,40 m",
   "en": "1.89 × 1.40 m"
@@ -1347,9 +1347,9 @@
   "nl": "8,77 × 8,30 m",
   "en": "8.77 × 8.30 m"
  },
- "3f14631f23e0": {
-  "nl": "De fabrikant geeft 7 jaar garantie vanaf de aankoopdatum op materiaal- en productiefouten, waaronder de naden en de lekdichtheid van het weefsel. Mechanische schade, normale slijtage en schade door een stof die volgens de bestendigheidstabel niet geschikt is, vallen er niet onder. Wilt u de volledige voorwaarden ontvangen? Neem dan contact met ons op.",
-  "en": "The manufacturer gives a 7-year warranty from the date of purchase on material and manufacturing defects, including the seams and the leak-tightness of the fabric. Mechanical damage, normal wear and damage caused by a substance that is not suitable according to the resistance table are not covered. Would you like to receive the full conditions? Please contact us."
+ "3ef424d92cf5": {
+  "nl": "De garantie gaat in op de leverdatum. Op de Plus (EVA) geeft de fabrikant 7 jaar garantie op materiaal- en productiefouten, ook aan de naden. Op de chemische bestendigheid van de Plus zit 2 jaar garantie. Die geldt alleen voor één lek van hooguit 72 uur, met een stof die EXFLO vóór de aankoop heeft goedgekeurd. U houdt daarvoor een logboek van lekkages bij. Op de Starter (PVC) zit 24 maanden garantie op materiaal- en productiefouten. Op de chemische bestendigheid van de Starter zit geen garantie. Let op: een lekbak is geen tank en niet bedoeld voor opslag. Haal gelekte vloeistof zo snel mogelijk weg, uiterlijk binnen 72 uur, en maak de bak daarna schoon. Niet onder de garantie vallen mechanische schade, normale slijtage, schade door een ongeschikte stof, de insteekhoezen voor de steunen en de accessoires. Wilt u de volledige voorwaarden ontvangen? Neem dan contact met ons op.",
+  "en": "The warranty starts on the date of delivery. On the Plus (EVA), the manufacturer gives a 7-year warranty on material and manufacturing defects, including the seams. The chemical resistance of the Plus has a 2-year warranty. It only applies to a single leak of no more than 72 hours, with a substance that EXFLO approved before the purchase. You need to keep a log of leaks for this. The Starter (PVC) has a 24-month warranty on material and manufacturing defects. There is no warranty on the chemical resistance of the Starter. Please note: a spill tray is not a tank and is not meant for storage. Remove leaked liquid as soon as possible, within 72 hours at the latest, and then clean the tray. The warranty does not cover mechanical damage, normal wear, damage caused by an unsuitable substance, the pockets for the supports or the accessories. Would you like to receive the full conditions? Please contact us."
  },
  "3f1e0dbd1e09": {
   "nl": "Voor mestopslag gelden in Nederland eigen regels. Controleer bij uw gemeente of omgevingsdienst welke eisen voor uw situatie gelden.",
@@ -1494,6 +1494,10 @@
  "4568854e45a2": {
   "nl": "3.619 liter",
   "en": "3,619 litres"
+ },
+ "4579671cd82f": {
+  "nl": "Haal gelekte vloeistof zo snel mogelijk weg, uiterlijk binnen 72 uur, en maak de bak daarna schoon. Een opvangbak is geen tank en niet bedoeld om vloeistof in te bewaren. Volg daarbij het veiligheidsinformatieblad van de stof; meestal gaat het met geschikte absorptiemiddelen. Laat ook regenwater niet in de bak staan: dat gaat af van de opvangcapaciteit.",
+  "en": "Remove leaked liquid as soon as possible, within 72 hours at the latest, and then clean the tray. A spill tray is not a tank and is not meant for storing liquid. Follow the safety data sheet of the substance; this is usually done with suitable absorbents. Do not let rainwater stand in the tray either: it reduces the containment capacity."
  },
  "457b9db332f7": {
   "nl": "UAN en andere vloeibare meststoffen (pH 3–10, alcoholgehalte < 4%)",
@@ -1871,6 +1875,10 @@
   "nl": "Een geluidsscherm werkt het best zo dicht mogelijk bij de geluidsbron. Houd rekening met de windbelasting op uw locatie, en houd afstand tot hete motoren en aggregaten: de mat is bruikbaar tot maximaal +70 °C.",
   "en": "A noise barrier works best as close as possible to the noise source. Take the wind load at your location into account, and keep a distance from hot engines and generators: the mat can be used up to a maximum of +70 °C."
  },
+ "57f351fa4b55": {
+  "nl": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Gaat het om brandstof of oplosmiddelen, kies dan de Plus-uitvoering in EVA.",
+  "en": "According to the manufacturer, among others for engine oil, antifreeze, battery acid, hydrochloric acid 10%, water-glycol solution and calcium chloride solution. Not for petrol, diesel, glycol 100%, isopropanol 100%, oleic acid and hydrochloric acid 32%. For fuel or solvents, choose the Plus version in EVA."
+ },
  "583b883fbcad": {
   "nl": "Diesel bij een aggregaat of project, met opvang voor lekkage bij het tanken.",
   "en": "Diesel next to a generator or on a project, with containment for leaks when refuelling."
@@ -2202,6 +2210,10 @@
  "65856611a431": {
   "nl": "Standaard twee afnameaansluitingen met DN100-afsluiters en een Storz 110-koppeling, met verwarmingskabels en isolatie, en één vulaansluiting Storz 110. De tank is te koppelen aan een hydrofoorinstallatie of aan waterstandsbewaking.",
   "en": "As standard, two draw-off connections with DN100 valves and a Storz 110 coupling, with heating cables and insulation, and one Storz 110 filling connection. The tank can be connected to a booster pump installation or to water level monitoring."
+ },
+ "65ad1f0c47da": {
+  "nl": "7 jaar garantie op materiaal- en productiefouten",
+  "en": "7-year warranty on material and manufacturing defects"
  },
  "665cf65c6050": {
   "nl": "Van 8,78 × 7,20 m (50 m³) tot 20,64 × 12,65 m (300 m³), zie uitvoeringen",
@@ -3847,10 +3859,6 @@
   "nl": "Dat hangt af van de afmetingen van het grootste voertuig en de ruimte op uw terrein. Geef de afmetingen door, dan adviseren wij een passende maat.",
   "en": "That depends on the dimensions of the largest vehicle and the space on your site. Let us know the dimensions and we will recommend a suitable size."
  },
- "b44e60b392a1": {
-  "nl": "Volgens de fabrikant onder meer voor motorolie, antivries, accuzuur, zoutzuur 10%, water-glycoloplossing en calciumchloride-oplossing. Niet voor benzine, diesel, glycol 100%, isopropanol 100%, oliezuur en zoutzuur 32%. Slaat u brandstof of oplosmiddelen op, kies dan de Plus-uitvoering in EVA.",
-  "en": "According to the manufacturer, among others for engine oil, antifreeze, battery acid, hydrochloric acid 10%, water-glycol solution and calcium chloride solution. Not for petrol, diesel, glycol 100%, isopropanol 100%, oleic acid and hydrochloric acid 32%. If you store fuel or solvents, choose the Plus version in EVA."
- },
  "b46fbb51d18b": {
   "nl": "Snelkoppelingen voor snel vullen en legen",
   "en": "Quick couplings for fast filling and emptying"
@@ -4039,10 +4047,6 @@
   "nl": "Op maat, in overleg",
   "en": "Custom-made, by agreement"
  },
- "bc6bdd12502a": {
-  "nl": "Een flexibele lekbak in **PVC** (Starter, 900 g/m²) is voordelig en bedoeld voor kortdurend contact met chemicaliën. Een lekbak in **EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar fabrieksgarantie. Voor diesel kiest u EVA; met benzine mag EVA tot 6 maanden in contact zijn. Lees meer over het [verschil tussen een PVC en een EVA lekbak](/kennisbank/verschil-pvc-en-eva-lekbak/).",
-  "en": "A flexible spill berm in **PVC** (Starter, 900 g/m²) is economical and intended for short-term contact with chemicals. A berm in **EVA** (Plus, 1,365 g/m²) is stronger, resistant to many more substances and comes with a 7-year manufacturer's warranty. For diesel, choose EVA; EVA may be in contact with petrol for up to 6 months. Read more about the [difference between a PVC and an EVA spill berm](/kennisbank/verschil-pvc-en-eva-lekbak/)."
- },
  "bc928d5f1ccf": {
   "nl": "Op afgelegen projecten, bij noodstroom of tijdelijke installaties moet brandstof dicht bij het gebruik worden opgeslagen. Een flexibele brandstoftank is licht te vervoeren en snel geplaatst.",
   "en": "On remote projects, for emergency power or temporary installations, fuel must be stored close to where it is used. A flexible fuel tank is easy to transport and quick to install."
@@ -4078,10 +4082,6 @@
  "be9b753b1e6a": {
   "nl": "Publicatiereeks Gevaarlijke Stoffen (PGS 30)",
   "en": "Dutch Hazardous Substances Publication Series (PGS 30, in Dutch)"
- },
- "bec2e9c059df": {
-  "nl": "Verwijder gelekte vloeistof zo snel mogelijk. Een opvangbak is bedoeld om lekkages op te vangen, niet om vloeistof in te bewaren. Volg daarbij het veiligheidsinformatieblad van de stof; meestal gaat het met geschikte absorptiemiddelen. Laat ook regenwater niet in de bak staan: dat gaat af van de opvangcapaciteit.",
-  "en": "Remove leaked liquid as soon as possible. A spill tray is designed to catch leaks, not to hold liquid. Follow the safety data sheet of the substance; this is usually done with suitable absorbents. Do not let rainwater stand in the tray either: it reduces the containment capacity."
  },
  "bf7571697c42": {
   "nl": "Technisch weefsel met EVA-coating, 1.365 g/m²",
@@ -4162,6 +4162,10 @@
  "c272b45ad730": {
   "nl": "Dekzeilen en hoezen op maat",
   "en": "Custom tarpaulins and covers"
+ },
+ "c28557315fb2": {
+  "nl": "Als er brandstof of een agressieve stof kan lekken, als de bak lang of intensief gebruikt wordt, of als u 7 jaar garantie op materiaal- en productiefouten wilt. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof.",
+  "en": "If fuel or an aggressive substance could leak, if the berm will be used for a long time or intensively, or if you want a 7-year warranty on material and manufacturing defects. In doubt? Send us the safety data sheet of your substance."
  },
  "c2c4b6e16710": {
   "nl": "Welke aansluitingen heeft de tank?",
@@ -4307,10 +4311,6 @@
   "nl": "Check welke regels voor uw bedrijf gelden bij uw gemeente of omgevingsdienst. Onder 'Welke regels gelden voor mestopslag?' op deze pagina staan de officiële regels voor een mestbassin, met de bron.",
   "en": "Check which rules apply to your farm with your municipality or environmental service. Under 'Which rules apply to manure storage?' on this page you will find the official rules for a manure basin, with the source."
  },
- "c95bb980c69e": {
-  "nl": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
-  "en": "Specified per liquid in the manufacturer's resistance table (A = good, B = moderate, C = not suitable, at two years of contact). See Downloads. Not every substance is suitable, for example hydrochloric acid 32% (C)."
- },
  "c9972c731923": {
   "nl": "Kies een lekbak die minimaal 110% van de grootste verpakking kan opvangen. Is 10% van de totale inhoud meer, dan geldt die 10% (PGS 15). Onze standaardmaten houden hier al rekening mee: van 226 liter voor één vat tot 22.575 liter voor een vrachtwagen. Rekenvoorbeelden staan in [Opvangcapaciteit berekenen](/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/).",
   "en": "Choose a berm that can contain at least 110% of the largest container. If 10% of the total volume is more, that 10% applies (Dutch guideline PGS 15). Our standard sizes already take this into account: from 226 litres for one drum to 22,575 litres for a truck. Worked examples are in [Calculating containment capacity](/kennisbank/hoe-kies-je-de-juiste-opvangcapaciteit/)."
@@ -4418,6 +4418,10 @@
  "cd4c4cef714e": {
   "nl": "Fuelbase brandstoftank",
   "en": "Fuelbase fuel tank"
+ },
+ "cd67d39efcd2": {
+  "nl": "Per vloeistof aangegeven in de bestendigheidstabel van de fabrikant (A = goed, B = matig, C = niet geschikt, bij twee jaar contact). Dat is geen toegestane bewaartijd: haal gelekte vloeistof binnen 72 uur weg. Zie Downloads. Niet elke stof is geschikt, bijvoorbeeld zoutzuur 32% (C).",
+  "en": "Specified per liquid in the manufacturer's resistance table (A = good, B = moderate, C = not suitable, at two years of contact). This is not a permitted storage time: remove leaked liquid within 72 hours. See Downloads. Not every substance is suitable, for example hydrochloric acid 32% (C)."
  },
  "cdec143fe6c4": {
   "nl": "37 kg",
@@ -4558,10 +4562,6 @@
  "d48f6aad50aa": {
   "nl": "17,67 × 14,00 m",
   "en": "17.67 × 14.00 m"
- },
- "d4a7f79e35bb": {
-  "nl": "De maten en de opbouw zijn gelijk. Het verschil zit in het weefsel. De Starter is van polyesterweefsel met een PVC-coating van 900 g/m²: voordelig en licht, bedoeld voor kortdurend contact met chemicaliën. De Plus is van zwaarder weefsel met een EVA-coating van 1.365 g/m²: sterker, breder chemisch bestendig en met 7 jaar fabrieksgarantie.",
-  "en": "The sizes and construction are the same. The difference is the fabric. The Starter is made of polyester fabric with a PVC coating of 900 g/m²: economical and light, intended for short-term contact with chemicals. The Plus is made of heavier fabric with an EVA coating of 1,365 g/m²: stronger, chemically resistant to a wider range of substances and with a 7-year manufacturer's warranty."
  },
  "d4e168f0dda3": {
   "nl": "Optioneel opvangmembraan als tweede tankwand",
@@ -4786,10 +4786,6 @@
  "de7eecb23bab": {
   "nl": "Chemische bestendigheidstabel opvangbakken (PDF)",
   "en": "Chemical resistance table for spill trays (PDF)"
- },
- "dec75271a9bd": {
-  "nl": "Als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie. Twijfelt u, stuur ons dan het veiligheidsinformatieblad van uw stof.",
-  "en": "If you store fuels or aggressive chemicals, if the berm will be used for a long time or intensively, or if you want the certainty of a 7-year manufacturer's warranty. In doubt? Send us the safety data sheet of your substance."
  },
  "ded8d01063fe": {
   "nl": "10 tot 250 m³",
@@ -5167,6 +5163,10 @@
   "nl": "Technisch informatieblad decontaminatiemat (PDF)",
   "en": "Technical data sheet decontamination mat (PDF)"
  },
+ "edc382d052e4": {
+  "nl": "Een flexibele lekbak in **PVC** (Starter, 900 g/m²) is voordelig en bedoeld voor kortdurend contact met chemicaliën. Een lekbak in **EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar garantie op materiaal- en productiefouten. Voor diesel en benzine kiest u EVA. Haal gelekte vloeistof altijd binnen 72 uur weg. Lees meer over het [verschil tussen een PVC en een EVA lekbak](/kennisbank/verschil-pvc-en-eva-lekbak/).",
+  "en": "A flexible spill berm in **PVC** (Starter, 900 g/m²) is economical and intended for short-term contact with chemicals. A berm in **EVA** (Plus, 1,365 g/m²) is stronger, resistant to many more substances and has a 7-year warranty on material and manufacturing defects. For diesel and petrol, choose EVA. Always remove leaked liquid within 72 hours. Read more about the [difference between a PVC and an EVA spill berm](/kennisbank/verschil-pvc-en-eva-lekbak/)."
+ },
  "edc70ec0c523": {
   "nl": "Welke inhoud heeft een flexibele bluswatertank?",
   "en": "What capacity does a flexible fire water tank have?"
@@ -5182,6 +5182,10 @@
  "ee31ad1d5496": {
   "nl": "Exnoiser-matten bevestigt u aan bouwhekken, steigers of andere constructies. Zo bouwt u een geluidsscherm rond een bouwplaats, boorlocatie of installatie. De matten zijn horizontaal en verticaal aan elkaar te koppelen.",
   "en": "You attach Exnoiser mats to construction fences, scaffolding or other structures. This lets you build a noise barrier around a construction site, drilling site or installation. The mats can be connected horizontally and vertically."
+ },
+ "ee5fd7d63571": {
+  "nl": "24 maanden op materiaal- en productiefouten, vanaf de leverdatum (fabrieksgarantie). Geen garantie op chemische bestendigheid.",
+  "en": "24 months on material and manufacturing defects, from the date of delivery (manufacturer's warranty). No warranty on chemical resistance."
  },
  "ee8dc08245a3": {
   "nl": "Beperkte ruimte voor opvang",
@@ -5558,5 +5562,9 @@
  "ffe4d6154cc7": {
   "nl": "Een lekbak voor één IBC kost {prijs:opvangbak-starter-1-ibc} excl. btw in PVC en {prijs:opvangbak-1-ibc} excl. btw in EVA. Voor vaten begint het bij {prijs:opvangbak-starter-1-vat} excl. btw. Voor grotere aantallen of maatwerk maken wij graag een offerte.",
   "en": "A spill tray for one IBC costs {prijs:opvangbak-starter-1-ibc} excl. VAT in PVC and {prijs:opvangbak-1-ibc} excl. VAT in EVA. For drums, prices start at {prijs:opvangbak-starter-1-vat} excl. VAT. For larger quantities or custom sizes, we are happy to send you a quote."
+ },
+ "ffe5b1e708ad": {
+  "nl": "EVA is sterker en tegen veel meer stoffen bestand. Kan er diesel of benzine lekken, kies dan EVA. Op EVA zit 7 jaar garantie op materiaal- en productiefouten, op PVC 24 maanden. PVC is voordeliger en geschikt voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. Twijfelt u, kies dan EVA of vraag ons advies.",
+  "en": "EVA is stronger and resistant to many more substances. If diesel or petrol could leak, choose EVA. EVA has a 7-year warranty on material and manufacturing defects, PVC 24 months. PVC is more economical and suitable for short-term contact with, for example, engine oil, antifreeze and battery acid. In doubt? Choose EVA or ask us for advice."
  }
 }

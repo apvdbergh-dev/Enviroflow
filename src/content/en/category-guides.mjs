@@ -293,7 +293,7 @@ export default {
         note: 'Prices per unit, {btw}, excluding transport. Click a price to order.'
       },
       after: [
-        '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, suitable for diesel (petrol: up to 6 months of contact) and has a 7-year factory warranty.',
+        '**Starter (PVC)** is economical and intended for short-term contact with, for example, engine oil, antifreeze and battery acid. **Plus (EVA)** is stronger, suitable for catching diesel and petrol leaks and has a 7-year warranty on material and manufacturing defects.',
         'Are the IBCs outdoors? Rainwater in the tray reduces the containment capacity. Choose a larger size or place the storage under a roof. Need more IBCs or a different size? [Request a quote](/offerte-aanvragen/) or [request a custom size](/maatwerk-aanvragen/).'
       ]
     },
@@ -301,7 +301,7 @@ export default {
       {
         h: 'How does a flexible spill tray work?',
         p: [
-          'The floor and the raised edges together form one tray. If something leaks from an IBC, a drum or a machine, it stays within the edges. You then vacuum or pump up the liquid and dispose of it as required for that substance.',
+          'The floor and the raised edges together form one tray. If something leaks from an IBC, a drum or a machine, it stays within the edges. You then vacuum or pump up the liquid as soon as possible, within 72 hours at the latest, and dispose of it as required for that substance. A spill tray is not a tank and is not meant for storage.',
           'We supply the spill trays in two versions. The **Plus** is made of polyester fabric with an EVA coating of 1,365 g/m². According to the manufacturer, this is stronger and more chemically resistant than the 650 to 900 g/m² PVC fabric often used for standard spill trays. The **Starter** is the economical version in 900 g/m² PVC fabric, intended for short-term contact with chemicals. Read more in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/)'
         ],
         image: { src: IMG + 'opvangbak-leeg.jpg', alt: 'Empty flexible spill tray with raised edges', caption: 'An empty spill tray: the floor and the raised edges together form the tray.' }
@@ -355,7 +355,7 @@ export default {
       },
       {
         h: 'Is the spill tray resistant to my liquid?',
-        p: ['That differs per substance and per version. For the Plus (EVA), the manufacturer has a resistance table stating for each liquid how the material holds up after two years of contact: A (good), B (moderate) or C (not suitable). Most oils and many chemicals score well, but not everything. Hydrochloric acid 32%, for example, is rated C. The Starter (PVC) is intended for short-term contact and, according to the manufacturer, is not suitable for petrol and diesel, among others.', 'For flammable liquids: according to the manufacturer, the Plus (EVA) is suitable for ATEX zone 2 (category 3G), including substances from subgroups IIA, IIB and IIC. The competent authority decides which requirements apply to your storage.'],
+        p: ['That differs per substance and per version. For the Plus (EVA), the manufacturer has a resistance table stating for each liquid how the material holds up after two years of contact: A (good), B (moderate) or C (not suitable). Most oils and many chemicals score well, but not everything. Hydrochloric acid 32%, for example, is rated C. The table is about the material and is not a permitted storage time. The Starter (PVC) is intended for short-term contact and, according to the manufacturer, is not suitable for petrol and diesel, among others.', 'For flammable liquids: according to the manufacturer, the Plus (EVA) is suitable for ATEX zone 2 (category 3G), including substances from subgroups IIA, IIB and IIC. The competent authority decides which requirements apply to your storage.'],
         callout: { t: 'Tip', d: 'Keep the safety data sheet (SDS) of the substance to hand. It states exactly which substance it is. Send it with your request and we will check the resistance for you.' }
       },
       {
@@ -365,7 +365,7 @@ export default {
           'Put IBCs and drums down carefully and do not slide them across the floor of the tray.',
           'Keep taps and dispensing points above the tray.',
           'Do not place substances that can react with each other in the same tray. The safety data sheet says which substances to keep apart.',
-          'Check the tray regularly for damage and remove leaked liquid immediately.',
+          'Check the tray regularly for damage. Remove leaked liquid immediately, within 72 hours at the latest, and then clean the tray.',
           'If the tray is outdoors, check for water after rain.'
         ]
       }

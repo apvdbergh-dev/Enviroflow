@@ -194,7 +194,7 @@ export default [
         h: 'Welke lekbak past bij uw opslag?',
         p: [
           `Een [flexibele lekbak](${L.opvang}) is er in standaardmaten voor 1, 2, 4 of 10 IBC's, [voor vaten](/flexibele-lekbak/voor-vaten/), [voor een aggregaat](/flexibele-lekbak/voor-aggregaten/) en [voor voertuigen](/flexibele-lekbak/voor-voertuigen/). De lekbak voor één IBC heeft een opvangcapaciteit van 1.149 liter. Volgens de fabrikant blijft met de IBC erin minimaal 110% van de inhoud van de IBC over.`,
-          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan de uitvoering in EVA (voor benzine: tot 6 maanden contact). Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
+          `Slaat u diesel, benzine of agressieve chemicaliën op, kies dan een lekbak in EVA. De lekbak is alleen voor lekkage: haal gelekte vloeistof binnen 72 uur weg. Het verschil leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/) Welke maat u nodig heeft voor 1, 2, 4 of 10 IBC's, ziet u bij de [lekbakken voor IBC's](${L.ibc}).`
         ]
       }
     ],
@@ -268,7 +268,7 @@ export default [
             ["[Lekbak voor 6 IBC's](/flexibele-lekbak/opvangbak-6-ibc/)", '3,69 × 2,95 × 0,35 m', '3.619 liter', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
             ["[Lekbak voor 10 IBC's](/flexibele-lekbak/opvangbak-10-ibc/)", '5,95 × 2,95 × 0,35 m', '5.836 liter', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en geschikt voor diesel (benzine: tot 6 maanden contact).'
+          note: 'Prijzen per stuk, exclusief btw en transport. De uitvoering in EVA (Plus) is sterker en geschikt om lekkage van diesel en benzine op te vangen.'
         },
         after: [`Het rekenvoorbeeld (110%-regel) en hulp bij het kiezen vindt u op de pagina [lekbak voor IBC's](${L.ibc}).`]
       },
@@ -365,12 +365,12 @@ export default [
     title: 'PVC of EVA lekbak: wat is het verschil en welke kiest u?',
     seoTitle: 'PVC of EVA lekbak: verschil, prijs en bestendigheid | EnviroFlow',
     description: 'Wat is het verschil tussen een PVC en een EVA lekbak? Vergelijking van materiaal, sterkte, chemische bestendigheid, garantie en prijs, met advies per situatie.',
-    updated: '2026-11-04',
+    updated: '2026-12-29',
     image: { src: IMG + 'opvangbak-pvc-vs-eva.jpg', alt: 'Flexibele opvangbak in oranje PVC (Starter) naast een zwarte opvangbak in EVA (Plus), elk met één IBC' },
     intro: 'Flexibele lekbakken zien er van buiten bijna hetzelfde uit, maar het weefsel maakt een groot verschil. De meeste standaard lekbakken zijn van PVC. Een EVA-lekbak is zwaarder, sterker en tegen veel meer stoffen bestand. Hieronder leest u wat het verschil precies is, wat het kost en welke u kiest voor uw situatie.',
     takeaways: [
       '**PVC** (Starter, 900 g/m²) is voordelig en licht, en bedoeld voor kortdurend contact met chemicaliën.',
-      '**EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar fabrieksgarantie.',
+      '**EVA** (Plus, 1.365 g/m²) is sterker, tegen veel meer stoffen bestand en heeft 7 jaar garantie op materiaal- en productiefouten.',
       'Voor **benzine, diesel, glycol en oplosmiddelen** is PVC volgens de fabrikant niet geschikt: kies dan EVA.',
       'De Starter is per maat ongeveer 8 tot 30% goedkoper dan de Plus.',
       `Bekijk alle [flexibele lekbakken](${L.opvang}) in PVC en EVA, voor vaten, IBC's, aggregaten en voertuigen.`
@@ -380,7 +380,7 @@ export default [
         h: 'Het korte antwoord',
         p: [
           'Kies **PVC** als u een voordelige lekbak zoekt voor vloeistoffen die PVC goed verdraagt, zoals motorolie, antivries of accuzuur, en de bak niet zwaar belast wordt.',
-          'Kies **EVA** als u brandstoffen of agressieve chemicaliën opslaat, als de bak lang of intensief gebruikt wordt, of als u zekerheid wilt met 7 jaar fabrieksgarantie.'
+          'Kies **EVA** als er brandstof of een agressieve stof kan lekken, als de bak lang of intensief gebruikt wordt, of als u 7 jaar garantie op materiaal- en productiefouten wilt.'
         ],
         callout: { t: 'Vuistregel', d: 'Twijfelt u over uw vloeistof? Kies EVA, of stuur ons het veiligheidsinformatieblad (VIB). Wij controleren het voor u.' }
       },
@@ -401,10 +401,11 @@ export default [
             ['Coating', 'PVC', 'EVA'],
             ['Gewicht weefsel', '900 g/m²', '1.365 g/m²'],
             ['Kleur', 'Oranje', 'Zwart met oranje banen'],
-            ['Bedoeld voor', 'Kortdurend contact met chemicaliën', 'Langdurig gebruik, breed chemisch bestendig'],
-            ['Benzine en diesel', 'Niet geschikt', 'Geschikt (benzine tot 6 maanden)'],
+            ['Bedoeld voor', 'Kortdurend contact met chemicaliën', 'Intensief gebruik als lekopvang, breed chemisch bestendig'],
+            ['Benzine en diesel', 'Niet geschikt', 'Geschikt om lekkage op te vangen'],
             ['Temperatuur', 'Niet opgegeven door de fabrikant', '−40 °C tot +70 °C'],
-            ['Fabrieksgarantie', 'Niet opgegeven door de fabrikant', '7 jaar'],
+            ['Garantie op materiaal- en productiefouten', '24 maanden', '7 jaar'],
+            ['Garantie op chemische bestendigheid', 'Geen', '2 jaar, onder voorwaarden'],
             ['Maten en opbouw', 'Gelijk aan de Plus', 'Gelijk aan de Starter'],
             ['Prijs', 'Voordeliger', 'Hoger']
           ],
@@ -412,8 +413,19 @@ export default [
         }
       },
       {
+        h: 'Hoe zit het met de garantie?',
+        p: ['De garantie van de fabrikant gaat in op de **leverdatum**, niet op de aankoopdatum.'],
+        list: [
+          '**Plus (EVA), 7 jaar:** op materiaal- en productiefouten, ook aan de naden.',
+          '**Plus (EVA), 2 jaar:** op chemische bestendigheid. Dit geldt alleen voor één lek van hooguit 72 uur, met een stof die EXFLO vóór de aankoop heeft goedgekeurd. U houdt een logboek van lekkages bij.',
+          '**Starter (PVC), 24 maanden:** op materiaal- en productiefouten. Op chemische bestendigheid zit geen garantie.'
+        ],
+        after: ['Bron: garantievoorwaarden van EXFLO van 10 december 2026.'],
+        callout: { t: 'Een lekbak is geen tank', d: 'Een lekbak is niet bedoeld voor opslag. Haal gelekte vloeistof zo snel mogelijk weg, uiterlijk binnen 72 uur, en maak de bak daarna schoon.' }
+      },
+      {
         h: 'Tegen welke vloeistoffen zijn ze bestand?',
-        p: ['Dit is het grootste verschil. De fabrikant geeft per stof aan hoe lang het weefsel ertegen bestand is. **Ja** betekent geschikt, een termijn betekent dat het weefsel maximaal zo lang in contact mag zijn, **Nee** betekent niet geschikt.'],
+        p: ['Dit is het grootste verschil. De fabrikant geeft per stof aan hoe lang het weefsel ertegen bestand is. **Ja** betekent geschikt, een termijn betekent dat het weefsel er zo lang tegen kan, **Nee** betekent niet geschikt.', '**Let op: dit is geen toegestane bewaartijd.** De tabel gaat alleen over het materiaal. Haal gelekte vloeistof altijd zo snel mogelijk weg, uiterlijk binnen 72 uur.'],
         table: {
           head: ['Vloeistof', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
@@ -432,7 +444,7 @@ export default [
             ['Oliezuur', 'Nee', 'Ja'],
             ['Zoutzuur 32%', 'Nee', '6 maanden']
           ],
-          note: 'Bron: vergelijkingstabel van de fabrikant (EXFLO). Voor de Plus-uitvoering is er een uitgebreide bestendigheidstabel met 53 stoffen: zie de downloads bij de opvangbakken.'
+          note: 'De termijnen zijn geen toegestane bewaartijd. Bron: vergelijkingstabel van de fabrikant (EXFLO). Voor de Plus-uitvoering is er een uitgebreide bestendigheidstabel met 53 stoffen: zie de downloads bij de opvangbakken.'
         }
       },
       {
@@ -460,11 +472,11 @@ export default [
         table: {
           head: ['Situatie', 'Advies', 'Waarom'],
           rows: [
-            ['Opslag van motorolie, antivries of accuzuur', 'PVC of EVA', 'Beide zijn volgens de fabrikant geschikt'],
-            ['Diesel, benzine of andere brandstof', 'EVA', 'PVC is hiervoor niet geschikt; EVA en benzine: tot 6 maanden contact'],
+            ['Vaten of IBC\'s met motorolie, antivries of accuzuur', 'PVC of EVA', 'Beide zijn volgens de fabrikant geschikt'],
+            ['Diesel, benzine of andere brandstof', 'EVA', 'PVC is hiervoor niet geschikt'],
             ['Oplosmiddelen, glycol 100% of isopropanol', 'EVA', 'PVC is hiervoor niet geschikt'],
             ['Kort project of eenmalige inzet', 'PVC', 'Voordelig en licht, als de vloeistof past'],
-            ['Vaste opslag die jaren meegaat', 'EVA', 'Sterker weefsel en 7 jaar fabrieksgarantie'],
+            ['Vaste plek onder vaten of IBC\'s', 'EVA', 'Sterker weefsel en 7 jaar garantie op materiaal- en productiefouten'],
             ['Heftruck of voertuigen rijden in en uit', 'EVA', 'Zwaarder weefsel, beter bestand tegen belasting'],
             ['Onbekende of wisselende stoffen', 'EVA', 'Breder chemisch bestendig']
           ]
@@ -483,9 +495,9 @@ export default [
       }
     ],
     faq: [
-      { q: 'Wat is het verschil tussen een PVC en een EVA lekbak?', a: 'Het verschil zit in de coating van het weefsel. PVC (900 g/m²) is voordelig en licht, en bedoeld voor kortdurend contact met chemicaliën. EVA (1.365 g/m²) is sterker, tegen veel meer stoffen bestand, zoals diesel en glycol, en heeft 7 jaar fabrieksgarantie.' },
+      { q: 'Wat is het verschil tussen een PVC en een EVA lekbak?', a: 'Het verschil zit in de coating van het weefsel. PVC (900 g/m²) is voordelig en licht, en bedoeld voor kortdurend contact met chemicaliën. EVA (1.365 g/m²) is sterker, tegen veel meer stoffen bestand, zoals diesel en glycol, en heeft 7 jaar garantie op materiaal- en productiefouten. Bij PVC is dat 24 maanden.' },
       { q: 'Is een PVC lekbak geschikt voor diesel?', a: 'Nee. Volgens de fabrikant is de PVC-uitvoering niet geschikt voor diesel en benzine. Kies voor brandstoffen een lekbak in EVA.' },
-      { q: 'Is een EVA lekbak beter dan PVC?', a: 'Voor de meeste bedrijfssituaties wel: EVA is sterker en breder chemisch bestendig, en heeft een langere fabrieksgarantie. PVC is een goede, voordeligere keuze voor vloeistoffen die PVC goed verdraagt, zoals motorolie, antivries en accuzuur.' },
+      { q: 'Is een EVA lekbak beter dan PVC?', a: 'Voor de meeste bedrijfssituaties wel: EVA is sterker en breder chemisch bestendig, en heeft langer garantie op materiaal- en productiefouten. PVC is een goede, voordeligere keuze voor vloeistoffen die PVC goed verdraagt, zoals motorolie, antivries en accuzuur.' },
       { q: 'Hoeveel goedkoper is een PVC lekbak?', a: 'Bij dezelfde maat is de Starter in PVC bij ons ongeveer 8 tot 30% goedkoper dan de Plus in EVA. Een opvangbak voor 1 IBC kost in PVC {prijs:opvangbak-starter-1-ibc} en in EVA {prijs:opvangbak-1-ibc} (excl. btw).' },
       { q: 'Kan ik een PVC lekbak buiten gebruiken?', a: 'Dat kan, maar de fabrikant geeft voor PVC geen temperatuurbereik op. EVA blijft volgens de fabrikant bruikbaar van −40 °C tot +70 °C. Staat de bak het hele jaar buiten, dan adviseren wij EVA.' }
     ],

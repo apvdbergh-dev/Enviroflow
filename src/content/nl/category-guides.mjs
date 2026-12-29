@@ -298,7 +298,7 @@ export default {
         note: 'Prijzen per stuk, {btw}, exclusief transport. Klik op een prijs om te bestellen.'
       },
       after: [
-        '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, geschikt voor diesel (benzine: tot 6 maanden contact) en heeft 7 jaar fabrieksgarantie.',
+        '**Starter (PVC)** is voordelig en bedoeld voor kortdurend contact met bijvoorbeeld motorolie, antivries en accuzuur. **Plus (EVA)** is sterker, geschikt om lekkage van diesel en benzine op te vangen en heeft 7 jaar garantie op materiaal- en productiefouten.',
         "Staan de IBC's buiten? Regenwater in de bak gaat af van de opvangcapaciteit. Kies dan een ruimere maat of zet de opslag onder een overkapping. Meer IBC's of een andere maat nodig? [Vraag een offerte aan](/offerte-aanvragen/) of [vraag maatwerk aan](/maatwerk-aanvragen/)."
       ]
     },
@@ -306,7 +306,7 @@ export default {
       {
         h: 'Hoe werkt een flexibele lekbak?',
         p: [
-          'De bodem en de opstaande randen vormen samen één bak. Lekt er iets uit een IBC, een vat of een machine, dan blijft het binnen de randen. Daarna zuigt of pompt u de vloeistof op en voert u die af zoals voor die stof is voorgeschreven.',
+          'De bodem en de opstaande randen vormen samen één bak. Lekt er iets uit een IBC, een vat of een machine, dan blijft het binnen de randen. Daarna zuigt of pompt u de vloeistof zo snel mogelijk op, uiterlijk binnen 72 uur, en voert u die af zoals voor die stof is voorgeschreven. Een lekbak is geen tank en niet bedoeld voor opslag.',
           'Wij leveren de lekbakken in twee uitvoeringen. De **Plus** is gemaakt van polyesterweefsel met een EVA-coating van 1.365 g/m². Volgens de fabrikant is dat sterker en chemisch beter bestand dan het PVC-weefsel van 650 tot 900 g/m² dat vaak voor standaard lekbakken wordt gebruikt. De **Starter** is de voordelige uitvoering in PVC-weefsel van 900 g/m², bedoeld voor kortdurend contact met chemicaliën. Meer hierover leest u in [PVC of EVA lekbak: wat is het verschil?](/kennisbank/verschil-pvc-en-eva-lekbak/)'
         ],
         image: { src: IMG + 'opvangbak-leeg.jpg', alt: 'Lege flexibele opvangbak met opstaande randen', caption: 'Een lege opvangbak: de bodem en de opstaande randen vormen samen de bak.' }
@@ -360,7 +360,7 @@ export default {
       },
       {
         h: 'Is de lekbak bestand tegen mijn vloeistof?',
-        p: ['Dat verschilt per stof en per uitvoering. Voor de Plus (EVA) heeft de fabrikant een bestendigheidstabel waarin per vloeistof staat hoe het materiaal zich houdt bij twee jaar contact: A (goed), B (matig) of C (niet geschikt). De meeste oliën en veel chemicaliën scoren goed, maar niet alles. Zoutzuur 32% bijvoorbeeld staat op C. De Starter (PVC) is bedoeld voor kortdurend contact en is volgens de fabrikant niet geschikt voor onder meer benzine en diesel.', 'Voor brandbare vloeistoffen: volgens de fabrikant is de Plus (EVA) geschikt voor ATEX-zone 2 (categorie 3G), ook voor stoffen uit subgroep IIA, IIB en IIC. Welke eisen voor uw opslag gelden, bepaalt het bevoegd gezag.'],
+        p: ['Dat verschilt per stof en per uitvoering. Voor de Plus (EVA) heeft de fabrikant een bestendigheidstabel waarin per vloeistof staat hoe het materiaal zich houdt bij twee jaar contact: A (goed), B (matig) of C (niet geschikt). De meeste oliën en veel chemicaliën scoren goed, maar niet alles. Zoutzuur 32% bijvoorbeeld staat op C. De tabel gaat over het materiaal en is geen toegestane bewaartijd. De Starter (PVC) is bedoeld voor kortdurend contact en is volgens de fabrikant niet geschikt voor onder meer benzine en diesel.', 'Voor brandbare vloeistoffen: volgens de fabrikant is de Plus (EVA) geschikt voor ATEX-zone 2 (categorie 3G), ook voor stoffen uit subgroep IIA, IIB en IIC. Welke eisen voor uw opslag gelden, bepaalt het bevoegd gezag.'],
         callout: { t: 'Tip', d: 'Houd het veiligheidsinformatieblad (VIB) van de stof bij de hand. Daarin staat precies welke stof het is. Stuur het mee met uw aanvraag, dan controleren wij de bestendigheid voor u.' }
       },
       {
@@ -370,7 +370,7 @@ export default {
           'Zet IBC’s en vaten voorzichtig neer en schuif ze niet over de bodem.',
           'Houd kranen en aftappunten boven de bak.',
           'Zet stoffen die met elkaar kunnen reageren niet in dezelfde bak. Het veiligheidsinformatieblad zegt welke stoffen u apart moet houden.',
-          'Controleer de bak regelmatig op schade en verwijder gelekte vloeistof direct.',
+          'Controleer de bak regelmatig op schade. Haal gelekte vloeistof direct weg, uiterlijk binnen 72 uur, en maak de bak daarna schoon.',
           'Staat de bak buiten, kijk dan na een regenbui of er water in staat.'
         ]
       }

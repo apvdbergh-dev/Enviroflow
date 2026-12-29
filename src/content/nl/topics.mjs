@@ -37,7 +37,7 @@ export default [
       },
       {
         h: 'PVC of EVA voor olie en chemicaliën?',
-        p: ['De **Starter** van PVC is voordelig en bedoeld voor kortdurend contact, bijvoorbeeld met motorolie, antivries en accuzuur. Zitten er diesel of andere brandstoffen in de vaten, of blijft de bak lang staan? Kies dan de **Plus** van EVA. Die is sterker, tegen meer stoffen bestand en heeft 7 jaar fabrieksgarantie. Lees meer over het [verschil tussen PVC en EVA](/kennisbank/verschil-pvc-en-eva-lekbak/).'],
+        p: ['De **Starter** van PVC is voordelig en bedoeld voor kortdurend contact, bijvoorbeeld met motorolie, antivries en accuzuur. Zitten er diesel of andere brandstoffen in de vaten, of blijft de bak lang staan? Kies dan de **Plus** van EVA. Die is sterker, tegen meer stoffen bestand en heeft 7 jaar garantie op materiaal- en productiefouten. Lees meer over het [verschil tussen PVC en EVA](/kennisbank/verschil-pvc-en-eva-lekbak/).'],
         callout: { t: 'Tip', d: 'Heeft u het veiligheidsinformatieblad van de vloeistof? Stuur het mee, dan controleren wij of het materiaal ertegen kan.' }
       },
       {
@@ -95,7 +95,7 @@ export default [
       },
       {
         h: 'Welk materiaal bij brandstof?',
-        p: ['Kan er diesel vrijkomen, kies dan de **Plus** van EVA. De **Starter** van PVC is volgens de fabrikant niet geschikt voor onder meer benzine en diesel. EVA kan tot 6 maanden met benzine in contact zijn. Voor brandbare vloeistoffen geeft de fabrikant aan dat de Plus geschikt is voor ATEX-zone 2. Welke eisen op uw terrein gelden, bepaalt het bevoegd gezag.', 'Of een opvangvoorziening verplicht is, hangt af van de stof en de activiteit. U leest het in [Wanneer is een lekbak verplicht?](/kennisbank/wanneer-is-een-lekbak-verplicht/).']
+        p: ['Kan er diesel of benzine vrijkomen, kies dan de **Plus** van EVA. De **Starter** van PVC is volgens de fabrikant niet geschikt voor onder meer benzine en diesel. Haal gelekte brandstof zo snel mogelijk weg, uiterlijk binnen 72 uur. De bak is niet bedoeld voor opslag. Voor brandbare vloeistoffen geeft de fabrikant aan dat de Plus geschikt is voor ATEX-zone 2. Welke eisen op uw terrein gelden, bepaalt het bevoegd gezag.', 'Of een opvangvoorziening verplicht is, hangt af van de stof en de activiteit. U leest het in [Wanneer is een lekbak verplicht?](/kennisbank/wanneer-is-een-lekbak-verplicht/).']
       }
     ],
     faq: [

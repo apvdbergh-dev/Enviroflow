@@ -36,7 +36,7 @@ export default [
       },
       {
         h: 'PVC or EVA for oil and chemicals?',
-        p: ['The PVC **Starter** is affordable and meant for short contact, for example with engine oil, antifreeze and battery acid. Do the drums contain diesel or other fuels, or will the tray stay in place for a long time? Then choose the EVA **Plus**. It is stronger, resistant to more substances and has a 7-year factory warranty. Read more about the [difference between PVC and EVA](/kennisbank/verschil-pvc-en-eva-lekbak/).'],
+        p: ['The PVC **Starter** is affordable and meant for short contact, for example with engine oil, antifreeze and battery acid. Do the drums contain diesel or other fuels, or will the tray stay in place for a long time? Then choose the EVA **Plus**. It is stronger, resistant to more substances and has a 7-year warranty on material and manufacturing defects. Read more about the [difference between PVC and EVA](/kennisbank/verschil-pvc-en-eva-lekbak/).'],
         callout: { t: 'Tip', d: 'Do you have the safety data sheet of the liquid? Send it along and we will check whether the material can handle it.' }
       },
       {
@@ -94,7 +94,7 @@ export default [
       },
       {
         h: 'Which material for fuel?',
-        p: ['If diesel could leak, choose the EVA **Plus**. According to the manufacturer the PVC **Starter** is not suitable for petrol and diesel, among others. EVA can be in contact with petrol for up to 6 months. For flammable liquids the manufacturer states that the Plus is suitable for ATEX zone 2. The competent authority decides which requirements apply to your site.', 'Whether containment is mandatory depends on the substance and the activity. Read [When is a spill tray mandatory?](/kennisbank/wanneer-is-een-lekbak-verplicht/).']
+        p: ['If diesel or petrol could leak, choose the EVA **Plus**. According to the manufacturer the PVC **Starter** is not suitable for petrol and diesel, among others. Remove leaked fuel as soon as possible, within 72 hours at the latest. The tray is not meant for storage. For flammable liquids the manufacturer states that the Plus is suitable for ATEX zone 2. The competent authority decides which requirements apply to your site.', 'Whether containment is mandatory depends on the substance and the activity. Read [When is a spill tray mandatory?](/kennisbank/wanneer-is-een-lekbak-verplicht/).']
       }
     ],
     faq: [

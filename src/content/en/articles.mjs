@@ -186,7 +186,7 @@ export default [
         h: 'Which spill tray suits your storage?',
         p: [
           `A [flexible spill tray](${L.opvang}) is available in standard sizes for 1, 2, 4 or 10 IBCs, [for drums](/flexibele-lekbak/voor-vaten/), [for a generator](/flexibele-lekbak/voor-aggregaten/) and [for vehicles](/flexibele-lekbak/voor-voertuigen/). The spill tray for one IBC has a containment capacity of 1,149 litres. According to the manufacturer, with the IBC in place at least 110% of the contents of the IBC remains available.`,
-          `If you store diesel, petrol or aggressive chemicals, choose the EVA version (for petrol: up to 6 months of contact). The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
+          `If you store diesel, petrol or aggressive chemicals, choose a spill tray in EVA. The tray is for leaks only: remove leaked liquid within 72 hours. The difference is explained in [PVC or EVA spill berm: what is the difference?](/kennisbank/verschil-pvc-en-eva-lekbak/) Which size you need for 1, 2, 4 or 10 IBCs is shown with the [spill trays for IBCs](${L.ibc}).`
         ]
       }
     ],
@@ -257,7 +257,7 @@ export default [
             ['[Spill tray for 6 IBCs](/flexibele-lekbak/opvangbak-6-ibc/)', '3.69 × 2.95 × 0.35 m', '3,619 litres', '[{prijs:opvangbak-starter-6-ibc}](/flexibele-lekbak/opvangbak-starter-6-ibc/)', '[{prijs:opvangbak-6-ibc}](/flexibele-lekbak/opvangbak-6-ibc/)'],
             ['[Spill tray for 10 IBCs](/flexibele-lekbak/opvangbak-10-ibc/)', '5.95 × 2.95 × 0.35 m', '5,836 litres', '[{prijs:opvangbak-starter-10-ibc}](/flexibele-lekbak/opvangbak-starter-10-ibc/)', '[{prijs:opvangbak-10-ibc}](/flexibele-lekbak/opvangbak-10-ibc/)']
           ],
-          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and suitable for diesel (petrol: up to 6 months of contact).'
+          note: 'Prices per unit, excluding VAT and transport. The EVA version (Plus) is stronger and suitable for catching diesel and petrol leaks.'
         },
         after: [`The worked example (110% rule) and help with choosing are on the page [spill tray for IBCs](${L.ibc}).`]
       },
@@ -354,12 +354,12 @@ export default [
     title: 'PVC or EVA spill berm: what is the difference and which do you choose?',
     seoTitle: 'PVC or EVA spill berm: difference, price and resistance | EnviroFlow',
     description: 'What is the difference between a PVC and an EVA spill berm? Comparison of material, strength, chemical resistance, warranty and price, with advice per situation.',
-    updated: '2026-11-04',
+    updated: '2026-12-29',
     image: { src: IMG + 'opvangbak-pvc-vs-eva.jpg', alt: 'Flexible spill berm in orange PVC (Starter) next to a black berm in EVA (Plus), each with one IBC' },
     intro: 'Flexible spill berms look almost the same from the outside, but the fabric makes a big difference. Most standard berms are made of PVC. An EVA berm is heavier, stronger and resistant to many more substances. Below you can read exactly what the difference is, what it costs and which one suits your situation.',
     takeaways: [
       '**PVC** (Starter, 900 g/m²) is economical and light, and intended for short-term contact with chemicals.',
-      '**EVA** (Plus, 1,365 g/m²) is stronger, resistant to many more substances and comes with a 7-year manufacturer’s warranty.',
+      '**EVA** (Plus, 1,365 g/m²) is stronger, resistant to many more substances and has a 7-year warranty on material and manufacturing defects.',
       'According to the manufacturer, PVC is not suitable for **petrol, diesel, glycol and solvents**: choose EVA.',
       'Per size, the Starter is about 8 to 30% cheaper than the Plus.',
       `View all [flexible spill berms](${L.opvang}) in PVC and EVA, for drums, IBCs, generators and vehicles.`
@@ -369,7 +369,7 @@ export default [
         h: 'The short answer',
         p: [
           'Choose **PVC** if you want an economical berm for liquids that PVC tolerates well, such as engine oil, antifreeze or battery acid, and the berm is not heavily loaded.',
-          'Choose **EVA** if you store fuels or aggressive chemicals, if the berm will be used for a long time or intensively, or if you want the certainty of a 7-year manufacturer’s warranty.'
+          'Choose **EVA** if fuel or an aggressive substance could leak, if the berm will be used for a long time or intensively, or if you want a 7-year warranty on material and manufacturing defects.'
         ],
         callout: { t: 'Rule of thumb', d: 'Unsure about your liquid? Choose EVA, or send us the safety data sheet (SDS). We will check it for you.' }
       },
@@ -390,10 +390,11 @@ export default [
             ['Coating', 'PVC', 'EVA'],
             ['Fabric weight', '900 g/m²', '1,365 g/m²'],
             ['Colour', 'Orange', 'Black with orange stripes'],
-            ['Intended for', 'Short-term contact with chemicals', 'Long-term use, broad chemical resistance'],
-            ['Petrol and diesel', 'Not suitable', 'Suitable (petrol up to 6 months)'],
+            ['Intended for', 'Short-term contact with chemicals', 'Intensive use for catching leaks, broad chemical resistance'],
+            ['Petrol and diesel', 'Not suitable', 'Suitable for catching leaks'],
             ['Temperature', 'Not stated by the manufacturer', '−40 °C to +70 °C'],
-            ['Manufacturer’s warranty', 'Not stated by the manufacturer', '7 years'],
+            ['Warranty on material and manufacturing defects', '24 months', '7 years'],
+            ['Warranty on chemical resistance', 'None', '2 years, conditions apply'],
             ['Sizes and construction', 'Same as the Plus', 'Same as the Starter'],
             ['Price', 'More economical', 'Higher']
           ],
@@ -401,8 +402,19 @@ export default [
         }
       },
       {
+        h: 'What about the warranty?',
+        p: ['The manufacturer’s warranty starts on the **date of delivery**, not on the date of purchase.'],
+        list: [
+          '**Plus (EVA), 7 years:** on material and manufacturing defects, including the seams.',
+          '**Plus (EVA), 2 years:** on chemical resistance. This only applies to a single leak of no more than 72 hours, with a substance that EXFLO approved before the purchase. You keep a log of leaks.',
+          '**Starter (PVC), 24 months:** on material and manufacturing defects. There is no warranty on chemical resistance.'
+        ],
+        after: ['Source: EXFLO warranty terms of 10 December 2026.'],
+        callout: { t: 'A spill berm is not a tank', d: 'A spill berm is not meant for storage. Remove leaked liquid as soon as possible, within 72 hours at the latest, and then clean the berm.' }
+      },
+      {
         h: 'Which liquids are they resistant to?',
-        p: ['This is the biggest difference. The manufacturer states for each substance how long the fabric can resist it. **Yes** means suitable, a period means the fabric may be in contact for at most that long, **No** means not suitable.'],
+        p: ['This is the biggest difference. The manufacturer states for each substance how long the fabric can resist it. **Yes** means suitable, a period means the fabric can withstand it for that long, **No** means not suitable.', '**Please note: this is not a permitted storage time.** The table is only about the material. Always remove leaked liquid as soon as possible, within 72 hours at the latest.'],
         table: {
           head: ['Liquid', 'Starter (PVC)', 'Plus (EVA)'],
           rows: [
@@ -421,7 +433,7 @@ export default [
             ['Oleic acid', 'No', 'Yes'],
             ['Hydrochloric acid 32%', 'No', '6 months']
           ],
-          note: 'Source: comparison table of the manufacturer (EXFLO). For the Plus version there is an extended resistance table with 53 substances: see the downloads with the spill berms.'
+          note: 'The periods are not a permitted storage time. Source: comparison table of the manufacturer (EXFLO). For the Plus version there is an extended resistance table with 53 substances: see the downloads with the spill berms.'
         }
       },
       {
@@ -449,11 +461,11 @@ export default [
         table: {
           head: ['Situation', 'Advice', 'Why'],
           rows: [
-            ['Storage of engine oil, antifreeze or battery acid', 'PVC or EVA', 'Both are suitable according to the manufacturer'],
-            ['Diesel, petrol or other fuel', 'EVA', 'PVC is not suitable for this; EVA and petrol: up to 6 months of contact'],
+            ['Drums or IBCs with engine oil, antifreeze or battery acid', 'PVC or EVA', 'Both are suitable according to the manufacturer'],
+            ['Diesel, petrol or other fuel', 'EVA', 'PVC is not suitable for this'],
             ['Solvents, glycol 100% or isopropanol', 'EVA', 'PVC is not suitable for this'],
             ['Short project or one-off use', 'PVC', 'Economical and light, if the liquid is suitable'],
-            ['Permanent storage that lasts for years', 'EVA', 'Stronger fabric and 7-year manufacturer’s warranty'],
+            ['Fixed location under drums or IBCs', 'EVA', 'Stronger fabric and 7-year warranty on material and manufacturing defects'],
             ['Forklifts or vehicles drive in and out', 'EVA', 'Heavier fabric, better able to take the load'],
             ['Unknown or changing substances', 'EVA', 'Chemically resistant to a wider range']
           ]
@@ -472,9 +484,9 @@ export default [
       }
     ],
     faq: [
-      { q: 'What is the difference between a PVC and an EVA spill berm?', a: 'The difference is the coating of the fabric. PVC (900 g/m²) is economical and light, and intended for short-term contact with chemicals. EVA (1,365 g/m²) is stronger, resistant to many more substances such as diesel and glycol, and comes with a 7-year manufacturer’s warranty.' },
+      { q: 'What is the difference between a PVC and an EVA spill berm?', a: 'The difference is the coating of the fabric. PVC (900 g/m²) is economical and light, and intended for short-term contact with chemicals. EVA (1,365 g/m²) is stronger, resistant to many more substances such as diesel and glycol, and has a 7-year warranty on material and manufacturing defects. For PVC this is 24 months.' },
       { q: 'Is a PVC spill berm suitable for diesel?', a: 'No. According to the manufacturer, the PVC version is not suitable for diesel and petrol. For fuels, choose a berm in EVA.' },
-      { q: 'Is an EVA spill berm better than PVC?', a: 'For most business situations, yes: EVA is stronger, chemically resistant to a wider range and has a longer manufacturer’s warranty. PVC is a good, more economical choice for liquids that PVC tolerates well, such as engine oil, antifreeze and battery acid.' },
+      { q: 'Is an EVA spill berm better than PVC?', a: 'For most business situations, yes: EVA is stronger, chemically resistant to a wider range and has a longer warranty on material and manufacturing defects. PVC is a good, more economical choice for liquids that PVC tolerates well, such as engine oil, antifreeze and battery acid.' },
       { q: 'How much cheaper is a PVC spill berm?', a: 'For the same size, the Starter in PVC is about 8 to 30% cheaper than the Plus in EVA. A berm for 1 IBC costs {prijs:opvangbak-starter-1-ibc} in PVC and {prijs:opvangbak-1-ibc} in EVA (excl. VAT).' },
       { q: 'Can I use a PVC spill berm outdoors?', a: 'You can, but the manufacturer does not state a temperature range for PVC. According to the manufacturer, EVA remains usable from −40 °C to +70 °C. If the berm stays outside all year, we recommend EVA.' }
     ],
